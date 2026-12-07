@@ -21,7 +21,7 @@
     {{-- Right Cream Registration Panel --}}
     <div class="s-lead__panel ldp-section-cream">
         <div class="s-lead__inner js-reveal">
-            <h2 class="s-lead__heading font-display fs-form-heading text-primary text-center text-uppercase">
+            <h2 class="s-lead__heading font-body-bold fs-form-heading text-gradient-heading text-center text-uppercase">
                 {{ $registerHeading }}
             </h2>
 

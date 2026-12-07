@@ -62,7 +62,10 @@
     }
 
     &__heading {
-        margin-bottom: clamp(20px, 2.8vh, 36px);
+        display: block;
+        width: fit-content;
+        margin: 0 auto clamp(20px, 2.8vh, 36px);
+        padding: 0.08em 0.04em;
         letter-spacing: 0.015em;
     }
 
