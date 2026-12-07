@@ -1,19 +1,30 @@
 @php
-    $headerLogo = theme_option('bg_logo_header')
-        ? RvMedia::getImageUrl(theme_option('bg_logo_header'))
-        : asset('themes/ripple/images/logo-bunggoi-header.svg');
-    $hotline = theme_option('bg_hotline') ?: '0903.40.61.86';
+    $headerLogo = ldp_opt_media('bg_logo_header', 'themes/ripple/images/logo-bunggoi-header.svg');
+    $hotline = ldp_opt_text('bg_hotline', '0903.40.61.86');
     $hotlineTel = preg_replace('/[^0-9+]/', '', $hotline);
+
+    $navLeft = ldp_opt_repeater('bg_nav_left', [
+        ['label' => 'TỔNG QUAN', 'href' => '#tong-quan'],
+        ['label' => 'VỊ TRÍ', 'href' => '#vi-tri'],
+        ['label' => 'SẢN PHẨM', 'href' => '#san-pham'],
+        ['label' => 'TIỆN ÍCH', 'href' => '#tien-ich'],
+    ]);
+
+    $navRight = ldp_opt_repeater('bg_nav_right', [
+        ['label' => 'LƯU TRÚ DÀI NGÀY', 'href' => '#luu-tru-dai-ngay'],
+        ['label' => 'CHÍNH SÁCH', 'href' => '#chinh-sach'],
+        ['label' => 'CHỦ ĐẦU TƯ', 'href' => '#chu-dau-tu'],
+        ['label' => 'LIÊN HỆ', 'href' => '#lien-he'],
+    ]);
 @endphp
 
 <header class="ldp-header" id="ldp-header">
     <div class="ldp-container ldp-header__inner">
         {{-- Left Navigation --}}
         <nav class="ldp-header__nav ldp-header__nav--left" aria-label="Điều hướng trái">
-            <a href="#tong-quan" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">TỔNG QUAN</a>
-            <a href="#vi-tri" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">VỊ TRÍ</a>
-            <a href="#san-pham" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">SẢN PHẨM</a>
-            <a href="#tien-ich" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">TIỆN ÍCH</a>
+            @foreach($navLeft as $item)
+                <a href="{{ $item['href'] ?: '#' }}" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">{{ $item['label'] }}</a>
+            @endforeach
         </nav>
 
         {{-- Center Logo --}}
@@ -23,10 +34,9 @@
 
         {{-- Right Navigation --}}
         <nav class="ldp-header__nav ldp-header__nav--right" aria-label="Điều hướng phải">
-            <a href="#luu-tru-dai-ngay" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">LƯU TRÚ DÀI NGÀY</a>
-            <a href="#chinh-sach" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">CHÍNH SÁCH</a>
-            <a href="#chu-dau-tu" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">CHỦ ĐẦU TƯ</a>
-            <a href="#lien-he" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">LIÊN HỆ</a>
+            @foreach($navRight as $item)
+                <a href="{{ $item['href'] ?: '#' }}" class="ldp-header__link font-body-bold fs-nav text-dark text-uppercase">{{ $item['label'] }}</a>
+            @endforeach
         </nav>
 
         {{-- Mobile Hamburger --}}
@@ -39,14 +49,9 @@
 
     {{-- Mobile Drawer --}}
     <nav class="ldp-header__drawer" id="js-mobile-menu-drawer" aria-label="Menu di động">
-        <a href="#tong-quan" class="font-body-bold fs-body text-dark text-uppercase">TỔNG QUAN</a>
-        <a href="#vi-tri" class="font-body-bold fs-body text-dark text-uppercase">VỊ TRÍ</a>
-        <a href="#san-pham" class="font-body-bold fs-body text-dark text-uppercase">SẢN PHẨM</a>
-        <a href="#tien-ich" class="font-body-bold fs-body text-dark text-uppercase">TIỆN ÍCH</a>
-        <a href="#luu-tru-dai-ngay" class="font-body-bold fs-body text-dark text-uppercase">LƯU TRÚ DÀI NGÀY</a>
-        <a href="#chinh-sach" class="font-body-bold fs-body text-dark text-uppercase">CHÍNH SÁCH</a>
-        <a href="#chu-dau-tu" class="font-body-bold fs-body text-dark text-uppercase">CHỦ ĐẦU TƯ</a>
-        <a href="#lien-he" class="font-body-bold fs-body text-dark text-uppercase">LIÊN HỆ</a>
+        @foreach(array_merge($navLeft, $navRight) as $item)
+            <a href="{{ $item['href'] ?: '#' }}" class="font-body-bold fs-body text-dark text-uppercase">{{ $item['label'] }}</a>
+        @endforeach
     </nav>
 </header>
 

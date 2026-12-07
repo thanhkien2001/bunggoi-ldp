@@ -54,7 +54,10 @@ export function initLightbox() {
         const trigger = e.target.closest('.js-lightbox-trigger');
         if (!trigger) return;
 
-        const src = trigger.getAttribute('data-lightbox-src') || trigger.getAttribute('src');
+        const desktopSrc = trigger.getAttribute('data-lightbox-src') || trigger.getAttribute('src');
+        const mobileSrc = trigger.getAttribute('data-lightbox-mobile-src');
+        const isMobile = window.matchMedia('(max-width: 767px)').matches;
+        const src = (isMobile && mobileSrc) ? mobileSrc : desktopSrc;
         const alt = trigger.getAttribute('data-lightbox-alt') || trigger.getAttribute('alt') || '';
         if (src) {
             e.preventDefault();

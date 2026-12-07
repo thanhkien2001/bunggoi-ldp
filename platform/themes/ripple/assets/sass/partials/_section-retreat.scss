@@ -219,12 +219,16 @@
         margin: u(24) auto 0;
     }
 
-    // Black + gold award ribbon (gold bands are baked into the WebP)
+    // Black + gold award ribbon (gold bands are baked into the WebP, supports desktop/mobile override)
     &__ribbon--award {
         width: u(211.5);
         height: u(352.5);
         padding-top: u(100);
-        background: url('../images/ribbon-dot-property.webp') no-repeat center top / 100% 100%;
+        background: var(--ribbon-bg-desktop, url('../images/ribbon-dot-property.webp')) no-repeat center top / 100% 100%;
+
+        @media (max-width: 767px) {
+            background-image: var(--ribbon-bg-mobile, var(--ribbon-bg-desktop, url('../images/ribbon-dot-property.webp')));
+        }
     }
 
     &__award-title {

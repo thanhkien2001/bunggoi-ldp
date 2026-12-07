@@ -1,21 +1,27 @@
 @php
-    $registerImage = theme_option('bg_register_image')
-        ? RvMedia::getImageUrl(theme_option('bg_register_image'))
-        : asset('themes/ripple/images/register-villa.webp');
-    $registerHeading = theme_option('bg_register_heading') ?: 'NHẬN BẢNG GIÁ VÀ GIỎ HÀNG RIÊNG';
-    $registerBtnText = theme_option('bg_register_btn') ?: 'NHẬN TÀI LIỆU';
+    $registerMedia = ldp_opt_responsive_media('bg_register_image', 'bg_register_image_mobile', 'themes/ripple/images/register-villa.webp');
+    $registerHeading = ldp_opt_text('bg_register_heading', 'NHẬN BẢNG GIÁ VÀ GIỎ HÀNG RIÊNG');
+    $registerConsent = ldp_opt_text('bg_register_consent_text', 'Tôi đồng ý nhận tư vấn và chấp thuận Chính sách bảo mật.');
+    $registerBtnText = ldp_opt_text('bg_register_btn', 'NHẬN TÀI LIỆU');
+    $demands = ldp_opt_repeater('bg_register_demands', [
+        ['label' => 'Để ở'],
+        ['label' => 'Nghỉ vài ngày'],
+        ['label' => 'Đầu tư cho thuê'],
+    ]);
+    $defaultDemand = $demands[0]['label'] ?? 'Để ở';
     $contactEndpoint = Route::has('public.send.contact') ? route('public.send.contact') : '#';
 @endphp
 
 <section class="s-lead" id="dang-ky-nhan-thong-tin">
     {{-- Left Villa Perspective Visual --}}
     <div class="s-lead__media">
-        <img
-            src="{{ $registerImage }}"
-            alt="Phối cảnh biệt thự Búng Gội Verdura Estate"
-            class="s-lead__img"
-            loading="lazy"
-        >
+        @include('theme.ripple::partials.landing.responsive-picture', [
+            'desktop' => $registerMedia['desktop'],
+            'mobile'  => $registerMedia['mobile'],
+            'alt'     => 'Phối cảnh biệt thự Búng Gội Verdura Estate',
+            'class'   => 's-lead__img',
+            'attrs'   => 'loading="lazy"',
+        ])
     </div>
 
     {{-- Right Cream Registration Panel --}}
@@ -33,7 +39,7 @@
                 novalidate
             >
                 @csrf
-                <input type="hidden" name="demand" id="js-lead-demand" value="Để ở">
+                <input type="hidden" name="demand" id="js-lead-demand" value="{{ $defaultDemand }}">
 
                 {{-- Họ và tên* --}}
                 <div class="s-lead__field">
@@ -96,15 +102,11 @@
                 <div class="s-lead__field s-lead__field--demand">
                     <span class="s-lead__demand-label font-body fs-body-lg text-dark">Nhu cầu</span>
                     <div class="s-lead__demand-group" role="group" aria-label="Chọn nhu cầu">
-                        <button type="button" class="s-lead__demand-btn font-body fs-body-lg is-active" data-demand="Để ở">
-                            Để ở
-                        </button>
-                        <button type="button" class="s-lead__demand-btn font-body fs-body-lg" data-demand="Nghỉ vài ngày">
-                            Nghỉ vài ngày
-                        </button>
-                        <button type="button" class="s-lead__demand-btn font-body fs-body-lg" data-demand="Đầu tư cho thuê">
-                            Đầu tư cho thuê
-                        </button>
+                        @foreach($demands as $idx => $demand)
+                            <button type="button" class="s-lead__demand-btn font-body fs-body-lg {{ $idx === 0 ? 'is-active' : '' }}" data-demand="{{ $demand['label'] }}">
+                                {{ $demand['label'] }}
+                            </button>
+                        @endforeach
                     </div>
                 </div>
 
@@ -125,7 +127,7 @@
                 <label class="s-lead__consent font-body fs-caption text-dark">
                     <input type="checkbox" name="consent" id="lead-consent" class="s-lead__checkbox" required>
                     <span class="s-lead__checkbox-box" aria-hidden="true"></span>
-                    <span>Tôi đồng ý nhận tư vấn và chấp thuận Chính sách bảo mật.</span>
+                    <span>{{ $registerConsent }}</span>
                 </label>
 
                 {{-- CTA Button --}}

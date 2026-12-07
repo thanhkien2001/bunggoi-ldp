@@ -1,23 +1,48 @@
 @php
-    $footerBg = theme_option('bg_footer_bg')
-        ? RvMedia::getImageUrl(theme_option('bg_footer_bg'))
-        : asset('themes/ripple/images/footer-pool.webp');
-    $footerLogo = theme_option('bg_logo_footer')
-        ? RvMedia::getImageUrl(theme_option('bg_logo_footer'))
-        : asset('themes/ripple/images/logo-bunggoi-white.svg');
-    $hotline = theme_option('bg_hotline') ?: '0903.40.61.86';
+    $footerBg = ldp_opt_responsive_media('bg_footer_bg', 'bg_footer_bg_mobile', 'themes/ripple/images/footer-pool.webp');
+    $footerLogo = ldp_opt_media('bg_logo_footer', 'themes/ripple/images/logo-bunggoi-white.svg');
+    $hotline = ldp_opt_text('bg_hotline', '0903.40.61.86');
     $hotlineTel = preg_replace('/[^0-9+]/', '', $hotline);
 
-    $fbUrl = theme_option('bg_social_fb') ?: '#';
-    $ytUrl = theme_option('bg_social_yt') ?: '#';
-    $ttUrl = theme_option('bg_social_tt') ?: '#';
-    $zaloUrl = theme_option('bg_social_zalo') ?: 'https://zalo.me/' . $hotlineTel;
-    $inUrl = theme_option('bg_social_in') ?: '#';
+    $footerBrand = ldp_opt_text('bg_footer_brand', 'BÚNG GỘI VERDURA ESTATE');
+    $footerDev = ldp_opt_text('bg_footer_dev', 'Hata Homes (thành viên Hata Corp)');
+    $footerAddr = ldp_opt_text('bg_footer_addr', 'Mặt đường Búng Gội, xã Cửa Dương, đặc khu Phú Quốc');
+    $galleryHeading = ldp_opt_text('bg_footer_gallery_heading', 'Sales Gallery:');
+
+    $galleries = ldp_opt_repeater('bg_footer_galleries', [
+        [
+            'title'   => '(1) Tại Búng Gội, Đặc khu Phú Quốc',
+            'address' => 'Clubhouse 01, Búng Gội Verdura Estate, Mặt đường Búng Gội, xã Cửa Dương, đặc khu Phú Quốc, tỉnh An Giang',
+        ],
+        [
+            'title'   => '(2) Tại Bãi Trường, Đặc khu Phú Quốc',
+            'address' => 'HATA Homes Gallery, tầng 1 TTTM TR Mall, Bãi Trường, đặc khu Phú Quốc, tỉnh An Giang',
+        ],
+        [
+            'title'   => '(3) Tại trụ sở chính Hà Nội',
+            'address' => 'Tầng 3 - Tòa nhà Sao Mai, số 19 Lê Văn Lương, phường Thanh Xuân, Hà Nội',
+        ],
+    ]);
+
+    $ctaText = ldp_opt_text('bg_footer_cta_text', 'ĐẶT LỊCH HẸN');
+    $ctaUrl = ldp_opt_text('bg_footer_cta_url', '#dang-ky-nhan-thong-tin');
+    $disclaimer = ldp_opt_text('bg_footer_disclaimer', 'Hình ảnh phối cảnh mang tính minh họa. Thông tin chính thức theo hợp đồng ký kết giữa chủ đầu tư và khách hàng.');
+
+    $fbUrl = ldp_opt_text('bg_social_fb', '#');
+    $ytUrl = ldp_opt_text('bg_social_yt', '#');
+    $ttUrl = ldp_opt_text('bg_social_tt', '#');
+    $zaloUrl = ldp_opt_text('bg_social_zalo', 'https://zalo.me/' . $hotlineTel);
+    $inUrl = ldp_opt_text('bg_social_in', '#');
 @endphp
 
 <footer class="s-footer" id="lien-he">
     <div class="s-footer__bg">
-        <img src="{{ $footerBg }}" alt="Bể bơi chuẩn resort 25m Búng Gội Verdura Estate" loading="lazy">
+        @include('theme.ripple::partials.landing.responsive-picture', [
+            'desktop' => $footerBg['desktop'],
+            'mobile'  => $footerBg['mobile'],
+            'alt'     => 'Bể bơi chuẩn resort 25m Búng Gội Verdura Estate',
+            'attrs'   => 'loading="lazy"',
+        ])
     </div>
 
     <div class="ldp-container s-footer__inner">
@@ -27,23 +52,23 @@
             {{-- Left: Project Info & Sales Galleries --}}
             <div class="s-footer__left">
                 <h2 class="s-footer__brand-title font-body-bold fs-body-lg text-white text-uppercase">
-                    BÚNG GỘI VERDURA ESTATE
+                    {{ $footerBrand }}
                 </h2>
 
                 <div class="s-footer__info-list font-body fs-caption text-white">
-                    <p><strong class="font-body-bold">Đơn vị phát triển:</strong> Hata Homes (thành viên Hata Corp)</p>
-                    <p><strong class="font-body-bold">Địa chỉ dự án:</strong> Mặt đường Búng Gội, xã Cửa Dương, đặc khu Phú Quốc</p>
-                    <p><strong class="font-body-bold">Sales Gallery:</strong></p>
-                    <p>(1) Tại Búng Gội, Đặc khu Phú Quốc<br>Clubhouse 01, Búng Gội Verdura Estate, Mặt đường Búng Gội, xã Cửa Dương, đặc khu Phú Quốc, tỉnh An Giang</p>
-                    <p>(2) Tại Bãi Trường, Đặc khu Phú Quốc<br>HATA Homes Gallery, tầng 1 TTTM TR Mall, Bãi Trường, đặc khu Phú Quốc, tỉnh An Giang</p>
-                    <p>(3) Tại trụ sở chính Hà Nội<br>Tầng 3 - Tòa nhà Sao Mai, số 19 Lê Văn Lương, phường Thanh Xuân, Hà Nội</p>
+                    <p><strong class="font-body-bold">Đơn vị phát triển:</strong> {{ $footerDev }}</p>
+                    <p><strong class="font-body-bold">Địa chỉ dự án:</strong> {{ $footerAddr }}</p>
+                    <p><strong class="font-body-bold">{{ $galleryHeading }}</strong></p>
+                    @foreach($galleries as $gal)
+                        <p>{{ $gal['title'] ?? '' }}<br>{{ $gal['address'] ?? '' }}</p>
+                    @endforeach
                 </div>
             </div>
 
             {{-- Right: Gold Pill CTA + Hotline + Green-on-White Social Icons --}}
             <div class="s-footer__right">
-                <a href="#dang-ky-nhan-thong-tin" class="s-footer__cta ldp-btn ldp-btn--gold text-uppercase">
-                    <span class="s-footer__cta-label font-body-bold fs-heading-md text-gradient-number">ĐẶT LỊCH HẸN</span>
+                <a href="{{ $ctaUrl }}" class="s-footer__cta ldp-btn ldp-btn--gold text-uppercase">
+                    <span class="s-footer__cta-label font-body-bold fs-heading-md text-gradient-number">{{ $ctaText }}</span>
                 </a>
 
                 <a href="tel:{{ $hotlineTel }}" class="s-footer__hotline font-body-bold fs-heading-md text-white">
@@ -83,7 +108,7 @@
         </div>
 
         <p class="s-footer__disclaimer font-body fs-xxs text-white">
-            Hình ảnh phối cảnh mang tính minh họa. Thông tin chính thức theo hợp đồng ký kết giữa chủ đầu tư và khách hàng.
+            {{ $disclaimer }}
         </p>
     </div>
 </footer>

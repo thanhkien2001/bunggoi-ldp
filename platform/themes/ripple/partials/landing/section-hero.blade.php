@@ -1,16 +1,16 @@
 @php
-    $heroImage = theme_option('bg_hero_image')
-        ? RvMedia::getImageUrl(theme_option('bg_hero_image'))
-        : asset('themes/ripple/images/hero-entrance.webp');
+    $heroMedia = ldp_opt_responsive_media('bg_hero_image', 'bg_hero_image_mobile', 'themes/ripple/images/hero-entrance.webp');
+    $heroAlt = ldp_opt_text('bg_hero_alt', 'Cổng chào Búng Gội Verdura Estate - Urban Retreat in Phu Quoc');
 @endphp
 
 <section class="s-hero" id="top">
     <div class="s-hero__media">
-        <img
-            src="{{ $heroImage }}"
-            alt="Cổng chào Búng Gội Verdura Estate - Urban Retreat in Phu Quoc"
-            class="s-hero__img"
-            fetchpriority="high"
-        >
+        @include('theme.ripple::partials.landing.responsive-picture', [
+            'desktop' => $heroMedia['desktop'],
+            'mobile'  => $heroMedia['mobile'],
+            'alt'     => $heroAlt,
+            'class'   => 's-hero__img',
+            'attrs'   => 'fetchpriority="high"',
+        ])
     </div>
 </section>

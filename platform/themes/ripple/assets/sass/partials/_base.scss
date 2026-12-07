@@ -47,6 +47,10 @@ body {
     display: block;
 }
 
+:where(.landing-page-wrapper picture) {
+    display: contents;
+}
+
 :where(.landing-page-wrapper a) {
     color: inherit;
     text-decoration: none;
