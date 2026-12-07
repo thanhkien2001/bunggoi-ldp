@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Section 13: Footer (Resort Pool Background, Info, CTA, Hotline & Socials)
+   Section 13: Footer (Resort Pool Background, Info, Gold CTA, Green Socials)
    ========================================================================== */
 
 .s-footer {
     position: relative;
     width: 100%;
-    min-height: clamp(500px, 40vw, 580px);
-    padding: clamp(48px, 5.5vw, 80px) 0 clamp(28px, 3vw, 42px);
+    min-height: max(460px, u(506));
+    padding: max(48px, u(64)) 0 max(28px, u(44));
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -30,10 +30,10 @@
             position: absolute;
             inset: 0;
             background: linear-gradient(
-                180deg,
-                rgba(26, 86, 52, 0.56) 0%,
-                rgba(22, 66, 42, 0.78) 54%,
-                rgba(23, 62, 42, 0.94) 100%
+                120deg,
+                rgba(16, 100, 52, 0.8) 0%,
+                rgba(21, 74, 44, 0.72) 52%,
+                rgba(22, 62, 40, 0.86) 100%
             );
         }
     }
@@ -41,31 +41,32 @@
     &__inner {
         position: relative;
         z-index: 2;
+        padding-inline: u(28);
     }
 
     &__logo {
-        width: clamp(92px, 8.8vw, 128px);
+        width: max(92px, u(114));
         height: auto;
-        margin-bottom: clamp(18px, 2.2vw, 28px);
+        margin-bottom: max(18px, u(32));
     }
 
     &__grid {
         display: grid;
         grid-template-columns: 1.55fr 0.85fr;
-        gap: clamp(28px, 4vw, 56px);
+        gap: u(48);
         align-items: start;
-        margin-bottom: clamp(24px, 3vw, 38px);
+        margin-bottom: max(22px, u(28));
     }
 
     &__brand-title {
-        margin-bottom: 10px;
-        letter-spacing: 0.02em;
+        margin-bottom: u(6);
+        letter-spacing: 0.015em;
     }
 
     &__info-list {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: u(4);
         line-height: 1.48;
     }
 
@@ -74,16 +75,32 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: clamp(18px, 2.2vw, 28px);
+        margin-top: u(-12);
     }
 
     &__cta {
-        min-width: clamp(230px, 22vw, 326px);
-        padding: clamp(12px, 1.2vw, 16px) clamp(28px, 3vw, 44px);
+        min-width: max(220px, u(328));
+        height: max(46px, u(54));
+        padding: 0 u(32);
+        background: $color-gold-strong;
+        margin-bottom: max(28px, u(84));
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+
+        &:hover {
+            background: #f8e2b2;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+        }
+    }
+
+    &__cta-label {
+        padding: 0.12em 0.04em;
+        line-height: 1.15;
+        letter-spacing: 0.015em;
     }
 
     &__hotline {
-        letter-spacing: 0.03em;
+        letter-spacing: 0.02em;
+        margin-bottom: max(14px, u(18));
         transition: color 0.25s ease;
 
         &:hover {
@@ -95,45 +112,62 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 14px;
+        gap: max(10px, u(15));
     }
 
     &__social-link {
-        width: 34px;
-        height: 34px;
-        border-radius: 5px;
+        width: max(30px, u(33));
+        height: max(30px, u(33));
+        border-radius: u(5);
         background: $color-white;
-        color: $color-primary-deep;
+        color: #009647;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: transform 0.25s ease, background-color 0.25s ease;
+        transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 
         svg {
-            width: 20px;
-            height: 20px;
+            width: max(18px, u(20));
+            height: max(18px, u(20));
         }
 
         &:hover {
-            transform: translateY(-3px);
-            background: $color-gold;
+            transform: translateY(-2px);
+            background: $color-gold-strong;
+            color: #0d7640;
         }
+    }
+
+    &__zalo-text {
+        font-size: max(9px, u(11));
+        line-height: 1;
+        letter-spacing: -0.02em;
     }
 
     &__disclaimer {
         position: relative;
         z-index: 2;
-        opacity: 0.82;
+        opacity: 0.85;
     }
 
     @media (max-width: $bp-md) {
+        &__inner {
+            padding-inline: 0;
+        }
+
         &__grid {
             grid-template-columns: 1fr;
+            gap: 28px;
         }
 
         &__right {
             align-items: flex-start;
             text-align: left;
+            margin-top: 0;
+        }
+
+        &__cta {
+            margin-bottom: 24px;
         }
     }
 }

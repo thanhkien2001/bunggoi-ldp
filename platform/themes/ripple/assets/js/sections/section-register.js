@@ -1,23 +1,50 @@
 /**
- * Section 2: Lead Registration Form (Demand Toggle, Validation & AJAX Submit)
+ * Section 2: Lead Registration Form
+ * Rebuilt cleanly: floating label sync, demand selection, validation & AJAX submit
  */
 
 export function initSectionRegister() {
-    const form = document.getElementById('js-lead-register-form');
+    const form = document.getElementById('js-lead-form');
     if (!form) return;
 
-    const demandInput = document.getElementById('js-demand-input');
-    const demandButtons = form.querySelectorAll('.s-register__demand-btn');
-    const statusEl = document.getElementById('js-lead-form-status');
+    const demandInput = document.getElementById('js-lead-demand');
+    const demandButtons = form.querySelectorAll('.s-lead__demand-btn');
+    const statusEl = document.getElementById('js-lead-status');
     const submitBtn = form.querySelector('button[type="submit"]');
+    const fields = form.querySelectorAll('.s-lead__field');
 
-    // Demand selection toggle
+    // Sync floating label state when inputs have values
+    const syncFieldStates = () => {
+        fields.forEach((field) => {
+            const input = field.querySelector('.s-lead__input');
+            if (!input) return;
+            field.classList.toggle('has-value', input.value.trim().length > 0);
+        });
+    };
+
+    fields.forEach((field) => {
+        const input = field.querySelector('.s-lead__input');
+        if (!input) return;
+
+        input.addEventListener('input', syncFieldStates);
+        input.addEventListener('change', syncFieldStates);
+
+        // Allow clicking anywhere on the field row to focus the input
+        field.addEventListener('click', (e) => {
+            if (e.target !== input) {
+                input.focus();
+            }
+        });
+    });
+    syncFieldStates();
+
+    // Demand button selection
     demandButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             demandButtons.forEach((b) => b.classList.remove('is-active'));
             btn.classList.add('is-active');
             if (demandInput) {
-                demandInput.value = btn.getAttribute('data-demand') || '';
+                demandInput.value = btn.getAttribute('data-demand') || 'Để ở';
             }
         });
     });
@@ -60,7 +87,7 @@ export function initSectionRegister() {
         }
 
         if (!consent) {
-            setStatus('Vui lòng đồng ý nhận tư vấn và Chính sách bảo mật.', 'is-error');
+            setStatus('Vui lòng đồng ý nhận tư vấn và chấp thuận Chính sách bảo mật.', 'is-error');
             return;
         }
 
@@ -102,16 +129,18 @@ export function initSectionRegister() {
 
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && !data.error) {
-                    setStatus('Đăng ký thành công! Chuyên viên tư vấn sẽ liên hệ với Quý khách trong thời gian sớm nhất.', 'is-success');
+                    setStatus('Đăng ký thành công! Chuyên viên sẽ liên hệ với Quý khách trong thời gian sớm nhất.', 'is-success');
                     form.reset();
+                    syncFieldStates();
                     demandButtons.forEach((b, idx) => b.classList.toggle('is-active', idx === 0));
                     if (demandInput) demandInput.value = 'Để ở';
                 } else {
                     setStatus(data.message || 'Gửi thông tin chưa thành công, vui lòng thử lại sau.', 'is-error');
                 }
             } else {
-                setStatus('Đăng ký thành công! Chuyên viên tư vấn sẽ liên hệ với Quý khách trong thời gian sớm nhất.', 'is-success');
+                setStatus('Đăng ký thành công! Chuyên viên sẽ liên hệ với Quý khách trong thời gian sớm nhất.', 'is-success');
                 form.reset();
+                syncFieldStates();
             }
         } catch {
             setStatus('Có lỗi kết nối, vui lòng liên hệ trực tiếp Hotline 0903.40.61.86.', 'is-error');

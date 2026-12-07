@@ -1,5 +1,6 @@
 /**
- * Section 6: 6 Dòng Sản Phẩm — Interactive Tabs & 3D Floorplan Carousel
+ * Section 6: 6 Dòng Sản Phẩm
+ * Handles product tab switching & 3D isometric floorplan carousel.
  */
 
 export function initSectionProducts() {
@@ -66,7 +67,6 @@ export function initSectionProducts() {
         fpNext.addEventListener('click', () => showFloorplan(currentFpIndex + 1));
     }
 
-    // Touch swipe for floorplan carousel
     if (fpStage) {
         let touchStartX = 0;
         fpStage.addEventListener(
@@ -88,23 +88,20 @@ export function initSectionProducts() {
         );
     }
 
-    // Switch product tab
     const renderProduct = (key) => {
         const item = productsData[key];
         if (!item) return;
 
         if (showcase) showcase.classList.add('is-switching');
 
-        setTimeout(() => {
+        window.setTimeout(() => {
             if (titleEl) titleEl.textContent = item.title;
             if (floorsEl) floorsEl.textContent = item.floors;
             if (areaEl) areaEl.textContent = item.area;
             if (unitsEl) unitsEl.textContent = item.units;
 
             if (locationEl && Array.isArray(item.location)) {
-                locationEl.innerHTML = item.location
-                    .map((line) => `<div>${line}</div>`)
-                    .join('');
+                locationEl.innerHTML = item.location.map((line) => `<div>${line}</div>`).join('');
             }
 
             if (extEl && item.exterior) {
@@ -143,7 +140,7 @@ export function initSectionProducts() {
             }
 
             if (showcase) showcase.classList.remove('is-switching');
-        }, 160);
+        }, 150);
     };
 
     tabs.forEach((tab) => {

@@ -1,7 +1,7 @@
 @php
     $extImg = asset('themes/ripple/images/product-exterior-1.webp');
-    $intImg1 = asset('themes/ripple/images/product-interior-1.webp');
-    $intImg2 = asset('themes/ripple/images/product-interior-2.webp');
+    $intImg1 = asset('themes/ripple/images/product-interior-2.webp');
+    $intImg2 = asset('themes/ripple/images/product-interior-1.webp');
     $fp1 = asset('themes/ripple/images/product-floorplan-t1.webp');
     $fp2 = asset('themes/ripple/images/product-floorplan-t2.webp');
     $fp3 = asset('themes/ripple/images/product-floorplan-t3.webp');
@@ -98,36 +98,37 @@
 
 <section class="s-products ldp-section-cream" id="san-pham" data-products='@json($productsData)'>
     <div class="ldp-container">
-        <div class="s-products__header text-center js-reveal">
-            <h2 class="s-products__title font-display-semibold fs-heading-xl text-primary text-uppercase">
-                <span>6 DÒNG SẢN PHẨM</span>
-                <span>1 NHỊP SỐNG GIAO HOÀ VỚI THIÊN NHIÊN</span>
+        {{-- Section Header --}}
+        <header class="s-products__header text-center js-reveal">
+            <h2 class="s-products__title font-body-bold fs-heading-lg text-uppercase">
+                <span class="text-gradient-heading">6 DÒNG SẢN PHẨM</span>
+                <span class="text-gradient-heading">1 NHỊP SỐNG GIAO HOÀ VỚI THIÊN NHIÊN</span>
             </h2>
-            <p class="font-body fs-body-lg text-dark">
+            <p class="s-products__desc font-body fs-body-lg text-dark">
                 6 dòng sản phẩm nhà vườn và biệt thự cho những nhu cầu sống và nghỉ dưỡng khác nhau. Thiết kế sân vườn, ban công rộng cùng khoảng lùi trước – sau hợp lý giúp đưa trọn ánh sáng tự nhiên, gió trời và mảng xanh vào từng không gian, nhưng vẫn đảm bảo sự riêng tư tuyệt đối cho gia chủ.
             </p>
-        </div>
+        </header>
 
-        {{-- Interactive Product Tabs (Row 1: 3 tabs, Row 2: 4 tabs) --}}
+        {{-- 2-Row Product Tabs --}}
         <div class="s-products__tabs js-reveal" role="tablist" aria-label="Các dòng sản phẩm">
             <div class="s-products__tabs-row">
-                <button type="button" class="ldp-tab font-body-bold fs-caption text-uppercase is-active" role="tab" aria-selected="true" data-product-key="willow-signature">WILLOW VILLA SIGNATURE</button>
-                <button type="button" class="ldp-tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="willow-villa">WILLOW VILLA</button>
-                <button type="button" class="ldp-tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="pine-town-villa">PINE TOWN VILLA</button>
+                <button type="button" class="s-products__tab font-body-bold fs-caption text-uppercase is-active" role="tab" aria-selected="true" data-product-key="willow-signature">WILLOW VILLA SIGNATURE</button>
+                <button type="button" class="s-products__tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="willow-villa">WILLOW VILLA</button>
+                <button type="button" class="s-products__tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="pine-town-villa">PINE TOWN VILLA</button>
             </div>
             <div class="s-products__tabs-row">
-                <button type="button" class="ldp-tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="fern-townhouse-1">FERN TOWNHOUSE</button>
-                <button type="button" class="ldp-tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="fern-townhouse-star">FERN TOWNHOUSE*</button>
-                <button type="button" class="ldp-tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="fern-townhouse-2">FERN TOWNHOUSE</button>
-                <button type="button" class="ldp-tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="mint-townhouse">MINT TOWNHOUSE</button>
+                <button type="button" class="s-products__tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="fern-townhouse-1">FERN TOWNHOUSE</button>
+                <button type="button" class="s-products__tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="fern-townhouse-star">FERN TOWNHOUSE*</button>
+                <button type="button" class="s-products__tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="fern-townhouse-2">FERN TOWNHOUSE</button>
+                <button type="button" class="s-products__tab font-body-bold fs-caption text-uppercase" role="tab" aria-selected="false" data-product-key="mint-townhouse">MINT TOWNHOUSE</button>
             </div>
         </div>
 
-        {{-- Product Details Showcase --}}
+        {{-- Product Showcase Grid --}}
         <div class="s-products__showcase js-reveal" id="js-product-showcase">
-            {{-- Left: Product Title + Spec Table + 3D Floor Plan Carousel --}}
-            <div class="s-products__info">
-                <h3 class="s-products__name font-display-semibold fs-heading-sm text-primary text-uppercase" id="js-product-title">
+            {{-- Left Column: Title, Specs & Large 3D Floor Plan Carousel --}}
+            <div class="s-products__left">
+                <h3 class="s-products__name font-body-bold fs-body-lg text-gradient-heading text-uppercase" id="js-product-title">
                     {{ $defaultProduct['title'] }}
                 </h3>
 
@@ -136,7 +137,7 @@
                         <div class="font-body-bold fs-caption text-dark">Số tầng</div>
                         <div class="s-products__spec-val font-body-bold fs-caption text-dark" id="js-product-floors">{{ $defaultProduct['floors'] }}</div>
                     </div>
-                    <div class="s-products__spec-row">
+                    <div class="s-products__spec-row s-products__spec-row--top">
                         <div class="font-body-bold fs-caption text-dark">Vị trí</div>
                         <div class="s-products__spec-val font-body-bold fs-caption text-dark" id="js-product-location">
                             @foreach($defaultProduct['location'] as $line)
@@ -154,11 +155,11 @@
                     </div>
                 </div>
 
-                {{-- 3D Isometric Floor Plan Carousel (T1 / T2 / T3) --}}
+                {{-- 3D Isometric Floor Plan Carousel (Large 438x395 stage + Crisp Tall Chevrons) --}}
                 <div class="s-products__floorplan" id="js-floorplan-carousel">
                     <button type="button" class="s-products__fp-arrow s-products__fp-arrow--prev" id="js-fp-prev" aria-label="Mặt bằng tầng trước">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path d="M15 18l-6-6 6-6"/>
+                        <svg viewBox="0 0 22 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 2L3 19L19 36"/>
                         </svg>
                     </button>
 
@@ -178,8 +179,8 @@
                     </div>
 
                     <button type="button" class="s-products__fp-arrow s-products__fp-arrow--next" id="js-fp-next" aria-label="Mặt bằng tầng tiếp theo">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path d="M9 18l6-6-6-6"/>
+                        <svg viewBox="0 0 22 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 2L19 19L3 36"/>
                         </svg>
                     </button>
 
@@ -191,7 +192,7 @@
                 </div>
             </div>
 
-            {{-- Right: Exterior + 2 Interior Photos --}}
+            {{-- Right Column: Exterior + 2 Interior Photos --}}
             <div class="s-products__gallery">
                 <div class="s-products__gallery-main">
                     <img

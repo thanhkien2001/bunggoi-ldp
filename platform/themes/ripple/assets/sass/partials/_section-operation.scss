@@ -3,80 +3,121 @@
    ========================================================================== */
 
 .s-operation {
-    padding-top: clamp(36px, 4.5vw, 68px);
-    padding-bottom: clamp(54px, 6vw, 88px);
+    padding-top: max(40px, u(56));
+    padding-bottom: max(48px, u(72));
     overflow: hidden;
 
     // Subtle right watermark
     &::after {
         content: '';
         position: absolute;
-        top: 0;
-        right: -6%;
-        width: 480px;
-        height: 480px;
-        background: url('../images/logo-bunggoi-header.svg') no-repeat center / contain;
-        opacity: 0.04;
-        filter: grayscale(1);
+        top: u(-60);
+        right: u(-140);
+        width: u(540);
+        height: u(540);
+        background: url('../images/emblem-bunggoi.svg') no-repeat center / contain;
+        opacity: 0.05;
         pointer-events: none;
     }
 
     &__header {
         position: relative;
         z-index: 1;
-        max-width: 680px;
-        margin-bottom: clamp(28px, 3.4vw, 48px);
+        margin-bottom: max(28px, u(48));
     }
 
     &__title {
-        margin-bottom: 14px;
+        display: block;
+        width: fit-content;
         letter-spacing: 0.015em;
+        padding-block: 0.1em;
+        margin: -0.1em 0 u(10);
     }
 
-    // Main Split: 400 TRIỆU/THÁNG + Tệp Khách Thuê
+    &__intro {
+        max-width: u(660);
+
+        .d-desktop-br {
+            @media (max-width: $bp-sm) {
+                display: none;
+            }
+        }
+    }
+
+    // Highlight Split: 400 TRIỆU / THÁNG + Tệp Khách Thuê
     &__highlight {
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: 44% 56%;
-        gap: clamp(24px, 3.4vw, 50px);
-        align-items: center;
-        margin-bottom: clamp(32px, 3.8vw, 52px);
+        grid-template-columns: u(456) 1fr;
+        gap: u(72);
+        align-items: end;
+        margin-bottom: max(36px, u(66));
     }
 
     &__cashflow-label {
-        margin-bottom: 6px;
-        letter-spacing: 0.02em;
+        font-size: max(18px, u(28));
+        line-height: 1.28;
+        padding: 0.18em 0.06em 0.1em 0;
+        margin: -0.18em 0 u(8);
+        padding-left: u(6);
     }
 
     &__cashflow-val {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: clamp(12px, 1.5vw, 22px);
+        gap: u(24);
+    }
+
+    &__cashflow-num {
+        font-size: max(72px, u(156));
+        line-height: 1;
+        letter-spacing: -0.01em;
+        padding: 0.12em 0.04em 0.1em 0;
+        margin: -0.12em 0 -0.1em;
     }
 
     &__cashflow-unit {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        min-width: 112px;
+        width: max-content;
+        min-width: u(144);
+    }
 
-        span:first-child {
-            padding-bottom: 6px;
-            margin-bottom: 6px;
-            border-bottom: 1.5px solid $color-primary;
-        }
+    &__cashflow-unit-top {
+        font-size: max(24px, u(48));
+        line-height: 1.24;
+        padding: 0.16em 0.08em 0.14em 0;
+        margin: -0.16em 0 -0.06em;
+    }
+
+    &__cashflow-line {
+        display: block;
+        width: 100%;
+        height: 1px;
+        margin: u(6) 0 u(8);
+        background: linear-gradient(90deg, #039046 0%, #274a35 100%);
+    }
+
+    &__cashflow-unit-bottom {
+        font-size: max(22px, u(43));
+        line-height: 1.28;
+        padding: 0.24em 0.08em 0.12em 0;
+        margin: -0.22em 0 -0.12em;
+    }
+
+    &__tenants {
+        padding-bottom: u(2);
     }
 
     &__tenants-title {
-        margin-bottom: 10px;
-        letter-spacing: 0.015em;
+        margin-bottom: u(4);
     }
 
     &__tenants-list {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: u(3);
 
         li {
             line-height: 1.45;
@@ -88,24 +129,22 @@
         position: relative;
         z-index: 1;
         background: $color-sand;
-        border-radius: $radius-md;
-        padding: clamp(24px, 3vw, 38px) clamp(20px, 2.8vw, 36px);
-        box-shadow: 0 8px 24px rgba(45, 67, 52, 0.06);
+        border-radius: u(12);
+        padding: u(26) u(26) u(34);
     }
 
     &__asset-heading {
-        margin-bottom: clamp(18px, 2.2vw, 28px);
-        letter-spacing: 0.02em;
+        margin-bottom: u(24);
     }
 
     &__asset-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: 24.8% 24.8% 25.4% 25%;
     }
 
     &__asset-col {
         position: relative;
-        padding: 0 clamp(14px, 1.8vw, 24px);
+        padding: 0 u(22);
 
         &:first-child {
             padding-left: 0;
@@ -118,27 +157,32 @@
         &:not(:last-child)::after {
             content: '';
             position: absolute;
-            top: 4px;
+            top: u(4);
             right: 0;
-            bottom: 4px;
+            bottom: u(4);
             width: 1px;
-            background: rgba(45, 67, 52, 0.22);
+            background: rgba(45, 67, 52, 0.35);
+        }
+
+        p {
+            line-height: 1.45;
         }
     }
 
     &__asset-col-title {
-        margin-bottom: 12px;
-        line-height: 1.38;
+        margin-bottom: u(10);
+        line-height: 1.42;
     }
 
     &__asset-bullets {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: u(3);
 
         li {
             position: relative;
-            padding-left: 14px;
+            padding-left: u(16);
+            line-height: 1.45;
 
             &::before {
                 content: '•';
@@ -152,6 +196,8 @@
     @media (max-width: $bp-lg) {
         &__highlight {
             grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: start;
         }
 
         &__asset-grid {
@@ -165,6 +211,18 @@
     }
 
     @media (max-width: $bp-sm) {
+        &__cashflow-val {
+            gap: 16px;
+        }
+
+        &__cashflow-unit {
+            width: 112px;
+        }
+
+        &__asset-card {
+            padding: 22px 18px 26px;
+        }
+
         &__asset-grid {
             grid-template-columns: 1fr;
             gap: 22px;

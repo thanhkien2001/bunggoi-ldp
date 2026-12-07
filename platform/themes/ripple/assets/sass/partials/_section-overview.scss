@@ -1,21 +1,60 @@
 /* ==========================================================================
    Section 4: Tổng Quan Dự Án (Đủ Riêng Để Chậm Lại)
+   Rebuilt 100% from 1440 x 1810px Artboard using u(px) scaling
    ========================================================================== */
 
 .s-overview {
-    padding-top: clamp(48px, 5vw, 76px);
-    padding-bottom: clamp(52px, 5.5vw, 84px);
+    position: relative;
+    width: 100%;
+    background: linear-gradient(180deg, #039046 0%, #068a44 22%, #0e7b41 58%, #156d3e 100%);
+    color: $color-white;
+    overflow: hidden;
 
-    &__header {
+    // Dark-tinted Búng Gội leaf emblem watermarks
+    &__watermark {
+        position: absolute;
+        pointer-events: none;
+        background: url('../images/emblem-bunggoi.svg') no-repeat center / contain;
+        filter: brightness(0);
+        opacity: 0.05;
+        z-index: 0;
+
+        &--center {
+            top: u(462);
+            left: 50%;
+            transform: translateX(-50%);
+            width: u(685);
+            height: u(420);
+        }
+
+        &--right {
+            top: u(1140);
+            right: u(-440);
+            width: u(950);
+            height: u(582);
+        }
+    }
+
+    &__stage {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+    }
+
+    &__top {
         position: relative;
         z-index: 2;
-        max-width: 1180px;
+        padding-top: u(44);
+    }
+
+    &__header {
+        max-width: u(1200);
         margin-inline: auto;
     }
 
     &__title {
-        margin-bottom: clamp(18px, 2vw, 28px);
-        letter-spacing: 0.02em;
+        letter-spacing: 0.015em;
+        line-height: 1.32;
 
         span {
             display: block;
@@ -23,126 +62,158 @@
     }
 
     &__desc {
-        max-width: 1140px;
-        margin: 0 auto clamp(34px, 3.8vw, 56px);
+        max-width: u(1224);
+        margin: u(18) auto 0;
+        line-height: 1.36;
     }
 
-    // 4 Stats Strip
+    // 4 Stats Row: proportional column widths matching PDF dividers (355 | 714 | 1047)
     &__stats {
-        position: relative;
-        z-index: 2;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: 0.92fr 1.34fr 1.24fr 1.02fr;
         align-items: start;
-        margin-bottom: clamp(16px, 2vw, 28px);
+        margin-top: u(34);
     }
 
     &__stat {
         position: relative;
-        padding: 4px 16px;
+        padding-inline: u(12);
         text-align: center;
 
         &:not(:last-child)::after {
             content: '';
             position: absolute;
-            top: 8px;
+            top: u(20);
             right: 0;
-            bottom: 8px;
+            height: u(115);
             width: 1px;
-            background: rgba(255, 255, 255, 0.32);
+            background: rgba(255, 255, 255, 0.55);
         }
     }
 
     &__stat-num {
         display: block;
-        margin-bottom: 6px;
+        line-height: 1.08;
+        margin-bottom: u(4);
     }
 
     &__stat-label {
         display: block;
-        letter-spacing: 0.02em;
+        line-height: 1.15;
+        letter-spacing: 0.015em;
     }
 
-    // Stream Promenade Cutout Visual
+    // Full-bleed Blended Stream Park Cutout (overlaps behind bottom of stats, 120px gap above table)
     &__visual {
         position: relative;
         z-index: 1;
         width: 100%;
-        margin-top: clamp(-24px, -2vw, -12px);
-        margin-bottom: clamp(32px, 4.5vw, 68px);
+        margin-top: u(-208);
+        margin-bottom: u(122);
 
         img {
             width: 100%;
             height: auto;
-            object-fit: cover;
+            display: block;
         }
     }
 
-    // Spec Table
-    &__table {
+    // Bottom Spec Table + CTA
+    &__bottom {
         position: relative;
         z-index: 2;
-        max-width: 876px;
-        margin: 0 auto clamp(38px, 4.5vw, 64px);
+        padding-inline: clamp(16px, 3vw, 28px);
+        padding-bottom: u(96);
+    }
+
+    &__table {
+        width: 100%;
+        max-width: u(862);
+        margin-inline: auto;
     }
 
     &__row {
         display: grid;
-        grid-template-columns: 44% 56%;
+        grid-template-columns: 54.9% 45.1%;
         align-items: center;
-        gap: 16px;
-        padding: 15px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+        column-gap: u(12);
+        padding: u(13) 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+        line-height: 1.32;
 
         &:last-child {
             border-bottom: none;
         }
 
-        &--metrics {
-            grid-template-columns: repeat(3, 1fr);
-            padding: 18px 0;
-        }
-
         &--top {
             align-items: start;
+        }
+
+        &--metrics {
+            grid-template-columns: 41.2% 46% 12.8%;
+            padding: u(13) 0;
         }
     }
 
     &__metric-col {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: u(2);
+
+        &--end {
+            justify-self: end;
+            white-space: nowrap;
+        }
     }
 
     &__metric-val {
         display: inline-flex;
         align-items: baseline;
-        gap: 3px;
+        gap: u(3);
+        line-height: 1.1;
     }
 
-    &__products-split {
+    &__products {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        gap: 16px 32px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: u(12) u(24);
     }
 
-    &__product-chip {
+    &__product-item {
         display: inline-flex;
-        align-items: center;
-        gap: 10px;
+        align-items: flex-start;
+        gap: u(8);
+
+        strong {
+            line-height: 1.05;
+        }
     }
 
     &__product-meta {
         display: flex;
         flex-direction: column;
-        line-height: 1.25;
+        line-height: 1.18;
+    }
+
+    // Bottom Gold CTA Button (294 x 41px on 1440 artboard)
+    &__cta-wrap {
+        margin-top: u(104);
+        text-align: center;
     }
 
     &__cta {
-        position: relative;
-        z-index: 2;
-        text-align: center;
+        width: u(294);
+        height: u(41);
+        padding: 0;
+        color: #274a35;
+        background: $color-gold-strong;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+
+        &:hover {
+            background: #f8e0af;
+        }
     }
 
     @media (max-width: $bp-md) {
@@ -154,16 +225,46 @@
         &__stat:nth-child(2)::after {
             display: none;
         }
+
+        &__stat:not(:last-child)::after {
+            top: 8px;
+            bottom: 8px;
+            height: auto;
+        }
+
+        &__visual {
+            margin-top: -36px;
+        }
+
+        &__bottom {
+            padding-top: 24px;
+            padding-bottom: 64px;
+        }
+
+        &__cta-wrap {
+            margin-top: 48px;
+        }
     }
 
     @media (max-width: $bp-sm) {
         &__row {
             grid-template-columns: 1fr;
             gap: 6px;
+            padding: 14px 0;
 
             &--metrics {
                 grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
             }
+        }
+
+        &__metric-col--end {
+            justify-self: start;
+        }
+
+        &__cta {
+            width: min(294px, 90%);
+            height: 44px;
         }
     }
 }

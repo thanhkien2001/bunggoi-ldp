@@ -139,18 +139,38 @@
 
   // platform/themes/ripple/assets/js/sections/section-register.js
   function initSectionRegister() {
-    const form = document.getElementById("js-lead-register-form");
+    const form = document.getElementById("js-lead-form");
     if (!form) return;
-    const demandInput = document.getElementById("js-demand-input");
-    const demandButtons = form.querySelectorAll(".s-register__demand-btn");
-    const statusEl = document.getElementById("js-lead-form-status");
+    const demandInput = document.getElementById("js-lead-demand");
+    const demandButtons = form.querySelectorAll(".s-lead__demand-btn");
+    const statusEl = document.getElementById("js-lead-status");
     const submitBtn = form.querySelector('button[type="submit"]');
+    const fields = form.querySelectorAll(".s-lead__field");
+    const syncFieldStates = () => {
+      fields.forEach((field) => {
+        const input = field.querySelector(".s-lead__input");
+        if (!input) return;
+        field.classList.toggle("has-value", input.value.trim().length > 0);
+      });
+    };
+    fields.forEach((field) => {
+      const input = field.querySelector(".s-lead__input");
+      if (!input) return;
+      input.addEventListener("input", syncFieldStates);
+      input.addEventListener("change", syncFieldStates);
+      field.addEventListener("click", (e) => {
+        if (e.target !== input) {
+          input.focus();
+        }
+      });
+    });
+    syncFieldStates();
     demandButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         demandButtons.forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
         if (demandInput) {
-          demandInput.value = btn.getAttribute("data-demand") || "";
+          demandInput.value = btn.getAttribute("data-demand") || "\u0110\u1EC3 \u1EDF";
         }
       });
     });
@@ -161,33 +181,32 @@
       if (type) statusEl.classList.add(type);
     };
     form.addEventListener("submit", async (e) => {
-      var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
       e.preventDefault();
       setStatus("");
-      const name = (((_a = form.querySelector("#lead-name")) == null ? void 0 : _a.value) || "").trim();
-      const phone = (((_b = form.querySelector("#lead-phone")) == null ? void 0 : _b.value) || "").trim();
-      const email = (((_c = form.querySelector("#lead-email")) == null ? void 0 : _c.value) || "").trim();
-      const product = (((_d = form.querySelector("#lead-product")) == null ? void 0 : _d.value) || "").trim();
-      const demand = ((demandInput == null ? void 0 : demandInput.value) || "\u0110\u1EC3 \u1EDF").trim();
-      const contactTime = (((_e = form.querySelector("#lead-time")) == null ? void 0 : _e.value) || "").trim();
-      const consent = (_f = form.querySelector("#lead-consent")) == null ? void 0 : _f.checked;
+      const name = (form.querySelector("#lead-name")?.value || "").trim();
+      const phone = (form.querySelector("#lead-phone")?.value || "").trim();
+      const email = (form.querySelector("#lead-email")?.value || "").trim();
+      const product = (form.querySelector("#lead-product")?.value || "").trim();
+      const demand = (demandInput?.value || "\u0110\u1EC3 \u1EDF").trim();
+      const contactTime = (form.querySelector("#lead-time")?.value || "").trim();
+      const consent = form.querySelector("#lead-consent")?.checked;
       if (!name) {
         setStatus("Vui l\xF2ng nh\u1EADp H\u1ECD v\xE0 t\xEAn.", "is-error");
-        (_g = form.querySelector("#lead-name")) == null ? void 0 : _g.focus();
+        form.querySelector("#lead-name")?.focus();
         return;
       }
       if (!phone || !/^[0-9+\s.-]{8,15}$/.test(phone)) {
         setStatus("Vui l\xF2ng nh\u1EADp S\u1ED1 \u0111i\u1EC7n tho\u1EA1i h\u1EE3p l\u1EC7.", "is-error");
-        (_h = form.querySelector("#lead-phone")) == null ? void 0 : _h.focus();
+        form.querySelector("#lead-phone")?.focus();
         return;
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         setStatus("Vui l\xF2ng nh\u1EADp \u0111\u1ECBa ch\u1EC9 Email h\u1EE3p l\u1EC7.", "is-error");
-        (_i = form.querySelector("#lead-email")) == null ? void 0 : _i.focus();
+        form.querySelector("#lead-email")?.focus();
         return;
       }
       if (!consent) {
-        setStatus("Vui l\xF2ng \u0111\u1ED3ng \xFD nh\u1EADn t\u01B0 v\u1EA5n v\xE0 Ch\xEDnh s\xE1ch b\u1EA3o m\u1EADt.", "is-error");
+        setStatus("Vui l\xF2ng \u0111\u1ED3ng \xFD nh\u1EADn t\u01B0 v\u1EA5n v\xE0 ch\u1EA5p thu\u1EADn Ch\xEDnh s\xE1ch b\u1EA3o m\u1EADt.", "is-error");
         return;
       }
       const actionUrl = form.getAttribute("action");
@@ -198,7 +217,7 @@
       }
       try {
         if (actionUrl && actionUrl !== "#") {
-          const csrfToken = ((_j = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : _j.getAttribute("content")) || "";
+          const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "";
           const payload = new FormData();
           payload.append("name", name);
           payload.append("phone", phone);
@@ -223,18 +242,20 @@
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok && !data.error) {
-            setStatus("\u0110\u0103ng k\xFD th\xE0nh c\xF4ng! Chuy\xEAn vi\xEAn t\u01B0 v\u1EA5n s\u1EBD li\xEAn h\u1EC7 v\u1EDBi Qu\xFD kh\xE1ch trong th\u1EDDi gian s\u1EDBm nh\u1EA5t.", "is-success");
+            setStatus("\u0110\u0103ng k\xFD th\xE0nh c\xF4ng! Chuy\xEAn vi\xEAn s\u1EBD li\xEAn h\u1EC7 v\u1EDBi Qu\xFD kh\xE1ch trong th\u1EDDi gian s\u1EDBm nh\u1EA5t.", "is-success");
             form.reset();
+            syncFieldStates();
             demandButtons.forEach((b, idx) => b.classList.toggle("is-active", idx === 0));
             if (demandInput) demandInput.value = "\u0110\u1EC3 \u1EDF";
           } else {
             setStatus(data.message || "G\u1EEDi th\xF4ng tin ch\u01B0a th\xE0nh c\xF4ng, vui l\xF2ng th\u1EED l\u1EA1i sau.", "is-error");
           }
         } else {
-          setStatus("\u0110\u0103ng k\xFD th\xE0nh c\xF4ng! Chuy\xEAn vi\xEAn t\u01B0 v\u1EA5n s\u1EBD li\xEAn h\u1EC7 v\u1EDBi Qu\xFD kh\xE1ch trong th\u1EDDi gian s\u1EDBm nh\u1EA5t.", "is-success");
+          setStatus("\u0110\u0103ng k\xFD th\xE0nh c\xF4ng! Chuy\xEAn vi\xEAn s\u1EBD li\xEAn h\u1EC7 v\u1EDBi Qu\xFD kh\xE1ch trong th\u1EDDi gian s\u1EDBm nh\u1EA5t.", "is-success");
           form.reset();
+          syncFieldStates();
         }
-      } catch (e2) {
+      } catch {
         setStatus("C\xF3 l\u1ED7i k\u1EBFt n\u1ED1i, vui l\xF2ng li\xEAn h\u1EC7 tr\u1EF1c ti\u1EBFp Hotline 0903.40.61.86.", "is-error");
       } finally {
         if (submitBtn) {
@@ -247,39 +268,36 @@
 
   // platform/themes/ripple/assets/js/sections/section-retreat.js
   function initSectionRetreat() {
-    const section = document.getElementById("urban-retreat");
-    if (!section) return;
-    const cta = section.querySelector(".s-retreat__cta-wrap a");
-    if (cta) {
-      cta.addEventListener("click", () => {
-        const nameInput = document.getElementById("lead-name");
-        if (nameInput) {
-          setTimeout(() => nameInput.focus({ preventScroll: true }), 650);
-        }
-      });
-    }
+    const cta = document.getElementById("js-retreat-cta");
+    if (!cta) return;
+    cta.addEventListener("click", () => {
+      const nameInput = document.getElementById("lead-name");
+      if (nameInput) {
+        window.setTimeout(() => nameInput.focus({ preventScroll: true }), 650);
+      }
+    });
   }
 
   // platform/themes/ripple/assets/js/sections/section-overview.js
   function initSectionOverview() {
-    const counters = document.querySelectorAll("#tong-quan .js-counter");
+    const counters = document.querySelectorAll("#tong-quan .js-overview-counter");
     if (!counters.length || !("IntersectionObserver" in window)) return;
     const animateCounter = (el) => {
       const target = parseInt(el.getAttribute("data-target") || "0", 10);
       if (!target) return;
-      const duration = 900;
+      const duration = 850;
       const startTime = performance.now();
       const step = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         el.textContent = String(Math.round(eased * target));
         if (progress < 1) {
-          requestAnimationFrame(step);
+          window.requestAnimationFrame(step);
         } else {
           el.textContent = String(target);
         }
       };
-      requestAnimationFrame(step);
+      window.requestAnimationFrame(step);
     };
     const observer = new IntersectionObserver(
       (entries) => {
@@ -290,7 +308,7 @@
           }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.35 }
     );
     counters.forEach((counter) => observer.observe(counter));
   }
@@ -299,6 +317,7 @@
   function initSectionLocation() {
     const section = document.getElementById("vi-tri");
     if (!section) return;
+    section.classList.add("is-ready");
   }
 
   // platform/themes/ripple/assets/js/sections/section-products.js
@@ -308,7 +327,7 @@
     let productsData = {};
     try {
       productsData = JSON.parse(section.getAttribute("data-products") || "{}");
-    } catch (e) {
+    } catch {
       return;
     }
     const tabs = section.querySelectorAll("[data-product-key]");
@@ -379,7 +398,7 @@
       const item = productsData[key];
       if (!item) return;
       if (showcase) showcase.classList.add("is-switching");
-      setTimeout(() => {
+      window.setTimeout(() => {
         if (titleEl) titleEl.textContent = item.title;
         if (floorsEl) floorsEl.textContent = item.floors;
         if (areaEl) areaEl.textContent = item.area;
@@ -415,7 +434,7 @@
           currentFpIndex = 0;
         }
         if (showcase) showcase.classList.remove("is-switching");
-      }, 160);
+      }, 150);
     };
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -438,8 +457,10 @@
     if (!zoomBtn) return;
     zoomBtn.addEventListener("click", () => {
       const src = zoomBtn.getAttribute("data-lightbox-src");
-      const alt = zoomBtn.getAttribute("data-lightbox-alt") || "M\u1EB7t b\u1EB1ng t\u1ED5ng th\u1EC3";
-      if (src) openLightbox(src, alt);
+      const alt = zoomBtn.getAttribute("data-lightbox-alt") || "M\u1EB7t b\u1EB1ng t\u1ED5ng th\u1EC3 B\xFAng G\u1ED9i Verdura Estate";
+      if (src) {
+        openLightbox(src, alt);
+      }
     });
   }
 
@@ -447,6 +468,7 @@
   function initSectionLivingPackages() {
     const section = document.getElementById("khong-gian-song");
     if (!section) return;
+    section.classList.add("is-ready");
   }
 
   // platform/themes/ripple/assets/js/sections/section-amenities.js
@@ -456,7 +478,7 @@
     let amenityGroups = {};
     try {
       amenityGroups = JSON.parse(section.getAttribute("data-amenities") || "{}");
-    } catch (e) {
+    } catch {
       return;
     }
     const tabs = section.querySelectorAll("[data-amenity-group]");

@@ -40,10 +40,10 @@
                 </div>
             </div>
 
-            {{-- Right: CTA Button + Hotline + Social Links --}}
+            {{-- Right: Gold Pill CTA + Hotline + Green-on-White Social Icons --}}
             <div class="s-footer__right">
-                <a href="#dang-ky-nhan-thong-tin" class="s-footer__cta ldp-btn ldp-btn--gold font-body-bold fs-heading-md text-black text-uppercase">
-                    ĐẶT LỊCH HẸN
+                <a href="#dang-ky-nhan-thong-tin" class="s-footer__cta ldp-btn ldp-btn--gold text-uppercase">
+                    <span class="s-footer__cta-label font-body-bold fs-heading-md text-gradient-number">ĐẶT LỊCH HẸN</span>
                 </a>
 
                 <a href="tel:{{ $hotlineTel }}" class="s-footer__hotline font-body-bold fs-heading-md text-white">
@@ -70,7 +70,7 @@
                     </a>
 
                     <a href="{{ $zaloUrl }}" target="_blank" rel="noopener noreferrer" class="s-footer__social-link" aria-label="Zalo">
-                        <span class="font-sans-bold fs-xxs">Zalo</span>
+                        <span class="s-footer__zalo-text font-sans-bold">Zalo</span>
                     </a>
 
                     <a href="{{ $inUrl }}" target="_blank" rel="noopener noreferrer" class="s-footer__social-link" aria-label="LinkedIn">

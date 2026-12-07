@@ -6,7 +6,7 @@
 
 <section class="s-masterplan ldp-section-cream" id="mat-bang-tong-the">
     <div class="ldp-container">
-        <h2 class="s-masterplan__title font-display-semibold fs-heading-xl text-primary text-center text-uppercase js-reveal">
+        <h2 class="s-masterplan__title font-body-bold fs-heading-lg text-gradient-heading text-center text-uppercase js-reveal">
             MẶT BẰNG TỔNG THỂ
         </h2>
 
@@ -18,16 +18,16 @@
             <img src="{{ $masterplanImg }}" alt="Mặt bằng tổng thể Búng Gội Verdura Estate" loading="lazy">
         </div>
 
-        <div class="s-masterplan__cta js-reveal">
+        <div class="s-masterplan__cta-wrap js-reveal">
             <button
                 type="button"
-                class="ldp-btn ldp-btn--green font-body-bold fs-btn text-uppercase js-masterplan-zoom"
+                class="s-masterplan__cta ldp-btn ldp-btn--green font-body-bold fs-btn text-uppercase js-masterplan-zoom"
                 data-lightbox-src="{{ $masterplanImg }}"
                 data-lightbox-alt="Chi tiết tổng mặt bằng Búng Gội Verdura Estate"
             >
                 <span>XEM CHI TIẾT TỔNG MẶT BẰNG</span>
-                <svg class="ldp-btn__icon ldp-btn__icon--right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                <svg class="ldp-btn__icon ldp-btn__icon--right" width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 8h25M20 2l6 6-6 6"/>
                 </svg>
             </button>
         </div>

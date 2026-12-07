@@ -3,102 +3,168 @@
    ========================================================================== */
 
 .s-policy {
-    padding-top: clamp(24px, 3vw, 48px);
-    padding-bottom: clamp(56px, 6.2vw, 92px);
+    padding-top: max(40px, u(66));
+    padding-bottom: max(56px, u(92));
     overflow: hidden;
 
+    // Subtle bottom-left emblem watermark
+    &::after {
+        content: '';
+        position: absolute;
+        left: u(-180);
+        bottom: u(-80);
+        width: u(600);
+        height: u(600);
+        background: url('../images/emblem-bunggoi.svg') no-repeat center / contain;
+        opacity: 0.045;
+        pointer-events: none;
+    }
+
     &__header {
-        max-width: 960px;
-        margin: 0 auto clamp(26px, 3vw, 40px);
+        position: relative;
+        z-index: 1;
+        margin: 0 auto u(24);
     }
 
     &__title {
-        margin-bottom: 12px;
-        letter-spacing: 0.015em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: u(4);
+        margin-bottom: u(14);
 
         span {
-            display: block;
+            display: inline-block;
+            letter-spacing: 0.015em;
+            padding: 0.08em 0.04em;
         }
+    }
+
+    &__date {
+        margin: 0;
     }
 
     // 3 White Rounded Summary Cards
     &__summary-grid {
+        position: relative;
+        z-index: 1;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: clamp(14px, 2vw, 24px);
-        margin-bottom: clamp(36px, 4vw, 56px);
+        gap: u(20);
+        margin-bottom: u(46);
     }
 
     &__summary-card {
         background: $color-white;
-        border-radius: $radius-md;
-        padding: clamp(20px, 2.2vw, 28px) 20px;
+        border-radius: u(12);
+        padding: u(16) u(20) u(20);
         text-align: center;
-        box-shadow: 0 6px 20px rgba(45, 67, 52, 0.06);
+        box-shadow: 0 u(4) u(18) rgba(45, 67, 52, 0.045);
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 6px;
+        align-items: center;
+        gap: u(6);
+        min-height: u(102);
+    }
+
+    &__summary-val {
+        font-size: max(28px, u(44));
+        line-height: 1.22;
+        padding: 0.12em 0.04em;
+        margin: -0.12em 0;
+
+        &--lg {
+            font-size: max(28px, u(48));
+        }
     }
 
     &__summary-inline {
         display: inline-flex;
         align-items: baseline;
         justify-content: center;
-        gap: 8px;
+        gap: u(8);
         flex-wrap: wrap;
     }
 
     // Payment Plans Timelines
     &__plans-heading {
-        margin-bottom: clamp(22px, 2.6vw, 34px);
-        letter-spacing: 0.02em;
+        position: relative;
+        z-index: 1;
+        margin-bottom: u(28);
     }
 
     &__plans {
+        position: relative;
+        z-index: 1;
         display: flex;
         flex-direction: column;
-        gap: clamp(22px, 2.6vw, 34px);
-        margin-bottom: clamp(48px, 5.5vw, 84px);
+        gap: u(56);
+        margin-bottom: max(56px, u(92));
     }
 
     &__plan-row {
         display: grid;
-        grid-template-columns: 344px 1fr;
+        grid-template-columns: u(349) 1fr;
         align-items: center;
         gap: 0;
     }
 
-    // Left Outlined Title Box matching the open-top/accent cutout in PDF
+    // Left Notched Outlined Box
     &__plan-box {
         position: relative;
-        border: 1px solid rgba(45, 67, 52, 0.65);
-        border-radius: 5px;
-        padding: 16px 18px;
-        min-height: 74px;
+        min-height: u(64);
+        color: $color-text;
+    }
+
+    &__box-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    &__plan-content {
+        position: relative;
+        z-index: 1;
+        padding: u(0) u(20) u(10) u(20);
+        margin-top: u(-12);
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
-        gap: 10px;
-        background: transparent;
+        gap: u(8);
+
+        &--95 {
+            padding-right: u(26);
+        }
     }
 
     &__plan-name {
-        line-height: 1.32;
-        max-width: 190px;
+        line-height: 1.45;
+        padding-top: u(2);
+        white-space: nowrap;
     }
 
     &__plan-badge {
+        font-size: max(22px, u(34));
+        line-height: 1.05;
+        letter-spacing: 0.01em;
         flex-shrink: 0;
-        text-align: right;
-        line-height: 1.1;
+        padding: 0.1em 0.04em;
+        margin-top: u(-10);
+    }
 
-        &--stack {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-        }
+    &__plan-badge-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: u(4);
+        margin-top: u(-10);
+    }
+
+    &__plan-sub {
+        line-height: 1.1;
     }
 
     // Right Horizontal Timeline
@@ -106,24 +172,24 @@
         position: relative;
         display: flex;
         align-items: flex-start;
-        justify-content: space-around;
-        padding-left: 24px;
-        min-height: 82px;
+        justify-content: space-between;
+        padding-left: u(96);
+        padding-right: u(104);
+        min-height: u(64);
 
-        // Horizontal connector line
         &::before {
             content: '';
             position: absolute;
-            top: 44px;
+            top: u(32);
             left: 0;
             right: 0;
             height: 1px;
-            background: rgba(45, 67, 52, 0.65);
+            background: $color-text;
         }
 
         &--4 {
-            justify-content: space-between;
-            padding-inline: 52px 36px;
+            padding-left: u(96);
+            padding-right: u(104);
         }
     }
 
@@ -134,22 +200,24 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        min-width: 96px;
+        margin-top: u(-9);
+        min-width: u(88);
     }
 
     &__milestone-pct {
-        height: 36px;
-        display: flex;
-        align-items: flex-end;
-        margin-bottom: 4px;
+        font-size: max(20px, u(32));
+        line-height: 1.05;
+        margin-bottom: u(4);
     }
 
     &__milestone-dot {
-        width: 9px;
-        height: 9px;
+        width: u(9);
+        height: u(9);
+        min-width: 7px;
+        min-height: 7px;
         border-radius: 50%;
         background: $color-text;
-        margin: 0 auto 8px;
+        margin: 0 auto u(8);
         transition: transform 0.25s ease, background-color 0.25s ease;
     }
 
@@ -160,114 +228,140 @@
 
     &__milestone-desc {
         line-height: 1.25;
-        max-width: 112px;
+        white-space: nowrap;
     }
 
-    // Special 4th Row (95% Early Payment Ribbon + OR Privilege)
+    // Row 4 Special Ribbon + Polygonal Connector Line
     &__special-track {
         position: relative;
         display: flex;
         align-items: center;
-        gap: 0;
-        padding-left: 0;
+        height: u(108);
     }
 
-    &__special-connector {
-        width: clamp(24px, 4vw, 62px);
-        height: 1px;
-        background: rgba(45, 67, 52, 0.65);
-        flex-shrink: 0;
+    &__special-line {
+        position: absolute;
+        left: 0;
+        top: u(-10);
+        width: 100%;
+        height: u(112);
+        color: $color-text;
+        pointer-events: none;
+    }
+
+    &__ribbon-wrap {
+        position: relative;
+        z-index: 1;
+        margin-left: u(130);
+        align-self: flex-start;
+        margin-top: u(-2);
     }
 
     &__ribbon-25 {
-        position: relative;
-        flex-shrink: 0;
-        width: 106px;
-        padding: 12px 10px 26px;
+        width: u(104);
+        padding: u(10) u(8) u(26);
         background: $gradient-green-btn;
         color: $color-white;
         text-align: center;
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
-        box-shadow: 0 8px 18px rgba(4, 143, 70, 0.25);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    }
+
+    &__ribbon-label {
+        margin-bottom: u(4);
+    }
+
+    &__ribbon-num {
+        font-size: max(26px, u(40.3));
+        line-height: 1;
     }
 
     &__special-or {
         position: relative;
-        flex-shrink: 0;
+        z-index: 1;
+        width: u(170);
+        margin-left: u(68);
+        align-self: flex-start;
+        margin-top: u(22);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         text-align: center;
-        padding: 0 18px;
-        line-height: 1.3;
+        line-height: 1.25;
+    }
+
+    &__special-or-top {
+        margin-bottom: u(4);
+    }
+
+    &__special-or-bot {
+        white-space: nowrap;
     }
 
     &__special-perks {
         position: relative;
+        z-index: 1;
         flex: 1;
+        align-self: flex-start;
         display: flex;
         align-items: flex-start;
-        justify-content: space-around;
-        padding-top: 22px;
-
-        &::before {
-            content: '';
-            position: absolute;
-            top: 26px;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: rgba(45, 67, 52, 0.65);
-        }
+        justify-content: space-between;
+        padding-left: u(18);
+        padding-right: u(34);
+        margin-top: u(27.5);
     }
 
     &__perk-item {
-        position: relative;
-        z-index: 1;
         text-align: center;
         display: flex;
         flex-direction: column;
         align-items: center;
-        max-width: 120px;
     }
 
-    // Bank Partner Block
+    // Ngân Hàng Đối Tác
     &__bank {
+        position: relative;
+        z-index: 1;
         text-align: center;
-        margin-bottom: clamp(44px, 5vw, 72px);
+        margin-bottom: max(56px, u(92));
     }
 
     &__bank-title {
-        margin-bottom: 18px;
-        letter-spacing: 0.02em;
+        display: block;
+        width: fit-content;
+        letter-spacing: 0.015em;
+        padding: 0.08em 0.04em;
+        margin: 0 auto u(18);
     }
 
     &__bank-logo {
-        height: clamp(54px, 6.2vw, 88px);
+        height: max(52px, u(90));
         width: auto;
-        margin: 0 auto clamp(28px, 3.6vw, 48px);
+        margin: 0 auto u(46);
     }
 
     &__bank-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 28% 36% 36%;
         align-items: center;
     }
 
     &__bank-col {
         position: relative;
-        padding: 8px 18px;
+        padding: u(4) u(16);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: u(4);
 
         &:not(:last-child)::after {
             content: '';
             position: absolute;
-            top: 10%;
+            top: u(6);
             right: 0;
-            bottom: 10%;
+            bottom: u(6);
             width: 1px;
-            background: rgba(45, 67, 52, 0.3);
+            background: rgba(45, 67, 52, 0.35);
         }
     }
 
@@ -275,89 +369,140 @@
         display: inline-flex;
         align-items: baseline;
         justify-content: center;
-        gap: 8px;
+        gap: u(10);
         flex-wrap: wrap;
     }
 
-    // Interior Gift Block
+    &__sublabel {
+        font-size: max(16px, u(29));
+        line-height: 1.28;
+    }
+
+    &__big-stat {
+        font-size: max(26px, u(52));
+        line-height: 1.22;
+        padding: 0.14em 0.04em;
+        margin: -0.14em 0;
+    }
+
+    &__mid-stat {
+        font-size: max(26px, u(44));
+        line-height: 1.2;
+        padding: 0.1em 0.04em;
+        margin: -0.1em 0;
+    }
+
+    // Quà Tặng Hoàn Thiện Nội Thất
     &__gift {
+        position: relative;
+        z-index: 1;
         text-align: center;
     }
 
     &__gift-title {
-        margin-bottom: clamp(22px, 2.8vw, 38px);
-        letter-spacing: 0.02em;
+        display: block;
+        width: fit-content;
+        letter-spacing: 0.015em;
+        padding: 0.08em 0.04em;
+        margin: 0 auto u(24);
     }
 
     &__gift-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        max-width: 920px;
-        margin: 0 auto clamp(32px, 3.6vw, 48px);
+        max-width: u(960);
+        margin: 0 auto u(54);
     }
 
     &__gift-col {
         position: relative;
-        padding: 8px clamp(16px, 3vw, 42px);
+        padding: u(4) u(36);
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 6px;
+        gap: u(6);
 
         &:first-child::after {
             content: '';
             position: absolute;
-            top: 4px;
+            top: u(4);
             right: 0;
-            bottom: 4px;
+            bottom: u(4);
             width: 1px;
             background: rgba(45, 67, 52, 0.35);
         }
     }
 
     &__gift-note {
-        margin-top: 6px;
-        max-width: 320px;
+        font-size: max(13px, u(17.7));
         line-height: 1.38;
+        margin-top: u(4);
     }
 
     &__cta {
         text-align: center;
     }
 
+    &__cta-btn {
+        min-width: min(100%, u(442));
+        padding: max(9px, u(10)) u(40);
+    }
+
+    // Responsive adjustments below desktop
     @media (max-width: $bp-lg) {
+        &__plans {
+            gap: 36px;
+        }
+
         &__plan-row {
             grid-template-columns: 1fr;
-            gap: 16px;
+            gap: 24px;
         }
 
         &__plan-box {
-            max-width: 420px;
+            max-width: 380px;
         }
 
-        &__timeline {
-            padding-left: 0;
-
-            &--4 {
-                padding-inline: 0;
-            }
+        &__timeline,
+        &__timeline--4 {
+            padding-inline: 24px;
         }
 
         &__special-track {
+            height: auto;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 18px;
         }
 
-        &__special-connector {
+        &__special-line {
             display: none;
+        }
+
+        &__ribbon-wrap {
+            margin-left: 0;
+            margin-top: 0;
+        }
+
+        &__special-or {
+            margin-left: 0;
+            margin-top: 0;
         }
 
         &__special-perks {
             flex: 1 1 100%;
+            padding-inline: 16px;
+            margin-top: 0;
+            border-top: 1px solid $color-text;
+            padding-top: 14px;
+        }
+
+        &__perk-item {
+            margin-top: -19px;
         }
     }
 
     @media (max-width: $bp-md) {
+
         &__summary-grid,
         &__bank-grid,
         &__gift-grid {

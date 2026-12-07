@@ -1,18 +1,16 @@
 /**
  * Section 3: Urban Retreat In Phu Quoc
+ * The CTA scrolls to the lead form (handled globally by header.js) and focuses its first field.
  */
 
 export function initSectionRetreat() {
-    const section = document.getElementById('urban-retreat');
-    if (!section) return;
+    const cta = document.getElementById('js-retreat-cta');
+    if (!cta) return;
 
-    const cta = section.querySelector('.s-retreat__cta-wrap a');
-    if (cta) {
-        cta.addEventListener('click', () => {
-            const nameInput = document.getElementById('lead-name');
-            if (nameInput) {
-                setTimeout(() => nameInput.focus({ preventScroll: true }), 650);
-            }
-        });
-    }
+    cta.addEventListener('click', () => {
+        const nameInput = document.getElementById('lead-name');
+        if (nameInput) {
+            window.setTimeout(() => nameInput.focus({ preventScroll: true }), 650);
+        }
+    });
 }

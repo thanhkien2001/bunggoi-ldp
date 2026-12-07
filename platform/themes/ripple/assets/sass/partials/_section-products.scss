@@ -1,72 +1,111 @@
 /* ==========================================================================
    Section 6: 6 Dòng Sản Phẩm — 1 Nhịp Sống Giao Hoà Với Thiên Nhiên
+   Rebuilt 100% from 1440 x 1185px Artboard using u(px) scaling
    ========================================================================== */
 
 .s-products {
-    padding-top: clamp(32px, 4vw, 60px);
-    padding-bottom: clamp(48px, 5vw, 76px);
+    padding-top: u(32);
+    padding-bottom: u(64);
 
     &__header {
-        max-width: 960px;
-        margin: 0 auto clamp(28px, 3.6vw, 52px);
+        max-width: u(960);
+        margin: 0 auto u(72);
     }
 
     &__title {
-        margin-bottom: 16px;
         letter-spacing: 0.015em;
+        line-height: 1.48;
 
         span {
             display: block;
+            width: fit-content;
+            margin-inline: auto;
         }
     }
 
-    // 2-Row Tab Bar matching exact PDF layout (3 on row 1, 4 on row 2)
+    &__desc {
+        margin-top: u(18);
+        line-height: 1.38;
+    }
+
+    // 2-Row Tab Bar matching exact PDF layout & sizing
     &__tabs {
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        margin-bottom: clamp(28px, 3vw, 44px);
+        gap: u(13);
+        margin-bottom: u(36);
     }
 
     &__tabs-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 14px;
+        gap: u(13);
+    }
 
-        .ldp-tab {
-            min-width: 178px;
-            letter-spacing: 0.02em;
+    &__tab {
+        min-width: u(177.4);
+        height: u(39);
+        padding: 0 u(26);
+        border: none;
+        border-radius: 0;
+        background: $color-gold-strong;
+        color: $color-text;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        letter-spacing: 0.015em;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+
+        &:hover:not(.is-active) {
+            background: #ebd08c;
+        }
+
+        &.is-active {
+            background: linear-gradient(90deg, #029146 0%, #12723f 100%);
+            color: $color-white;
         }
     }
 
-    // Main 2-column Showcase
+    // Main 2-Column Showcase (x=120..577 left u(457), u(56) gap, x=633..1313 right u(680))
     &__showcase {
         display: grid;
-        grid-template-columns: 42% 58%;
-        gap: clamp(24px, 3.2vw, 48px);
+        grid-template-columns: u(457) 1fr;
+        column-gap: u(56);
         align-items: start;
-        transition: opacity 0.25s ease;
+        transition: opacity 0.22s ease;
 
         &.is-switching {
             opacity: 0.35;
         }
     }
 
-    &__name {
-        margin-bottom: 18px;
-        letter-spacing: 0.015em;
+    &__left {
+        width: 100%;
     }
 
+    &__name {
+        letter-spacing: 0.015em;
+        margin-bottom: u(20);
+    }
+
+    // Spec Table (x=120..577, Col1 u(252) + Col2 >= 201px so 3-line location never wraps)
     &__specs {
-        margin-bottom: clamp(22px, 2.8vw, 38px);
+        margin-bottom: u(16);
     }
 
     &__spec-row {
         display: grid;
-        grid-template-columns: 42% 58%;
-        gap: 12px;
-        padding: 14px 0;
-        border-bottom: 1px solid rgba(45, 67, 52, 0.28);
+        grid-template-columns: u(252) 1fr;
+        align-items: center;
+        column-gap: u(4);
+        padding: u(16) 0;
+        border-bottom: 1px solid rgba(45, 67, 52, 0.38);
+
+        &--top {
+            align-items: center;
+            padding: u(12) 0;
+        }
 
         &:last-child {
             border-bottom: none;
@@ -74,24 +113,23 @@
     }
 
     &__spec-val {
-        line-height: 1.48;
+        line-height: 1.44;
     }
 
-    // 3D Floor Plan Carousel
+    // Large 3D Isometric Floor Plan Carousel (x=139..577 -> u(438) x u(395))
     &__floorplan {
         position: relative;
+        width: 100%;
+        height: u(428);
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 12px 38px;
-        min-height: 360px;
     }
 
     &__fp-stage {
         position: relative;
         width: 100%;
-        max-width: 390px;
-        aspect-ratio: 1 / 0.96;
+        height: u(395);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -101,13 +139,12 @@
         position: absolute;
         inset: 0;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
         opacity: 0;
         pointer-events: none;
-        transform: scale(0.95);
-        transition: opacity 0.35s $ease-smooth, transform 0.35s $ease-smooth;
+        transform: scale(0.96);
+        transition: opacity 0.32s $ease-smooth, transform 0.32s $ease-smooth;
 
         &.is-active {
             opacity: 1;
@@ -116,19 +153,24 @@
         }
 
         img {
-            max-width: 100%;
-            max-height: 100%;
+            width: 100%;
+            height: 100%;
+            max-width: u(452);
+            max-height: u(410);
             object-fit: contain;
             cursor: zoom-in;
         }
     }
 
+    // Crisp Tall Chevron Arrows (u(20) x u(36) matching PDF x=145 & x=558)
     &__fp-arrow {
         position: absolute;
-        top: 50%;
+        top: 47%;
         transform: translateY(-50%);
-        width: 38px;
-        height: 38px;
+        z-index: 3;
+        width: u(36);
+        height: u(48);
+        padding: 0;
         border: none;
         background: transparent;
         color: $color-text;
@@ -139,21 +181,21 @@
         transition: color 0.2s ease, transform 0.2s ease;
 
         svg {
-            width: 26px;
-            height: 26px;
+            width: u(20);
+            height: u(36);
         }
 
         &:hover {
             color: $color-primary;
-            transform: translateY(-50%) scale(1.12);
+            transform: translateY(-50%) scale(1.1);
         }
 
         &--prev {
-            left: 0;
+            left: u(16);
         }
 
         &--next {
-            right: 0;
+            right: u(-8);
         }
     }
 
@@ -163,16 +205,16 @@
         left: 50%;
         transform: translateX(-50%);
         display: flex;
-        gap: 8px;
+        gap: u(8);
     }
 
     &__fp-dot {
-        width: 8px;
-        height: 8px;
+        width: u(8);
+        height: u(8);
         border-radius: 50%;
         border: none;
         padding: 0;
-        background: rgba(45, 67, 52, 0.25);
+        background: rgba(45, 67, 52, 0.24);
         cursor: pointer;
         transition: background-color 0.2s ease, transform 0.2s ease;
 
@@ -182,17 +224,18 @@
         }
     }
 
-    // Right Gallery (1 Large Exterior + 2 Side-by-side Interiors)
+    // Right Gallery (1 Large Exterior 679x426 + 2 Square-ish Interiors 333x330)
     &__gallery {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: u(14);
+        padding-top: u(4);
     }
 
     &__gallery-main {
-        border-radius: $radius-md;
+        border-radius: u(8);
         overflow: hidden;
-        aspect-ratio: 16 / 10.1;
+        aspect-ratio: 679 / 430;
         box-shadow: $shadow-soft;
         cursor: zoom-in;
 
@@ -200,6 +243,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             transition: transform 0.55s $ease-smooth;
         }
 
@@ -211,13 +255,13 @@
     &__gallery-sub {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 14px;
+        gap: u(13);
     }
 
     &__gallery-thumb {
-        border-radius: $radius-md;
+        border-radius: u(8);
         overflow: hidden;
-        aspect-ratio: 1 / 1.02;
+        aspect-ratio: 334 / 330;
         box-shadow: $shadow-soft;
         cursor: zoom-in;
 
@@ -225,6 +269,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             transition: transform 0.55s $ease-smooth;
         }
 
@@ -233,15 +278,50 @@
         }
     }
 
-    @media (max-width: $bp-md) {
+    @media (max-width: $bp-lg) {
         &__showcase {
-            grid-template-columns: 1fr;
+            grid-template-columns: 42% 1fr;
+            column-gap: 28px;
         }
 
-        &__tabs-row .ldp-tab {
+        &__spec-row {
+            grid-template-columns: 44% 1fr;
+        }
+    }
+
+    @media (max-width: $bp-md) {
+        padding-top: 32px;
+        padding-bottom: 56px;
+
+        &__header {
+            margin-bottom: 32px;
+        }
+
+        &__showcase {
+            grid-template-columns: 1fr;
+            row-gap: 32px;
+        }
+
+        &__tab {
             min-width: auto;
+            height: 38px;
             flex: 1 1 auto;
-            padding: 10px 14px;
+            padding: 0 14px;
+        }
+
+        &__floorplan {
+            height: 360px;
+        }
+
+        &__fp-stage {
+            height: 330px;
+        }
+
+        &__fp-arrow {
+            svg {
+                width: 18px;
+                height: 32px;
+            }
         }
     }
 }

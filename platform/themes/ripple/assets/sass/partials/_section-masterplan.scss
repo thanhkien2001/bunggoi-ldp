@@ -1,26 +1,32 @@
 /* ==========================================================================
    Section 7: Mặt Bằng Tổng Thể
+   Rebuilt 100% from 1440 x 870px Artboard using u(px) scaling
    ========================================================================== */
 
 .s-masterplan {
-    padding-top: clamp(16px, 2.5vw, 36px);
-    padding-bottom: clamp(48px, 5.5vw, 80px);
+    padding-top: u(24);
+    padding-bottom: u(88);
 
     &__title {
-        margin-bottom: clamp(22px, 2.6vw, 36px);
-        letter-spacing: 0.02em;
+        display: block;
+        width: fit-content;
+        margin: 0 auto u(28);
+        letter-spacing: 0.015em;
     }
 
     &__frame {
-        border-radius: $radius-lg;
+        width: 100%;
+        aspect-ratio: 1195 / 639;
+        border-radius: u(12);
         overflow: hidden;
-        box-shadow: $shadow-card;
-        margin-bottom: clamp(26px, 3vw, 42px);
+        box-shadow: 0 u(10) u(30) rgba(23, 62, 45, 0.1);
+        margin-bottom: u(32);
         cursor: zoom-in;
 
         img {
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: cover;
             display: block;
             transition: transform 0.6s $ease-smooth;
         }
@@ -30,7 +36,40 @@
         }
     }
 
-    &__cta {
+    &__cta-wrap {
         text-align: center;
+    }
+
+    &__cta {
+        min-width: u(476);
+        height: u(40);
+        padding: 0 u(32);
+        color: $color-white;
+        background: linear-gradient(90deg, #029146 0%, #0b8142 50%, #12723f 100%);
+
+        &:hover {
+            background: linear-gradient(90deg, #027e3d 0%, #096f38 50%, #0e5f34 100%);
+        }
+    }
+
+    @media (max-width: $bp-md) {
+        padding-top: 24px;
+        padding-bottom: 64px;
+
+        &__title {
+            margin-bottom: 20px;
+        }
+
+        &__frame {
+            margin-bottom: 24px;
+            border-radius: $radius-md;
+        }
+
+        &__cta {
+            min-width: auto;
+            width: min(440px, 94%);
+            height: 44px;
+            padding: 0 20px;
+        }
     }
 }

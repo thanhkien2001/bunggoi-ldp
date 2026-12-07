@@ -1,11 +1,14 @@
 /* ==========================================================================
    Section 1: Hero Entrance Banner
+   Exact 1440 x 900 (16:10) artboard framing
    ========================================================================== */
 
 .s-hero {
     position: relative;
     width: 100%;
-    height: clamp(460px, 62.5vw, 900px);
+    aspect-ratio: 16 / 10;
+    max-height: 100vh;
+    min-height: 520px;
     overflow: hidden;
     background-color: #c5d3d4;
 
@@ -18,11 +21,13 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center 45%;
+        object-position: center center;
+        display: block;
     }
 
     @media (max-width: $bp-sm) {
-        height: 62vh;
-        min-height: 400px;
+        aspect-ratio: auto;
+        height: 68vh;
+        min-height: 420px;
     }
 }

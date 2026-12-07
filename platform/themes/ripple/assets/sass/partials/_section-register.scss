@@ -1,154 +1,235 @@
 /* ==========================================================================
    Section 2: Lead Registration Form + Villa Perspective Split
+   80vh desktop height, fluid 1440px -> 1920px scaling
    ========================================================================== */
 
-.s-register {
+.s-lead {
     position: relative;
     width: 100%;
+    height: clamp(620px, 80vh, 880px);
     display: grid;
-    grid-template-columns: 54% 46%;
-    min-height: 675px;
-    background-color: #9ec0d8;
+    grid-template-columns: 54.1% 45.9%;
+    background-color: #77bae4;
     overflow: hidden;
 
-    &__visual {
+    // Left Villa Visual extends slightly behind top-left 26px curve of cream panel
+    &__media {
         position: relative;
-        width: 100%;
+        width: calc(100% + 36px);
         height: 100%;
-        min-height: 420px;
-
-        img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center bottom;
-        }
+        z-index: 1;
+        overflow: hidden;
     }
 
+    &__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        display: block;
+    }
+
+    // Right Cream Paper Panel
     &__panel {
         position: relative;
-        margin-left: -34px;
-        border-top-left-radius: $radius-xl;
-        padding: clamp(32px, 3.6vw, 52px) clamp(24px, 4.2vw, 62px) clamp(28px, 3vw, 42px);
         z-index: 2;
+        height: 100%;
+        border-top-left-radius: 26px;
+        padding: clamp(32px, 4.4vh, 56px) clamp(24px, 4.2vw, 76px) clamp(28px, 3.6vh, 44px) clamp(24px, 3.5vw, 64px);
         display: flex;
         flex-direction: column;
         justify-content: center;
         overflow: hidden;
 
-        // Subtle brand emblem watermark behind form
+        // Subtle Búng Gội leaf emblem watermark behind form (no text)
         &::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: url('../images/logo-bunggoi-header.svg') no-repeat center 46%;
-            background-size: 62%;
-            opacity: 0.035;
-            filter: grayscale(1);
+            background: url('../images/emblem-bunggoi.svg') no-repeat center 54%;
+            background-size: 88% auto;
+            opacity: 0.08;
             pointer-events: none;
         }
     }
 
-    &__form-wrap {
+    &__inner {
         position: relative;
         z-index: 1;
         width: 100%;
-        max-width: 550px;
+        max-width: clamp(546px, 38vw, 720px);
         margin-inline: auto;
     }
 
     &__heading {
-        margin-bottom: clamp(20px, 2.2vw, 32px);
+        margin-bottom: clamp(20px, 2.8vh, 36px);
         letter-spacing: 0.015em;
     }
 
+    // Balanced vertical rhythm across 80vh height
     &__field {
         position: relative;
-        margin-bottom: clamp(14px, 1.5vw, 22px);
-        border-bottom: 1px solid rgba(45, 67, 52, 0.35);
-        padding-bottom: 8px;
+        height: clamp(58px, 7.2vh, 80px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border-bottom: 1px solid rgba(45, 67, 52, 0.55);
+        padding-bottom: 5px;
         transition: border-color 0.25s ease;
 
         &:focus-within {
             border-bottom-color: $color-primary;
         }
+
+        &--demand {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+    }
+
+    &__label {
+        position: absolute;
+        top: clamp(10px, 1.3vh, 16px);
+        left: 0;
+        pointer-events: none;
+        line-height: 1.25;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    &__field:focus-within &__label,
+    &__field.has-value &__label {
+        transform: translateY(-5px) scale(0.76);
+        transform-origin: left top;
+        opacity: 0.72;
     }
 
     &__input {
         width: 100%;
+        height: 36px;
         border: none;
         background: transparent;
         outline: none;
-        color: $color-text;
-        padding: 4px 0;
-
-        &::placeholder {
-            color: $color-text;
-            opacity: 0.92;
-        }
+        padding: 4px 0 2px;
+        line-height: 1.3;
     }
 
-    &__demand {
+    &__demand-label {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    &__demand-group {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         flex-wrap: wrap;
-        gap: 10px;
-        padding: 10px 0 14px;
-        margin-bottom: clamp(14px, 1.5vw, 22px);
-        border-bottom: 1px solid rgba(45, 67, 52, 0.35);
+        gap: clamp(8px, 0.8vw, 12px);
     }
 
-    &__demand-options {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
+    // Rectangular demand buttons (sharp 0px corners, white inactive / dark-green gradient active)
     &__demand-btn {
+        height: clamp(28px, 3.2vh, 36px);
+        padding: 0 clamp(12px, 1.2vw, 22px);
         border: none;
-        background: rgba(255, 255, 255, 0.65);
+        border-radius: 0;
+        background: $color-white;
         color: $color-text;
-        padding: 5px 14px;
-        border-radius: 2px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
-        transition: background-color 0.25s ease, color 0.25s ease;
+        line-height: 1;
+        white-space: nowrap;
+        transition: background 0.25s ease, color 0.25s ease;
 
-        &:hover {
-            background: rgba(8, 135, 68, 0.14);
+        &:first-child {
+            min-width: clamp(90px, 6.6vw, 124px);
+        }
+
+        &:hover:not(.is-active) {
+            background: rgba(8, 135, 68, 0.12);
         }
 
         &.is-active {
-            background: linear-gradient(90deg, #048f46 0%, #0d6235 100%);
+            background: linear-gradient(90deg, #068f46 0%, #104d2a 100%);
             color: $color-white;
         }
     }
 
+    // Hollow square checkbox
     &__consent {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 12px;
-        margin: clamp(16px, 1.8vw, 24px) 0 clamp(20px, 2.2vw, 30px);
+        gap: 15px;
+        margin-top: clamp(18px, 2.2vh, 26px);
+        margin-bottom: clamp(22px, 3vh, 34px);
         cursor: pointer;
+        user-select: none;
+    }
 
-        input[type='checkbox'] {
-            width: 17px;
-            height: 17px;
-            accent-color: $color-primary;
-            cursor: pointer;
-            flex-shrink: 0;
+    &__checkbox {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+    }
+
+    &__checkbox-box {
+        position: relative;
+        width: clamp(16px, 1.15vw, 20px);
+        height: clamp(16px, 1.15vw, 20px);
+        flex-shrink: 0;
+        border: 1px solid rgba(45, 67, 52, 0.72);
+        background: transparent;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid $color-white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.15s ease;
         }
     }
 
-    &__actions {
+    &__checkbox:checked + &__checkbox-box {
+        background: $color-primary;
+        border-color: $color-primary;
+
+        &::after {
+            opacity: 1;
+        }
+    }
+
+    &__checkbox:focus-visible + &__checkbox-box {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+    }
+
+    &__submit-wrap {
         text-align: center;
     }
 
+    &__submit {
+        min-width: clamp(250px, 18.5vw, 320px);
+        height: clamp(42px, 4.6vh, 52px);
+        padding: 0 38px;
+    }
+
     &__status {
-        margin-top: 14px;
-        text-align: center;
-        min-height: 22px;
+        margin-top: 10px;
+        min-height: 20px;
 
         &.is-success {
             color: $color-primary;
@@ -159,18 +240,37 @@
         }
     }
 
+    @media (max-width: $bp-lg) {
+        height: auto;
+        min-height: 620px;
+        grid-template-columns: 48% 52%;
+
+        &__field--demand {
+            height: auto;
+            min-height: 64px;
+            flex-wrap: wrap;
+        }
+    }
+
     @media (max-width: $bp-md) {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: auto;
 
-        &__visual {
+        &__media {
+            width: 100%;
             height: 360px;
-            min-height: 300px;
         }
 
         &__panel {
-            margin-left: 0;
-            margin-top: -24px;
-            border-top-right-radius: $radius-xl;
+            height: auto;
+            margin-top: -26px;
+            border-top-right-radius: 26px;
+            padding: 36px 24px 32px;
+        }
+
+        &__demand-group {
+            justify-content: flex-start;
         }
     }
 }

@@ -1,91 +1,114 @@
 /* ==========================================================================
    Section 5: Vị Trí — Giao Điểm Trung Tâm Dư Địa Cao Tại Phú Quốc
+   Rebuilt 100% from 1440 x 995px Artboard using u(px) scaling
    ========================================================================== */
 
 .s-location {
-    padding-bottom: clamp(44px, 5vw, 76px);
+    position: relative;
+    width: 100%;
+    padding-bottom: u(46);
     overflow: hidden;
 
-    &__grid {
+    // Centered artboard coordinate stage (1:1 at 1440px, x1.333 at 1920px)
+    &__stage {
+        position: relative;
+        width: min(100%, 1920px);
+        margin-inline: auto;
         display: grid;
-        grid-template-columns: 49% 51%;
+        grid-template-columns: 49.03% 50.97%;
         align-items: start;
-        gap: 0;
     }
 
+    // Left Column: aligned exactly at x = u(120), content width u(522)
     &__content {
-        padding: clamp(44px, 5.2vw, 76px) clamp(24px, 4.2vw, 62px) 24px max(24px, calc((100vw - 1200px) / 2 + 24px));
+        padding-top: u(42);
+        padding-left: u(120);
+        padding-right: u(36);
     }
 
     &__title {
-        margin-bottom: 14px;
-        letter-spacing: 0.015em;
+        line-height: 1.48;
+        letter-spacing: 0.01em;
 
         span {
             display: block;
+            width: fit-content;
         }
     }
 
     &__tagline {
-        letter-spacing: 0.02em;
-        margin-bottom: 18px;
+        margin-top: u(20);
+        letter-spacing: 0.015em;
     }
 
-    &__text {
+    &__body {
+        margin-top: u(16);
+        max-width: u(522);
+        line-height: 1.36;
+
         p + p {
-            margin-top: 16px;
+            margin-top: u(14);
         }
-        margin-bottom: clamp(24px, 3vw, 40px);
     }
 
+    // Travel Time Table (x=120..654)
     &__times {
+        margin-top: u(28);
+        max-width: u(534);
         display: flex;
         flex-direction: column;
     }
 
     &__time-row {
         display: grid;
-        grid-template-columns: 196px 1fr;
+        grid-template-columns: u(248) 1fr;
         align-items: center;
-        gap: 16px;
-        padding: 14px 0;
-        border-bottom: 1px solid rgba(45, 67, 52, 0.22);
+        padding: u(16) 0;
+        border-bottom: 1px solid rgba(45, 67, 52, 0.25);
+
+        &:first-child {
+            padding-top: u(10);
+        }
 
         &:last-child {
             border-bottom: none;
+            padding-bottom: u(8);
         }
     }
 
     &__time-num {
         display: inline-flex;
         align-items: baseline;
-        gap: 8px;
+        gap: u(10);
+        line-height: 1;
     }
 
     &__time-dest {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: u(12);
+        line-height: 1.28;
     }
 
+    // Right Column: Flush top map, sharp top-left, 24px rounded bottom-left
     &__map-wrap {
         position: relative;
         width: 100%;
-        height: 100%;
-        padding-top: 18px;
     }
 
     &__map-frame {
         width: 100%;
-        border-top-left-radius: 16px;
-        border-bottom-left-radius: $radius-xl;
+        aspect-ratio: 734 / 891;
+        border-bottom-left-radius: u(24);
         overflow: hidden;
-        box-shadow: $shadow-card;
+        box-shadow: 0 u(12) u(32) rgba(23, 62, 45, 0.12);
         cursor: zoom-in;
 
         img {
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
             display: block;
             transition: transform 0.55s $ease-smooth;
         }
@@ -96,14 +119,26 @@
     }
 
     @media (max-width: $bp-lg) {
-        &__grid {
+        padding-bottom: 56px;
+
+        &__stage {
             grid-template-columns: 1fr;
         }
 
         &__content {
             padding: 48px 24px 28px;
-            max-width: 780px;
+            max-width: 760px;
             margin-inline: auto;
+        }
+
+        &__body,
+        &__times {
+            max-width: 100%;
+        }
+
+        &__time-row {
+            grid-template-columns: 180px 1fr;
+            padding: 16px 0;
         }
 
         &__map-wrap {
@@ -111,15 +146,15 @@
         }
 
         &__map-frame {
-            border-radius: $radius-lg;
-            max-width: 780px;
+            max-width: 760px;
             margin-inline: auto;
+            border-radius: $radius-lg;
         }
     }
 
     @media (max-width: $bp-xs) {
         &__time-row {
-            grid-template-columns: 120px 1fr;
+            grid-template-columns: 128px 1fr;
         }
     }
 }

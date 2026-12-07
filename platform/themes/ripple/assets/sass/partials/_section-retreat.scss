@@ -1,230 +1,324 @@
 /* ==========================================================================
-   Section 3: Urban Retreat In Phu Quoc (Highlights & Ribbons)
+   Section 3: Urban Retreat In Phu Quoc
+   Every size is measured on the 1440 x 900 design artboard and written with
+   u(px) so the layout scales 1:1 at 1440px and x1.333 at 1920px.
    ========================================================================== */
 
 .s-retreat {
     position: relative;
     width: 100%;
-    min-height: clamp(720px, 60.5vw, 872px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-color: #d6e1ea;
+    height: clamp(#{u(640)}, 100vh, #{u(900)});
+    background-color: #c5d4e9;
     overflow: hidden;
 
     &__bg {
         position: absolute;
         inset: 0;
-        z-index: 0;
 
         img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center bottom;
-        }
-
-        // Soft bright mist behind top text for legibility
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(227, 237, 245, 0.88) 0%,
-                rgba(232, 239, 244, 0.56) 28%,
-                rgba(255, 255, 255, 0) 56%
-            );
-        }
-    }
-
-    &__top {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 28px;
-    }
-
-    &__content {
-        padding-top: clamp(32px, 4.4vw, 64px);
-        max-width: 790px;
-    }
-
-    &__title {
-        letter-spacing: 0.015em;
-        margin-bottom: 14px;
-
-        span {
             display: block;
         }
     }
 
-    &__subtitle {
-        margin-bottom: clamp(20px, 2.4vw, 34px);
+    // Soft top-left sunlit mist behind headline & cards, keeping blue sky on top-right
+    &__glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse 62% 56% at 25% 24%,
+                rgba(244, 248, 253, 0.72) 0%,
+                rgba(232, 240, 249, 0.36) 52%,
+                rgba(255, 255, 255, 0) 100%);
     }
 
-    // 3 Frosted White Highlight Cards
+    // Design coordinate space (centered, capped at 1440px artboard scale)
+    &__stage {
+        position: relative;
+        width: min(100%, 1440px);
+        height: 100%;
+        margin-inline: auto;
+    }
+
+    &__content {
+        padding-top: u(58);
+    }
+
+    &__title {
+        span {
+            display: block;
+            width: fit-content;
+            letter-spacing: 0.01em;
+        }
+    }
+
+    &__subtitle {
+        margin-top: u(12);
+        line-height: 1.36;
+    }
+
+    // ── 3 translucent white cards: 204 / 201 / 285 wide, 178 high, 22 gap ──
     &__cards {
         display: grid;
-        grid-template-columns: 1fr 1fr 1.38fr;
-        gap: 14px;
+        grid-template-columns: u(204) u(201) u(285);
+        column-gap: u(22);
+        margin-top: u(32);
     }
 
     &__card {
-        background: rgba(255, 255, 255, 0.84);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border-radius: 10px;
-        padding: 18px 18px 16px;
+        position: relative;
+        height: u(178);
+        border-radius: u(14);
+        background: linear-gradient(180deg,
+                rgba(255, 255, 255, 0.84) 0%,
+                rgba(255, 255, 255, 0.66) 100%);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        box-shadow: 0 8px 24px rgba(23, 62, 45, 0.08);
+        align-items: center;
     }
 
-    &__card-label {
-        letter-spacing: 0.02em;
-        margin-bottom: 8px;
+    &__label {
+        margin-top: u(17);
         text-align: center;
+        letter-spacing: 0.01em;
     }
 
     &__metric {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        margin-top: u(6);
     }
 
-    &__metric-prefix {
-        align-self: flex-start;
-        margin-top: 8px;
+    &__number {
+        line-height: 1;
     }
 
-    &__metric-unit {
+    &__unit {
         display: flex;
         flex-direction: column;
-        line-height: 1.15;
+        margin-left: u(8);
+        line-height: 1.05;
 
-        &--divided {
-            span:first-child {
-                border-bottom: 1.5px solid $color-primary;
-                padding-bottom: 3px;
-                margin-bottom: 3px;
-            }
+        span {
+            display: block;
         }
     }
 
-    &__timeline-row {
-        display: flex;
-        align-items: baseline;
+    &__unit-top {
+        padding-bottom: u(4);
+        margin-bottom: u(4);
+        border-bottom: 1.5px solid #0b8243;
+    }
+
+    // Card 2 — timeline
+    &__card--timeline {
         justify-content: center;
-        gap: 10px;
+    }
 
-        & + & {
-            margin-top: 4px;
+    &__timeline {
+        display: grid;
+        grid-template-columns: auto auto;
+        align-items: baseline;
+        column-gap: u(9);
+        row-gap: u(8);
+
+        .fs-stat-lg {
+            line-height: 1;
         }
     }
 
-    &__card-note {
-        margin-top: 8px;
-        line-height: 1.35;
+    &__timeline-label {
+        text-align: right;
     }
 
-    // Hanging Award & Partner Ribbons
+    // Card 3 — cash flow
+    &__prefix {
+        align-self: flex-start;
+        margin-top: u(6);
+        margin-right: u(-8);
+        position: relative;
+        z-index: 1;
+    }
+
+    &__card--cashflow &__unit {
+        margin-left: u(8);
+    }
+
+    &__note {
+        align-self: stretch;
+        padding-inline: u(18);
+        margin-top: u(6);
+        line-height: 1.38;
+        text-align: left;
+    }
+
+    // ── Hanging ribbons (top edge flush, right edge 96px from artboard edge) ──
     &__ribbons {
+        position: absolute;
+        top: 0;
+        right: u(96);
         display: flex;
         align-items: flex-start;
-        gap: 14px;
-        flex-shrink: 0;
+        column-gap: u(3);
     }
 
     &__ribbon {
         position: relative;
-        width: 196px;
+        flex-shrink: 0;
         text-align: center;
-        filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.16));
+        filter: drop-shadow(0 u(8) u(14) rgba(10, 30, 20, 0.18));
+    }
 
-        &--white {
-            background: rgba(255, 255, 255, 0.96);
-            padding: 36px 16px 46px;
+    // White partner ribbon, 7px green chevron peeking below it
+    &__ribbon--partner {
+        width: u(207.4);
+        height: u(339.2);
+
+        &::before,
+        .s-retreat__ribbon-body {
             clip-path: polygon(0 0, 100% 0, 100% 89%, 50% 100%, 0 89%);
         }
 
-        &--dot {
-            width: 184px;
-            min-height: 332px;
-            padding: 96px 14px 44px;
-            background: url('../images/ribbon-dot-property.png') no-repeat center top / 100% 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 10px;
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translateY(u(7));
+            background: linear-gradient(90deg, #3d6e45 0%, #55865a 50%, #3d6e45 100%);
         }
     }
 
-    &__ribbon-logo-hata {
-        width: 148px;
-        margin: 0 auto 8px;
-    }
-
-    &__ribbon-logo-bo {
-        width: 148px;
-        margin: 18px auto 8px;
-    }
-
-    &__ribbon-desc {
-        letter-spacing: 0.02em;
-        line-height: 1.4;
-    }
-
-    &__dot-year {
-        letter-spacing: 0.04em;
-        margin: 2px 0 6px;
-    }
-
-    &__dot-desc {
-        line-height: 1.55;
-        letter-spacing: 0.03em;
-    }
-
-    &__cta-wrap {
+    &__ribbon-body {
         position: relative;
-        z-index: 2;
-        text-align: center;
-        padding: clamp(160px, 20vw, 310px) 16px clamp(28px, 3vw, 44px);
+        height: 100%;
+        background: $color-white;
+        padding-top: u(34);
     }
 
-    @media (max-width: $bp-lg) {
-        &__top {
+    &__logo-hata {
+        width: u(168);
+        margin-inline: auto;
+    }
+
+    &__ribbon-text {
+        margin-top: u(5);
+        line-height: 1.45;
+        letter-spacing: 0.02em;
+    }
+
+    &__logo-ocean {
+        width: u(164);
+        margin: u(24) auto 0;
+    }
+
+    // Black + gold award ribbon (gold bands are baked into the PNG)
+    &__ribbon--award {
+        width: u(211.5);
+        height: u(352.5);
+        padding-top: u(100);
+        background: url('../images/ribbon-dot-property.png') no-repeat center top / 100% 100%;
+    }
+
+    &__award-title {
+        line-height: 1.3;
+        letter-spacing: 0.02em;
+    }
+
+    &__award-year {
+        margin-top: u(5);
+        line-height: 1.1;
+
+        &::after {
+            content: '';
+            display: block;
+            width: u(92);
+            height: 1px;
+            margin: u(10) auto 0;
+            background: rgba(255, 255, 255, 0.55);
+        }
+    }
+
+    &__award-desc {
+        margin-top: u(10);
+        line-height: 1.54;
+    }
+
+    // ── CTA pill: 320 x 41, 46px above the bottom edge ──
+    &__footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: u(46);
+        text-align: center;
+    }
+
+    &__cta {
+        width: u(320);
+        height: u(41);
+        padding: 0;
+        color: $color-white;
+        background: linear-gradient(90deg, #029146 0%, #0b8142 50%, #12723f 100%);
+
+        &:hover {
+            background: linear-gradient(90deg, #027e3d 0%, #096f38 50%, #0e5f34 100%);
+        }
+    }
+
+    // ── Tablet / mobile: stack content, keep ribbons in flow ──
+    @media (max-width: $bp-md) {
+        height: auto;
+        padding-bottom: 96px;
+
+        &__stage {
+            height: auto;
+            display: flex;
             flex-direction: column;
-            align-items: stretch;
+        }
+
+        &__content {
+            padding-top: 40px;
+            order: 2;
         }
 
         &__ribbons {
+            position: static;
+            order: 1;
             justify-content: center;
+            margin-inline: auto;
+            transform: scale(0.82);
+            transform-origin: top center;
+            height: 300px;
+            column-gap: 4px;
         }
-    }
 
-    @media (max-width: $bp-sm) {
         &__cards {
             grid-template-columns: 1fr;
+            row-gap: 14px;
         }
 
-        &__ribbon {
-            width: 158px;
-
-            &--dot {
-                width: 156px;
-                min-height: 280px;
-                padding-top: 80px;
-            }
+        &__card {
+            height: auto;
+            min-height: 150px;
+            padding-bottom: 18px;
         }
 
-        &__cta-wrap {
-            padding-top: 120px;
+        &__footer {
+            position: static;
+            order: 3;
+            margin-top: 32px;
+        }
+
+        &__cta {
+            width: min(320px, 90%);
+            height: 44px;
         }
     }
 }

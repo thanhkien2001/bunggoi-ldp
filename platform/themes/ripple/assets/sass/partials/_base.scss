@@ -1,5 +1,7 @@
 /* ==========================================================================
    Landing Page — Base Reset & Global Rules
+   Every wrapper reset uses :where(.landing-page-wrapper ...) so specificity
+   is strictly (0,0,0) and never overrides utility or component classes.
    ========================================================================== */
 
 html {
@@ -24,48 +26,34 @@ body {
     position: relative;
     width: 100%;
     overflow-x: hidden;
+}
 
-    *,
-    *::before,
-    *::after {
-        box-sizing: border-box;
-    }
+:where(.landing-page-wrapper *, .landing-page-wrapper *::before, .landing-page-wrapper *::after) {
+    box-sizing: border-box;
+}
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    p,
-    ul,
-    ol {
-        margin: 0;
-    }
+:where(.landing-page-wrapper h1, .landing-page-wrapper h2, .landing-page-wrapper h3, .landing-page-wrapper h4, .landing-page-wrapper h5, .landing-page-wrapper h6, .landing-page-wrapper p, .landing-page-wrapper ul, .landing-page-wrapper ol) {
+    margin: 0;
+}
 
-    ul,
-    ol {
-        padding: 0;
-        list-style: none;
-    }
+:where(.landing-page-wrapper ul, .landing-page-wrapper ol) {
+    padding: 0;
+    list-style: none;
+}
 
-    img {
-        max-width: 100%;
-        height: auto;
-        display: block;
-    }
+:where(.landing-page-wrapper img) {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
 
-    a {
-        color: inherit;
-        text-decoration: none;
-    }
+:where(.landing-page-wrapper a) {
+    color: inherit;
+    text-decoration: none;
+}
 
-    button,
-    input,
-    select,
-    textarea {
-        font-family: inherit;
-    }
+:where(.landing-page-wrapper button, .landing-page-wrapper input, .landing-page-wrapper select, .landing-page-wrapper textarea) {
+    font-family: inherit;
 }
 
 .sr-only {

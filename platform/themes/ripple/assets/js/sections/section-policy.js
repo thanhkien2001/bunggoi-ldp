@@ -1,5 +1,5 @@
 /**
- * Section 11: Chính Sách Bán Hàng & Ngân Hàng Đối Tác
+ * Section 11: Chính Sách Bán Hàng, Phương Án Thanh Toán & Ngân Hàng Đối Tác
  */
 
 export function initSectionPolicy() {
