@@ -146,20 +146,6 @@ if (! function_exists('ldp_opt_repeater')) {
         ],
     ], static fn ($v) => $v !== null);
 
-    $urlField = static fn (string $id, string $label, string $placeholder = ''): array => [
-        'id'         => $id,
-        'type'       => 'url',
-        'label'      => $label,
-        'attributes' => [
-            'name'    => $id,
-            'value'   => null,
-            'options' => array_filter([
-                'class'       => 'form-control',
-                'placeholder' => $placeholder ?: null,
-            ]),
-        ],
-    ];
-
     $textareaField = static fn (string $id, string $label, string $placeholder = '', int $rows = 3, string $helper = ''): array => array_filter([
         'id'         => $id,
         'type'       => 'textarea',
@@ -653,11 +639,11 @@ if (! function_exists('ldp_opt_repeater')) {
                     ]),
                     $textField('bg_footer_cta_text', 'Nút CTA Footer - Chữ hiển thị', 'ĐẶT LỊCH HẸN'),
                     $textField('bg_footer_cta_url', 'Nút CTA Footer - Link', '#dang-ky-nhan-thong-tin'),
-                    $urlField('bg_social_fb', 'Link Facebook', 'https://facebook.com/...'),
-                    $urlField('bg_social_yt', 'Link YouTube', 'https://youtube.com/...'),
-                    $urlField('bg_social_tt', 'Link TikTok', 'https://tiktok.com/...'),
-                    $urlField('bg_social_zalo', 'Link Zalo', 'https://zalo.me/0903406186'),
-                    $urlField('bg_social_in', 'Link LinkedIn', 'https://linkedin.com/...'),
+                    $textField('bg_social_fb', 'Link Facebook', 'https://facebook.com/...'),
+                    $textField('bg_social_yt', 'Link YouTube', 'https://youtube.com/...'),
+                    $textField('bg_social_tt', 'Link TikTok', 'https://tiktok.com/...'),
+                    $textField('bg_social_zalo', 'Link Zalo', 'https://zalo.me/0903406186'),
+                    $textField('bg_social_in', 'Link LinkedIn', 'https://linkedin.com/...'),
                     $textField('bg_footer_disclaimer', 'Dòng chú thích cuối trang', 'Hình ảnh phối cảnh mang tính minh họa. Thông tin chính thức theo hợp đồng ký kết giữa chủ đầu tư và khách hàng.'),
                 ]
             ),
