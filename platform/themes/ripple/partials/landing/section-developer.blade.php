@@ -1,19 +1,19 @@
 @php
     $row1Brands = [
-        ['src' => asset('themes/ripple/images/eco-blue-ocean.png'), 'alt' => 'Blue Ocean Hospitality'],
-        ['src' => asset('themes/ripple/images/eco-andochine.png'), 'alt' => 'Andochine Resort & Spa Phu Quoc'],
-        ['src' => asset('themes/ripple/images/eco-ando-bistro.png'), 'alt' => 'Ando Bistro & Club'],
-        ['src' => asset('themes/ripple/images/eco-bandia.png'), 'alt' => 'Bandia Coffee & Deli'],
-        ['src' => asset('themes/ripple/images/eco-lagom.png'), 'alt' => 'Lagom Phu Quoc'],
+        ['src' => asset('themes/ripple/images/eco-blue-ocean.webp'), 'alt' => 'Blue Ocean Hospitality'],
+        ['src' => asset('themes/ripple/images/eco-andochine.webp'), 'alt' => 'Andochine Resort & Spa Phu Quoc'],
+        ['src' => asset('themes/ripple/images/eco-ando-bistro.webp'), 'alt' => 'Ando Bistro & Club'],
+        ['src' => asset('themes/ripple/images/eco-bandia.webp'), 'alt' => 'Bandia Coffee & Deli'],
+        ['src' => asset('themes/ripple/images/eco-lagom.webp'), 'alt' => 'Lagom Phu Quoc'],
     ];
 
     $row2Brands = [
-        ['src' => asset('themes/ripple/images/eco-chillin.png'), 'alt' => 'Chillin Coffee Corner'],
-        ['src' => asset('themes/ripple/images/eco-sabai.png'), 'alt' => 'Sabai Sabai Thai Kitchen'],
-        ['src' => asset('themes/ripple/images/eco-beta.png'), 'alt' => 'Beta Cinemas'],
-        ['src' => asset('themes/ripple/images/eco-the-residence.png'), 'alt' => 'The Residence Resort & Villas Phu Quoc'],
-        ['src' => asset('themes/ripple/images/eco-tr-mall.png'), 'alt' => 'TR Mall'],
-        ['src' => asset('themes/ripple/images/eco-tr-mart.png'), 'alt' => 'TR Mart'],
+        ['src' => asset('themes/ripple/images/eco-chillin.webp'), 'alt' => 'Chillin Coffee Corner'],
+        ['src' => asset('themes/ripple/images/eco-sabai.webp'), 'alt' => 'Sabai Sabai Thai Kitchen'],
+        ['src' => asset('themes/ripple/images/eco-beta.webp'), 'alt' => 'Beta Cinemas'],
+        ['src' => asset('themes/ripple/images/eco-the-residence.webp'), 'alt' => 'The Residence Resort & Villas Phu Quoc'],
+        ['src' => asset('themes/ripple/images/eco-tr-mall.webp'), 'alt' => 'TR Mall'],
+        ['src' => asset('themes/ripple/images/eco-tr-mart.webp'), 'alt' => 'TR Mart'],
     ];
 @endphp
 

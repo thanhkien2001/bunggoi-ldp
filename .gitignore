@@ -23,3 +23,5 @@ yarn-error.log
 *:Zone.Identifier
 /bunggoi-ldp-description
 /drive-download-*.zip
+/dist-demo
+/.cloudflare

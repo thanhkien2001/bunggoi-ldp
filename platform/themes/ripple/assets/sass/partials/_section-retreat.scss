@@ -219,12 +219,12 @@
         margin: u(24) auto 0;
     }
 
-    // Black + gold award ribbon (gold bands are baked into the PNG)
+    // Black + gold award ribbon (gold bands are baked into the WebP)
     &__ribbon--award {
         width: u(211.5);
         height: u(352.5);
         padding-top: u(100);
-        background: url('../images/ribbon-dot-property.png') no-repeat center top / 100% 100%;
+        background: url('../images/ribbon-dot-property.webp') no-repeat center top / 100% 100%;
     }
 
     &__award-title {

@@ -80,7 +80,7 @@
                         NHÀ PHÁT TRIỂN<br>BẤT ĐỘNG SẢN BOUTIQUE<br>HÀNG ĐẦU PHÚ QUỐC
                     </p>
 
-                    <img src="{{ asset('themes/ripple/images/logo-blue-ocean-color.png') }}" alt="Blue Ocean Hospitality" class="s-retreat__logo-ocean" loading="lazy">
+                    <img src="{{ asset('themes/ripple/images/logo-blue-ocean-color.webp') }}" alt="Blue Ocean Hospitality" class="s-retreat__logo-ocean" loading="lazy">
                     <p class="s-retreat__ribbon-text font-sans-medium fs-xxs text-dark text-uppercase">
                         ĐƠN VỊ VẬN HÀNH<br>CÁ NHÂN HÓA<br>HƠN 10 DỰ ÁN Ở PHÚ QUỐC
                     </p>
