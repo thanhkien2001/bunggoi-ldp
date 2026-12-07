@@ -69,13 +69,13 @@
     }
 
     &__summary-val {
-        font-size: max(28px, u(44));
+        font-size: max(28px, fs(44));
         line-height: 1.22;
         padding: 0.12em 0.04em;
         margin: -0.12em 0;
 
         &--lg {
-            font-size: max(28px, u(48));
+            font-size: max(28px, fs(48));
         }
     }
 
@@ -147,7 +147,7 @@
     }
 
     &__plan-badge {
-        font-size: max(22px, u(34));
+        font-size: max(22px, fs(34));
         line-height: 1.05;
         letter-spacing: 0.01em;
         flex-shrink: 0;
@@ -205,7 +205,7 @@
     }
 
     &__milestone-pct {
-        font-size: max(20px, u(32));
+        font-size: max(20px, fs(32));
         line-height: 1.05;
         margin-bottom: u(4);
     }
@@ -271,7 +271,7 @@
     }
 
     &__ribbon-num {
-        font-size: max(26px, u(40.3));
+        font-size: max(26px, fs(40.3));
         line-height: 1;
     }
 
@@ -374,19 +374,19 @@
     }
 
     &__sublabel {
-        font-size: max(16px, u(29));
+        font-size: max(16px, fs(29));
         line-height: 1.28;
     }
 
     &__big-stat {
-        font-size: max(26px, u(52));
+        font-size: max(26px, fs(52));
         line-height: 1.22;
         padding: 0.14em 0.04em;
         margin: -0.14em 0;
     }
 
     &__mid-stat {
-        font-size: max(26px, u(44));
+        font-size: max(26px, fs(44));
         line-height: 1.2;
         padding: 0.1em 0.04em;
         margin: -0.1em 0;
@@ -434,7 +434,7 @@
     }
 
     &__gift-note {
-        font-size: max(13px, u(17.7));
+        font-size: max(13px, fs(17.7));
         line-height: 1.38;
         margin-top: u(4);
     }

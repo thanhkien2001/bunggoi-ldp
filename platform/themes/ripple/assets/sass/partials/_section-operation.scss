@@ -56,7 +56,7 @@
     }
 
     &__cashflow-label {
-        font-size: max(18px, u(28));
+        font-size: max(18px, fs(28));
         line-height: 1.28;
         padding: 0.18em 0.06em 0.1em 0;
         margin: -0.18em 0 u(8);
@@ -70,7 +70,7 @@
     }
 
     &__cashflow-num {
-        font-size: max(72px, u(156));
+        font-size: max(72px, fs(156));
         line-height: 1;
         letter-spacing: -0.01em;
         padding: 0.12em 0.04em 0.1em 0;
@@ -85,7 +85,7 @@
     }
 
     &__cashflow-unit-top {
-        font-size: max(24px, u(48));
+        font-size: max(24px, fs(48));
         line-height: 1.24;
         padding: 0.16em 0.08em 0.14em 0;
         margin: -0.16em 0 -0.06em;
@@ -100,7 +100,7 @@
     }
 
     &__cashflow-unit-bottom {
-        font-size: max(22px, u(43));
+        font-size: max(22px, fs(43));
         line-height: 1.28;
         padding: 0.24em 0.08em 0.12em 0;
         margin: -0.22em 0 -0.12em;

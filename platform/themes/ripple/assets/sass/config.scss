@@ -50,6 +50,11 @@
     @return calc(var(--u) * #{$n});
 }
 
+// Fluid font-size token with -2px offset at >=1920px viewports
+@function fs($n) {
+    @return calc(var(--u) * #{$n} + var(--fs-shift));
+}
+
 // Font Families
 $font-display: 'CDAIndependenceDeck', 'Philosopher', Georgia, serif;
 $font-body: 'Philosopher', Georgia, serif;
@@ -104,6 +109,7 @@ $bp-xs: 576px;
 :root {
     // 1 design px of the 1440px artboard (scales up to 1920px)
     --u: calc(min(100vw, 1920px) / 1440);
+    --fs-shift: 0px;
     --font-display: #{$font-display};
     --font-body: #{$font-body};
     --font-sans: #{$font-sans};
@@ -114,6 +120,12 @@ $bp-xs: 576px;
     --color-cream: #{$color-cream};
     --color-sand: #{$color-sand};
     --color-white: #{$color-white};
+}
+
+@media (min-width: 1920px) {
+    :root {
+        --fs-shift: -2px;
+    }
 }
 
 // ── 3. Typography Utility Classes (Use directly in Blade) ────────────────────
@@ -152,94 +164,94 @@ $bp-xs: 576px;
     font-weight: 700;
 }
 
-// Font Sizes — 1 design px (1440 artboard) = var(--u). Scales 1.333x on 1920 Full HD, capped at 1920.
+// Font Sizes — 1 design px (1440 artboard) = var(--u), shifted -2px at >=1920px.
 .fs-stat-hero {
-    font-size: max(56px, calc(var(--u) * 86));
+    font-size: max(56px, fs(86));
     line-height: 0.95;
 }
 
 .fs-stat-xxl {
-    font-size: max(56px, calc(var(--u) * 109));
+    font-size: max(56px, fs(109));
     line-height: 0.95;
 }
 
 .fs-stat-xl {
-    font-size: max(40px, calc(var(--u) * 65.5));
+    font-size: max(40px, fs(65.5));
     line-height: 1.05;
 }
 
 .fs-stat-lg {
-    font-size: max(28px, calc(var(--u) * 44));
+    font-size: max(28px, fs(44));
     line-height: 1.1;
 }
 
 .fs-heading-xl {
-    font-size: max(26px, calc(var(--u) * 39.5));
+    font-size: max(26px, fs(39.5));
     line-height: 1.18;
 }
 
 .fs-heading-lg {
-    font-size: max(24px, calc(var(--u) * 35.4));
+    font-size: max(24px, fs(35.4));
     line-height: 1.25;
 }
 
 .fs-heading-md {
-    font-size: max(20px, calc(var(--u) * 31.5));
+    font-size: max(20px, fs(31.5));
     line-height: 1.25;
 }
 
 .fs-heading-sm {
-    font-size: max(18px, calc(var(--u) * 26.6));
+    font-size: max(18px, fs(26.6));
     line-height: 1.3;
 }
 
 .fs-form-heading {
-    font-size: max(20px, calc(var(--u) * 26));
+    font-size: max(20px, fs(26));
     line-height: 1.25;
 }
 
 .fs-title {
-    font-size: max(17px, calc(var(--u) * 23.6));
+    font-size: max(17px, fs(23.6));
     line-height: 1.32;
 }
 
 .fs-btn {
-    font-size: max(15px, calc(var(--u) * 22.5));
+    font-size: max(15px, fs(22.5));
     line-height: 1.2;
 }
 
 .fs-body-lg {
-    font-size: max(15px, calc(var(--u) * 20.64));
+    font-size: max(15px, fs(20.64));
     line-height: 1.45;
 }
 
 .fs-body {
-    font-size: max(14px, calc(var(--u) * 17.7));
+    font-size: max(14px, fs(17.7));
     line-height: 1.45;
 }
 
 .fs-nav {
-    font-size: max(13px, calc(var(--u) * 15));
+    font-size: max(13px, fs(15));
     line-height: 1.3;
 }
 
 .fs-body-sm {
-    font-size: max(13px, calc(var(--u) * 15));
+    font-size: max(13px, fs(15));
     line-height: 1.45;
 }
 
 .fs-caption {
-    font-size: max(12px, calc(var(--u) * 14.74));
+    font-size: max(12px, fs(14.74));
     line-height: 1.38;
 }
 
 .fs-xs {
-    font-size: max(11px, calc(var(--u) * 12.8));
+    font-size: max(11px, fs(12.8));
     line-height: 1.35;
 }
 
 .fs-xxs {
-    font-size: max(10px, calc(var(--u) * 10.8));
+    font-size: max(10px, fs(10.8));
     line-height: 1.35;
 }
 
