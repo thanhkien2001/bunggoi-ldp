@@ -64,6 +64,7 @@
     &__heading {
         display: block;
         width: fit-content;
+        max-width: 100%;
         margin: 0 auto clamp(20px, 2.8vh, 36px);
         padding: 0.08em 0.04em;
         letter-spacing: 0.015em;
@@ -206,7 +207,7 @@
         }
     }
 
-    &__checkbox:checked + &__checkbox-box {
+    &__checkbox:checked+&__checkbox-box {
         background: $color-primary;
         border-color: $color-primary;
 
@@ -215,7 +216,7 @@
         }
     }
 
-    &__checkbox:focus-visible + &__checkbox-box {
+    &__checkbox:focus-visible+&__checkbox-box {
         outline: 2px solid $color-primary;
         outline-offset: 2px;
     }

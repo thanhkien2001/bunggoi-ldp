@@ -102,8 +102,8 @@ $bp-xs: 576px;
 
 // CSS Custom Properties
 :root {
-    // 1 design px of the 1440px artboard (scales down below 1440px, capped 1:1 at 1440px+)
-    --u: calc(min(100vw, 1440px) / 1440);
+    // 1 design px of the 1440px artboard (scales up to 1920px)
+    --u: calc(min(100vw, 1920px) / 1440);
     --font-display: #{$font-display};
     --font-body: #{$font-body};
     --font-sans: #{$font-sans};

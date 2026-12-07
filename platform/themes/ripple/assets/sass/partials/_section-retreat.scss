@@ -36,10 +36,10 @@
                 rgba(255, 255, 255, 0) 100%);
     }
 
-    // Design coordinate space (centered, capped at 1440px artboard scale)
+    // Design coordinate space (centered, capped at 1920px)
     &__stage {
         position: relative;
-        width: min(100%, 1440px);
+        width: min(100%, 1920px);
         height: 100%;
         margin-inline: auto;
     }
