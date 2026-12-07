@@ -1,17 +1,28 @@
-/* ============================================================
-   Landing Page — Base SCSS
-   ============================================================ */
+/* ==========================================================================
+   Landing Page — Base Reset & Global Rules
+   ========================================================================== */
 
-// ── Base Reset ─────────────────────────────────────────────────────────────────
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
 html,
 body {
     margin: 0;
     padding: 0;
     width: 100%;
     overflow-x: hidden;
+    background-color: $color-cream;
+    font-family: $font-body;
+    color: $color-text;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .landing-page-wrapper {
+    position: relative;
+    width: 100%;
     overflow-x: hidden;
 
     *,
@@ -19,4 +30,52 @@ body {
     *::after {
         box-sizing: border-box;
     }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    ul,
+    ol {
+        margin: 0;
+    }
+
+    ul,
+    ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font-family: inherit;
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }

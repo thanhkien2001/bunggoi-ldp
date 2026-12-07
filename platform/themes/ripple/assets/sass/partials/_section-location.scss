@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Section 5: Vị Trí — Giao Điểm Trung Tâm Dư Địa Cao Tại Phú Quốc
+   ========================================================================== */
+
+.s-location {
+    padding-bottom: clamp(44px, 5vw, 76px);
+    overflow: hidden;
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 49% 51%;
+        align-items: start;
+        gap: 0;
+    }
+
+    &__content {
+        padding: clamp(44px, 5.2vw, 76px) clamp(24px, 4.2vw, 62px) 24px max(24px, calc((100vw - 1200px) / 2 + 24px));
+    }
+
+    &__title {
+        margin-bottom: 14px;
+        letter-spacing: 0.015em;
+
+        span {
+            display: block;
+        }
+    }
+
+    &__tagline {
+        letter-spacing: 0.02em;
+        margin-bottom: 18px;
+    }
+
+    &__text {
+        p + p {
+            margin-top: 16px;
+        }
+        margin-bottom: clamp(24px, 3vw, 40px);
+    }
+
+    &__times {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__time-row {
+        display: grid;
+        grid-template-columns: 196px 1fr;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(45, 67, 52, 0.22);
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    &__time-num {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+    }
+
+    &__time-dest {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__map-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding-top: 18px;
+    }
+
+    &__map-frame {
+        width: 100%;
+        border-top-left-radius: 16px;
+        border-bottom-left-radius: $radius-xl;
+        overflow: hidden;
+        box-shadow: $shadow-card;
+        cursor: zoom-in;
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.55s $ease-smooth;
+        }
+
+        &:hover img {
+            transform: scale(1.02);
+        }
+    }
+
+    @media (max-width: $bp-lg) {
+        &__grid {
+            grid-template-columns: 1fr;
+        }
+
+        &__content {
+            padding: 48px 24px 28px;
+            max-width: 780px;
+            margin-inline: auto;
+        }
+
+        &__map-wrap {
+            padding: 0 24px;
+        }
+
+        &__map-frame {
+            border-radius: $radius-lg;
+            max-width: 780px;
+            margin-inline: auto;
+        }
+    }
+
+    @media (max-width: $bp-xs) {
+        &__time-row {
+            grid-template-columns: 120px 1fr;
+        }
+    }
+}

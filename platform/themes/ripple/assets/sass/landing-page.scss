@@ -1,2 +1,16 @@
+@import "config";
 @import "partials/base";
-// Import project section partials below
+@import "partials/header";
+@import "partials/section-hero";
+@import "partials/section-register";
+@import "partials/section-retreat";
+@import "partials/section-overview";
+@import "partials/section-location";
+@import "partials/section-products";
+@import "partials/section-masterplan";
+@import "partials/section-living-packages";
+@import "partials/section-amenities";
+@import "partials/section-operation";
+@import "partials/section-policy";
+@import "partials/section-developer";
+@import "partials/section-footer";

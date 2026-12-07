@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Header Navigation & Floating Contact Actions
+   ========================================================================== */
+
+.ldp-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    height: 82px;
+    background: rgba(235, 240, 242, 0.58);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background-color 0.3s $ease-smooth, box-shadow 0.3s $ease-smooth, height 0.3s $ease-smooth;
+
+    &.is-scrolled {
+        height: 70px;
+        background: rgba(239, 235, 223, 0.94);
+        box-shadow: 0 4px 20px rgba(23, 62, 45, 0.1);
+    }
+
+    &__inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    &__nav {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 2.6vw, 48px);
+
+        &--left {
+            justify-content: flex-start;
+        }
+
+        &--right {
+            justify-content: flex-end;
+        }
+    }
+
+    &__link {
+        position: relative;
+        white-space: nowrap;
+        letter-spacing: 0.03em;
+        padding: 6px 0;
+        transition: color 0.25s $ease-smooth;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: $color-primary;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s $ease-smooth;
+        }
+
+        &:hover,
+        &.is-active {
+            color: $color-primary;
+
+            &::after {
+                transform: scaleX(1);
+            }
+        }
+    }
+
+    &__logo {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-inline: clamp(8px, 1.5vw, 24px);
+
+        img {
+            height: 54px;
+            width: auto;
+            transition: height 0.3s $ease-smooth;
+        }
+    }
+
+    &.is-scrolled &__logo img {
+        height: 46px;
+    }
+
+    &__burger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+
+        span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: $color-text;
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        &.is-open {
+            span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            span:nth-child(2) {
+                opacity: 0;
+            }
+            span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+        }
+    }
+
+    // Mobile Drawer
+    &__drawer {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 890;
+        background: rgba(239, 235, 223, 0.98);
+        backdrop-filter: blur(12px);
+        padding: 28px 24px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 0.35s $ease-smooth, opacity 0.35s $ease-smooth, visibility 0.35s;
+
+        &.is-open {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        a {
+            padding: 12px 0;
+            border-bottom: 1px solid $color-border-subtle;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: $bp-lg) {
+        height: 70px;
+
+        &__nav {
+            display: none;
+        }
+
+        &__inner {
+            justify-content: space-between;
+        }
+
+        &__logo {
+            padding-inline: 0;
+            img {
+                height: 46px;
+            }
+        }
+
+        &__burger {
+            display: flex;
+        }
+    }
+}
+
+// ── Floating Right Contact Actions ───────────────────────────────────────────
+.ldp-floating-actions {
+    position: fixed;
+    right: clamp(14px, 2.2vw, 32px);
+    bottom: clamp(24px, 6vh, 64px);
+    z-index: 850;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &__btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: $color-gold;
+        color: $color-primary-deep;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        transition: transform 0.25s $ease-smooth, background-color 0.25s $ease-smooth, box-shadow 0.25s;
+
+        svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        &:hover {
+            transform: scale(1.1);
+            background: #f8e2b2;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+        }
+    }
+}

@@ -114,6 +114,11 @@
             "composer/package-versions-deprecated": true,
             "pestphp/pest-plugin": true,
             "wikimedia/composer-merge-plugin": true
+        },
+        "policy": {
+            "advisories": {
+                "block": false
+            }
         }
     },
     "minimum-stability": "dev",

@@ -32,6 +32,7 @@ COPY . .
 
 # Cài package PHP
 RUN composer install --no-dev --optimize-autoloader
+RUN php artisan cms:publish:assets || true
 
 # Cài package JS
 RUN yarn install

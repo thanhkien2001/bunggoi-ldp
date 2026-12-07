@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Section 3: Urban Retreat In Phu Quoc (Highlights & Ribbons)
+   ========================================================================== */
+
+.s-retreat {
+    position: relative;
+    width: 100%;
+    min-height: clamp(720px, 60.5vw, 872px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #d6e1ea;
+    overflow: hidden;
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
+        }
+
+        // Soft bright mist behind top text for legibility
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(227, 237, 245, 0.88) 0%,
+                rgba(232, 239, 244, 0.56) 28%,
+                rgba(255, 255, 255, 0) 56%
+            );
+        }
+    }
+
+    &__top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 28px;
+    }
+
+    &__content {
+        padding-top: clamp(32px, 4.4vw, 64px);
+        max-width: 790px;
+    }
+
+    &__title {
+        letter-spacing: 0.015em;
+        margin-bottom: 14px;
+
+        span {
+            display: block;
+        }
+    }
+
+    &__subtitle {
+        margin-bottom: clamp(20px, 2.4vw, 34px);
+    }
+
+    // 3 Frosted White Highlight Cards
+    &__cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.38fr;
+        gap: 14px;
+    }
+
+    &__card {
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 10px;
+        padding: 18px 18px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(23, 62, 45, 0.08);
+    }
+
+    &__card-label {
+        letter-spacing: 0.02em;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    &__metric {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    &__metric-prefix {
+        align-self: flex-start;
+        margin-top: 8px;
+    }
+
+    &__metric-unit {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+
+        &--divided {
+            span:first-child {
+                border-bottom: 1.5px solid $color-primary;
+                padding-bottom: 3px;
+                margin-bottom: 3px;
+            }
+        }
+    }
+
+    &__timeline-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 10px;
+
+        & + & {
+            margin-top: 4px;
+        }
+    }
+
+    &__card-note {
+        margin-top: 8px;
+        line-height: 1.35;
+    }
+
+    // Hanging Award & Partner Ribbons
+    &__ribbons {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        flex-shrink: 0;
+    }
+
+    &__ribbon {
+        position: relative;
+        width: 196px;
+        text-align: center;
+        filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.16));
+
+        &--white {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 36px 16px 46px;
+            clip-path: polygon(0 0, 100% 0, 100% 89%, 50% 100%, 0 89%);
+        }
+
+        &--dot {
+            width: 184px;
+            min-height: 332px;
+            padding: 96px 14px 44px;
+            background: url('../images/ribbon-dot-property.png') no-repeat center top / 100% 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+        }
+    }
+
+    &__ribbon-logo-hata {
+        width: 148px;
+        margin: 0 auto 8px;
+    }
+
+    &__ribbon-logo-bo {
+        width: 148px;
+        margin: 18px auto 8px;
+    }
+
+    &__ribbon-desc {
+        letter-spacing: 0.02em;
+        line-height: 1.4;
+    }
+
+    &__dot-year {
+        letter-spacing: 0.04em;
+        margin: 2px 0 6px;
+    }
+
+    &__dot-desc {
+        line-height: 1.55;
+        letter-spacing: 0.03em;
+    }
+
+    &__cta-wrap {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: clamp(160px, 20vw, 310px) 16px clamp(28px, 3vw, 44px);
+    }
+
+    @media (max-width: $bp-lg) {
+        &__top {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        &__ribbons {
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: $bp-sm) {
+        &__cards {
+            grid-template-columns: 1fr;
+        }
+
+        &__ribbon {
+            width: 158px;
+
+            &--dot {
+                width: 156px;
+                min-height: 280px;
+                padding-top: 80px;
+            }
+        }
+
+        &__cta-wrap {
+            padding-top: 120px;
+        }
+    }
+}

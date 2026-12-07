@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Section 4: Tổng Quan Dự Án (Đủ Riêng Để Chậm Lại)
+   ========================================================================== */
+
+.s-overview {
+    padding-top: clamp(48px, 5vw, 76px);
+    padding-bottom: clamp(52px, 5.5vw, 84px);
+
+    &__header {
+        position: relative;
+        z-index: 2;
+        max-width: 1180px;
+        margin-inline: auto;
+    }
+
+    &__title {
+        margin-bottom: clamp(18px, 2vw, 28px);
+        letter-spacing: 0.02em;
+
+        span {
+            display: block;
+        }
+    }
+
+    &__desc {
+        max-width: 1140px;
+        margin: 0 auto clamp(34px, 3.8vw, 56px);
+    }
+
+    // 4 Stats Strip
+    &__stats {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: start;
+        margin-bottom: clamp(16px, 2vw, 28px);
+    }
+
+    &__stat {
+        position: relative;
+        padding: 4px 16px;
+        text-align: center;
+
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 0;
+            bottom: 8px;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.32);
+        }
+    }
+
+    &__stat-num {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    &__stat-label {
+        display: block;
+        letter-spacing: 0.02em;
+    }
+
+    // Stream Promenade Cutout Visual
+    &__visual {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        margin-top: clamp(-24px, -2vw, -12px);
+        margin-bottom: clamp(32px, 4.5vw, 68px);
+
+        img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+    }
+
+    // Spec Table
+    &__table {
+        position: relative;
+        z-index: 2;
+        max-width: 876px;
+        margin: 0 auto clamp(38px, 4.5vw, 64px);
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        align-items: center;
+        gap: 16px;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &--metrics {
+            grid-template-columns: repeat(3, 1fr);
+            padding: 18px 0;
+        }
+
+        &--top {
+            align-items: start;
+        }
+    }
+
+    &__metric-col {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    &__metric-val {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 3px;
+    }
+
+    &__products-split {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 32px;
+    }
+
+    &__product-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    &__product-meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+    }
+
+    &__cta {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    @media (max-width: $bp-md) {
+        &__stats {
+            grid-template-columns: repeat(2, 1fr);
+            row-gap: 28px;
+        }
+
+        &__stat:nth-child(2)::after {
+            display: none;
+        }
+    }
+
+    @media (max-width: $bp-sm) {
+        &__row {
+            grid-template-columns: 1fr;
+            gap: 6px;
+
+            &--metrics {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    }
+}

@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Section 10: Vận Hành Lưu Trú Dài Ngày
+   ========================================================================== */
+
+.s-operation {
+    padding-top: clamp(36px, 4.5vw, 68px);
+    padding-bottom: clamp(54px, 6vw, 88px);
+    overflow: hidden;
+
+    // Subtle right watermark
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: -6%;
+        width: 480px;
+        height: 480px;
+        background: url('../images/logo-bunggoi-header.svg') no-repeat center / contain;
+        opacity: 0.04;
+        filter: grayscale(1);
+        pointer-events: none;
+    }
+
+    &__header {
+        position: relative;
+        z-index: 1;
+        max-width: 680px;
+        margin-bottom: clamp(28px, 3.4vw, 48px);
+    }
+
+    &__title {
+        margin-bottom: 14px;
+        letter-spacing: 0.015em;
+    }
+
+    // Main Split: 400 TRIỆU/THÁNG + Tệp Khách Thuê
+    &__highlight {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 44% 56%;
+        gap: clamp(24px, 3.4vw, 50px);
+        align-items: center;
+        margin-bottom: clamp(32px, 3.8vw, 52px);
+    }
+
+    &__cashflow-label {
+        margin-bottom: 6px;
+        letter-spacing: 0.02em;
+    }
+
+    &__cashflow-val {
+        display: flex;
+        align-items: center;
+        gap: clamp(12px, 1.5vw, 22px);
+    }
+
+    &__cashflow-unit {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 112px;
+
+        span:first-child {
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            border-bottom: 1.5px solid $color-primary;
+        }
+    }
+
+    &__tenants-title {
+        margin-bottom: 10px;
+        letter-spacing: 0.015em;
+    }
+
+    &__tenants-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        li {
+            line-height: 1.45;
+        }
+    }
+
+    // Warm Sand Card: GIẢI PHÁP TÀI SẢN
+    &__asset-card {
+        position: relative;
+        z-index: 1;
+        background: $color-sand;
+        border-radius: $radius-md;
+        padding: clamp(24px, 3vw, 38px) clamp(20px, 2.8vw, 36px);
+        box-shadow: 0 8px 24px rgba(45, 67, 52, 0.06);
+    }
+
+    &__asset-heading {
+        margin-bottom: clamp(18px, 2.2vw, 28px);
+        letter-spacing: 0.02em;
+    }
+
+    &__asset-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    &__asset-col {
+        position: relative;
+        padding: 0 clamp(14px, 1.8vw, 24px);
+
+        &:first-child {
+            padding-left: 0;
+        }
+
+        &:last-child {
+            padding-right: 0;
+        }
+
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: 0;
+            bottom: 4px;
+            width: 1px;
+            background: rgba(45, 67, 52, 0.22);
+        }
+    }
+
+    &__asset-col-title {
+        margin-bottom: 12px;
+        line-height: 1.38;
+    }
+
+    &__asset-bullets {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        li {
+            position: relative;
+            padding-left: 14px;
+
+            &::before {
+                content: '•';
+                position: absolute;
+                left: 0;
+                top: 0;
+            }
+        }
+    }
+
+    @media (max-width: $bp-lg) {
+        &__highlight {
+            grid-template-columns: 1fr;
+        }
+
+        &__asset-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px 0;
+        }
+
+        &__asset-col:nth-child(2)::after {
+            display: none;
+        }
+    }
+
+    @media (max-width: $bp-sm) {
+        &__asset-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        &__asset-col {
+            padding: 0 0 18px;
+
+            &:not(:last-child)::after {
+                top: auto;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: auto;
+                height: 1px;
+            }
+        }
+    }
+}

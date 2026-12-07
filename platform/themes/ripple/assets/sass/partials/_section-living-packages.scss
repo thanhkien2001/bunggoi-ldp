@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Section 8: Không Gian Sống Gắn Kết Thiên Nhiên & 3 Gói Bàn Giao
+   ========================================================================== */
+
+.s-living {
+    overflow: hidden;
+
+    // Part A: Biophilic Living Hero
+    &__hero {
+        position: relative;
+        width: 100%;
+        min-height: clamp(540px, 60vw, 870px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    &__hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
+        }
+
+        // Smooth top fade into cream paper background
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44%;
+            background: linear-gradient(180deg, $color-cream 0%, rgba(239, 235, 223, 0.84) 48%, rgba(239, 235, 223, 0) 100%);
+            z-index: 1;
+        }
+    }
+
+    &__hero-content {
+        position: relative;
+        z-index: 2;
+        padding-top: clamp(36px, 4.4vw, 64px);
+        max-width: 780px;
+    }
+
+    &__title {
+        margin-bottom: 16px;
+        letter-spacing: 0.015em;
+
+        span {
+            display: block;
+        }
+    }
+
+    // Part B: 3 Gói Bàn Giao + Bento Photo Grid
+    &__packages {
+        padding-top: clamp(44px, 5vw, 72px);
+        padding-bottom: clamp(48px, 5.5vw, 80px);
+    }
+
+    &__pkg-title {
+        margin-bottom: clamp(28px, 3.2vw, 46px);
+        letter-spacing: 0.02em;
+    }
+
+    &__pkg-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin-bottom: clamp(32px, 3.8vw, 52px);
+    }
+
+    &__pkg-col {
+        position: relative;
+        padding: 4px clamp(16px, 2.4vw, 34px);
+
+        &:first-child {
+            padding-left: 0;
+        }
+
+        &:last-child {
+            padding-right: 0;
+        }
+
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: 0;
+            bottom: 4px;
+            width: 1px;
+            background: rgba(45, 67, 52, 0.35);
+        }
+    }
+
+    &__pkg-heading {
+        margin-bottom: 8px;
+    }
+
+    // Asymmetric Bento Interior Gallery
+    &__bento {
+        display: grid;
+        grid-template-columns: 58% 42%;
+        gap: 18px;
+        align-items: stretch;
+    }
+
+    &__bento-left {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    &__bento-bottom {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    &__bento-item {
+        border-radius: $radius-md;
+        overflow: hidden;
+        box-shadow: $shadow-soft;
+        cursor: zoom-in;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s $ease-smooth;
+        }
+
+        &:hover img {
+            transform: scale(1.035);
+        }
+
+        &--top {
+            aspect-ratio: 16 / 9.4;
+        }
+
+        &--sub {
+            aspect-ratio: 4 / 2.8;
+        }
+
+        &--tall {
+            height: 100%;
+            min-height: 320px;
+        }
+    }
+
+    @media (max-width: $bp-md) {
+        &__pkg-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        &__pkg-col {
+            padding: 0 0 20px;
+
+            &:not(:last-child)::after {
+                top: auto;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: auto;
+                height: 1px;
+            }
+        }
+
+        &__bento {
+            grid-template-columns: 1fr;
+        }
+
+        &__bento-item--tall {
+            aspect-ratio: 4 / 3.4;
+        }
+    }
+}
