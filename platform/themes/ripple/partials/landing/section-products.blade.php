@@ -22,7 +22,7 @@
         foreach ($rawItems as $idx => $item) {
             $slug = 'product-' . $idx;
             $locLines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $item['location'] ?? '') ?: [])));
-            $resolveImg = static fn (string $val, string $fallback): string => trim($val) !== '' ? RvMedia::getImageUrl(trim($val)) : $fallback;
+            $resolveImg = static fn (string $val, string $fallback): string => trim($val) !== '' ? ldp_resolve_storage_url(trim($val)) : $fallback;
             $productsData[$slug] = [
                 'tab'        => $item['tab'] ?? ('SẢN PHẨM ' . ($idx + 1)),
                 'title'      => $item['title'] ?? ($item['tab'] ?? ''),
@@ -135,7 +135,7 @@
     $defaultProduct = reset($productsData);
 @endphp
 
-<section class="s-products ldp-section-cream" id="san-pham" data-products='@json($productsData)'>
+<section class="s-products ldp-section-cream" id="san-pham" data-products='@json($productsData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)'>
     <div class="ldp-container">
         {{-- Section Header --}}
         <header class="s-products__header text-center js-reveal">

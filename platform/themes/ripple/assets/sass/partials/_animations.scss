@@ -1,0 +1,676 @@
+/* ==========================================================================
+   Verdura Estate — Motion System v2
+   Compositor-only (opacity / translate / scale / rotate / clip-path).
+   Entrances use the *individual* transform properties (translate, scale,
+   rotate) so they never fight with each element's own hover `transform`.
+   Every hidden start-state is gated by `.ldp-js` (set in <head>) and by
+   `prefers-reduced-motion: no-preference`, so content is never lost.
+   Hosts below are always real `.js-reveal` ancestors (they receive
+   `.is-revealed` only when they themselves enter the viewport).
+   ========================================================================== */
+
+:root {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+    --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --hero-p: 0;
+}
+
+// ── Keyframes ────────────────────────────────────────────────────────────────
+@keyframes ldp-intro-logo {
+    from { opacity: 0; transform: translateY(16px) scale(0.92); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes ldp-intro-line {
+    to { transform: scaleX(1); }
+}
+
+@keyframes ldp-intro-failsafe {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@keyframes ldp-drop {
+    from { transform: translateY(-110%); opacity: 0; }
+}
+
+@keyframes ldp-pop {
+    from { transform: scale(0.35); opacity: 0; }
+}
+
+@keyframes ldp-halo-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(243, 212, 150, 0.55), 0 6px 18px rgba(0, 0, 0, 0.22); }
+    70% { box-shadow: 0 0 0 12px rgba(243, 212, 150, 0), 0 6px 18px rgba(0, 0, 0, 0.22); }
+    100% { box-shadow: 0 0 0 0 rgba(243, 212, 150, 0), 0 6px 18px rgba(0, 0, 0, 0.22); }
+}
+
+@keyframes ldp-sway {
+    from { rotate: -0.9deg; }
+    to { rotate: 0.9deg; }
+}
+
+@keyframes ldp-card-in {
+    from { opacity: 0; translate: 70px 0; scale: 0.95; }
+}
+
+@keyframes ldp-mote-rise {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    16% { opacity: 0.95; }
+    80% { opacity: 0.85; }
+    100% { transform: translate3d(var(--dx, 0px), -62vh, 0); opacity: 0; }
+}
+
+@keyframes ldp-title-wipe-ltr {
+    0% {
+        opacity: 0;
+        translate: -22px 0;
+        clip-path: inset(-20% 100% -18% -2%);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        clip-path: inset(-20% -2% -18% -2%);
+    }
+}
+
+@keyframes ldp-title-wipe-center {
+    0% {
+        opacity: 0;
+        translate: 0 18px;
+        clip-path: inset(-20% 50% -18% 50%);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        clip-path: inset(-20% -2% -18% -2%);
+    }
+}
+
+// ── Staggered children: entrance defined by translate/scale/rotate/clip ──────
+@mixin ldp-kids(
+    $sel,
+    $t: 0 28px,
+    $s: null,
+    $step: 80ms,
+    $count: 8,
+    $dur: 0.95s,
+    $ease: var(--ease-out),
+    $clip: null,
+    $r: null
+) {
+    #{$sel} {
+        opacity: 0;
+        translate: $t;
+        @if $s { scale: $s; }
+        @if $r { rotate: $r; }
+        @if $clip { clip-path: $clip; }
+        transition:
+            opacity $dur $ease,
+            translate $dur $ease,
+            scale $dur $ease,
+            rotate $dur $ease,
+            clip-path $dur $ease,
+            transform 0.36s var(--ease-out),
+            box-shadow 0.36s var(--ease-out);
+    }
+
+    &.is-revealed #{$sel} {
+        opacity: 1;
+        translate: none;
+        scale: none;
+        rotate: none;
+        @if $clip { clip-path: inset(0 0 0 0); }
+
+        @for $i from 1 through $count {
+            &:nth-child(#{$i}) {
+                $d: ($i - 1) * $step;
+                transition-delay: $d, $d, $d, $d, $d, 0s, 0s;
+            }
+        }
+    }
+}
+
+// ── Always-on polish (no hidden start-states, safe without JS) ───────────────
+.ldp-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    z-index: 990;
+    pointer-events: none;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #048f46 0%, #f3d597 55%, #088744 100%);
+}
+
+.ldp-btn {
+    position: relative;
+    overflow: hidden;
+    translate: var(--mx, 0px) var(--my, 0px);
+    transition:
+        transform 0.3s $ease-smooth,
+        box-shadow 0.3s $ease-smooth,
+        background 0.3s $ease-smooth,
+        translate 0.28s var(--ease-out);
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: -20%;
+        left: -60%;
+        width: 44%;
+        height: 140%;
+        background: linear-gradient(105deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0));
+        transform: translateX(-120%) skewX(-18deg);
+        transition: transform 0.7s var(--ease-out);
+        pointer-events: none;
+    }
+
+    &:hover::after {
+        transform: translateX(380%) skewX(-18deg);
+    }
+
+    &:active {
+        transform: scale(0.982);
+    }
+}
+
+@media (hover: hover) {
+    .s-retreat__card:hover,
+    .s-policy__summary-card:hover,
+    .s-developer__award-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .s-products__tab:hover:not(.is-active),
+    .ldp-tab:hover:not(.is-active) {
+        transform: translateY(-1.5px);
+    }
+}
+
+// Ambient gold motes (dots injected by motion.js, animated only while on screen)
+.ldp-motes {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+
+    i {
+        position: absolute;
+        width: var(--s, 4px);
+        height: var(--s, 4px);
+        border-radius: 50%;
+        opacity: 0;
+        background: radial-gradient(circle, rgba(243, 213, 151, 0.98) 0 30%, rgba(243, 213, 151, 0.3) 58%, transparent 74%);
+        animation: ldp-mote-rise var(--d, 24s) linear var(--delay, 0s) infinite paused;
+    }
+
+    &.is-live i {
+        animation-play-state: running;
+    }
+}
+
+// ── Motion-enabled start-states ──────────────────────────────────────────────
+@media (prefers-reduced-motion: no-preference) {
+    // Brand intro curtain
+    .ldp-intro {
+        display: none;
+    }
+
+    .ldp-js .ldp-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 30000;
+        display: grid;
+        place-items: center;
+        background: $color-cream url('../images/paper-texture.webp?v=2') repeat;
+        background-size: 480px auto;
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 1.05s var(--ease-io);
+        // If the script never runs, the curtain dismisses itself
+        animation: ldp-intro-failsafe 0.5s ease 4.6s forwards;
+
+        &__inner {
+            display: grid;
+            justify-items: center;
+            gap: 24px;
+            transition: opacity 0.45s ease, translate 0.6s var(--ease-out);
+        }
+
+        &__logo {
+            width: clamp(120px, 12vw, 172px);
+            height: auto;
+            animation: ldp-intro-logo 1s var(--ease-out) 0.1s both;
+        }
+
+        &__line {
+            position: relative;
+            width: min(240px, 52vw);
+            height: 2px;
+            overflow: hidden;
+            background: rgba(45, 67, 52, 0.14);
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, #048f46, #f3d597);
+                transform: scaleX(0);
+                transform-origin: left center;
+                animation: ldp-intro-line 1s var(--ease-io) 0.25s forwards;
+            }
+        }
+
+        &.is-leaving {
+            clip-path: inset(0 0 100% 0);
+            pointer-events: none;
+
+            .ldp-intro__inner {
+                opacity: 0;
+                translate: 0 -24px;
+            }
+        }
+    }
+
+    .ldp-js {
+        // Hero: slow cinematic settle once the curtain lifts, then scroll-scrubbed exit
+        .s-hero__img {
+            scale: 1;
+            transition: scale 2.8s var(--ease-out);
+        }
+
+        &:not(.ldp-ready) .s-hero__img {
+            scale: 1.16;
+        }
+
+        .s-hero__media {
+            transform: translate3d(0, calc(var(--hero-p, 0) * 64px), 0) scale(calc(1 + var(--hero-p, 0) * 0.07));
+            will-change: transform;
+        }
+
+        .s-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #0f2e1f;
+            opacity: calc(var(--hero-p, 0) * 0.5);
+            pointer-events: none;
+            will-change: opacity;
+        }
+
+        &.ldp-ready {
+            .ldp-header {
+                animation: ldp-drop 1s var(--ease-out) 0.25s backwards;
+            }
+
+            .ldp-floating-actions__btn {
+                animation: ldp-pop 0.8s var(--ease-pop) 1.2s backwards;
+
+                &:first-child {
+                    animation: ldp-pop 0.8s var(--ease-pop) 1.2s backwards, ldp-halo-pulse 3.4s ease-out 2.2s infinite;
+
+                    &:hover {
+                        animation-play-state: running, paused;
+                    }
+                }
+
+                &:last-child {
+                    animation-delay: 1.35s;
+                }
+            }
+        }
+
+        // Generic reveal (variants below override translate/scale only)
+        .js-reveal {
+            opacity: 0;
+            translate: 0 38px;
+            transition: opacity 1.05s var(--ease-out), translate 1.05s var(--ease-out), scale 1.05s var(--ease-out);
+
+            &.is-revealed {
+                opacity: 1;
+                translate: none;
+                scale: none;
+            }
+        }
+
+        // CTA pills pop with a soft overshoot
+        .s-retreat__footer.js-reveal:not(.is-revealed),
+        .s-masterplan__cta-wrap.js-reveal:not(.is-revealed),
+        .s-overview__cta-wrap.js-reveal:not(.is-revealed),
+        .s-policy__gift.js-reveal:not(.is-revealed) {
+            scale: 0.88;
+            translate: 0 24px;
+        }
+
+        .s-retreat__footer.js-reveal,
+        .s-masterplan__cta-wrap.js-reveal,
+        .s-overview__cta-wrap.js-reveal {
+            transition-timing-function: var(--ease-pop);
+        }
+
+        // Cutout park picture settles slowly
+        .s-overview__visual {
+            img {
+                scale: 1.12;
+                transition: scale 2.2s var(--ease-out);
+            }
+
+            &.is-revealed img {
+                scale: 1;
+            }
+        }
+
+        // ── Headline wipe (no underline bar) ─────────────────────────────────
+        // Use keyframe wipe triggered on .is-in (avoids Chromium IO 0-area clip bug before reveal)
+        .ldp-title {
+            opacity: 0;
+            translate: -22px 0;
+
+            &--center {
+                translate: 0 18px;
+            }
+
+            &.is-in {
+                opacity: 1;
+                translate: 0 0;
+                animation: ldp-title-wipe-ltr 1.05s var(--ease-out) both;
+            }
+
+            &--center.is-in {
+                animation: ldp-title-wipe-center 1.05s var(--ease-out) both;
+            }
+        }
+
+        // ── Image frames: show photo immediately with gentle zoom settle ──────
+        .ldp-frame {
+            position: relative;
+            overflow: hidden;
+
+            img {
+                scale: 1.12;
+                transition:
+                    scale 1.6s var(--ease-out),
+                    transform 0.6s var(--ease-out);
+            }
+
+            &.is-in img {
+                scale: 1.04;
+            }
+        }
+
+        // Numbers appear only when their decode starts
+        .ldp-num {
+            opacity: 0;
+            transition: opacity 0.35s ease;
+
+            &.is-in {
+                opacity: 1;
+            }
+        }
+
+        // Frames that own parallax keep a little headroom; mobile stays still
+        .ldp-frame img {
+            translate: 0 var(--py, 0%);
+        }
+
+        .ldp-frame.is-live img {
+            will-change: translate;
+        }
+
+        @media (max-width: 1024px) {
+            .ldp-frame.is-in img {
+                scale: 1.03;
+            }
+        }
+
+        // Retreat ribbons: unfurl from the top edge, then sway like hanging banners (desktop only)
+        @media (min-width: 769px) {
+            .s-retreat__ribbons.js-reveal {
+                opacity: 1;
+                translate: none;
+
+                .s-retreat__ribbon {
+                    opacity: 0;
+                    translate: 0 -48px;
+                    transform-origin: 50% 0;
+                    transition: opacity 0.9s var(--ease-out), translate 1.1s var(--ease-pop);
+                }
+
+                &.is-revealed .s-retreat__ribbon {
+                    opacity: 1;
+                    translate: none;
+                    animation: ldp-sway 7s ease-in-out 1.6s infinite alternate;
+
+                    &:nth-child(2) {
+                        transition-delay: 0.16s;
+                        animation-duration: 8.2s;
+                        animation-direction: alternate-reverse;
+                    }
+                }
+            }
+        }
+
+        // Background layers (desktop parallax driven by motion.js)
+        @media (min-width: 1025px) {
+            .s-retreat__bg,
+            .s-living__hero-bg,
+            .s-footer__bg {
+                transform: translate3d(0, var(--ldp-py, 0px), 0) scale(1.06);
+                will-change: transform;
+            }
+        }
+
+        // Policy: timeline draws itself, milestone dots pop in sequence
+        .s-policy__timeline::before {
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 1.4s var(--ease-io) 0.3s;
+        }
+
+        .s-policy__plan-row.is-revealed .s-policy__timeline::before {
+            transform: scaleX(1);
+        }
+
+        .s-policy__milestone-dot {
+            scale: 0;
+            transition: scale 0.7s var(--ease-pop), background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .s-policy__plan-row.is-revealed .s-policy__milestone-dot {
+            scale: 1;
+        }
+
+        @for $i from 1 through 5 {
+            .s-policy__plan-row.is-revealed .s-policy__milestone:nth-child(#{$i}) .s-policy__milestone-dot,
+            .s-policy__plan-row.is-revealed .s-policy__perk-item:nth-child(#{$i}) .s-policy__milestone-dot {
+                transition-delay: #{0.55s + ($i - 1) * 0.22s}, 0s, 0s;
+            }
+        }
+
+        // Amenities: freshly rendered cards (tab switch) cascade in from the right
+        @for $i from 1 through 6 {
+            .s-amenities__card.is-fresh:nth-child(#{$i}) {
+                animation: ldp-card-in 0.9s var(--ease-out) both;
+                animation-delay: #{($i - 1) * 0.08s};
+            }
+        }
+
+        // ── Desktop / tablet choreography (mobile keeps carousels untouched) ─
+        @media (min-width: 769px) {
+            // S2 – form rows ink in left to right
+            .s-lead__inner {
+                @include ldp-kids('.s-lead__field', $t: 0 0, $clip: inset(0 100% 0 0), $step: 85ms, $count: 7, $dur: 1s);
+            }
+
+            // S3 – glass cards rise with a soft pop
+            .s-retreat__content {
+                @include ldp-kids('.s-retreat__card', $t: 0 44px, $s: 0.92, $step: 130ms, $count: 3, $dur: 1.05s, $ease: var(--ease-pop));
+            }
+
+            // S4 – KPIs rise, spec table is drawn row by row
+            .s-overview__stats {
+                @include ldp-kids('.s-overview__stat', $t: 0 34px, $s: 0.9, $step: 110ms, $count: 4);
+            }
+
+            .s-overview__table {
+                @include ldp-kids('.s-overview__row', $t: 0 0, $clip: inset(0 100% 0 0), $step: 75ms, $count: 8, $dur: 1s);
+            }
+
+            // S5 – travel-time rows ruled out left to right
+            .s-location__content {
+                @include ldp-kids('.s-location__time-row', $t: 0 0, $clip: inset(0 100% 0 0), $step: 100ms, $count: 6, $dur: 1.05s);
+            }
+
+            // S6 – tabs pop, spec rows ruled out
+            .s-products__tabs {
+                @include ldp-kids('.s-products__tab', $t: 0 16px, $s: 0.9, $step: 55ms, $count: 8, $dur: 0.7s, $ease: var(--ease-pop));
+            }
+
+            .s-products__showcase {
+                @include ldp-kids('.s-products__spec-row', $t: 0 0, $clip: inset(0 100% 0 0), $step: 80ms, $count: 5, $dur: 0.95s);
+            }
+
+            // S8 – package columns rise in sequence
+            .s-living__pkg-grid {
+                @include ldp-kids('.s-living__pkg-col', $t: 0 30px, $step: 120ms, $count: 3);
+            }
+
+            // S9 – tabs pop, cards glide in from the right
+            .s-amenities__tabs {
+                @include ldp-kids('.ldp-tab', $t: 0 14px, $s: 0.9, $step: 70ms, $count: 4, $dur: 0.7s, $ease: var(--ease-pop));
+            }
+
+            .s-amenities__slider-wrap {
+                @include ldp-kids('.s-amenities__card', $t: 90px 0, $s: 0.95, $step: 95ms, $count: 6, $dur: 1.05s);
+            }
+
+            // S10 – asset columns flip upright
+            .s-operation__asset-card {
+                perspective: 1100px;
+                @include ldp-kids('.s-operation__asset-col', $t: 0 36px, $r: 1 0 0 16deg, $step: 110ms, $count: 4, $dur: 1.05s);
+            }
+
+            // S11 – summary cards pop, plan rows slide in, bank & gift columns rise
+            .s-policy__summary-grid {
+                @include ldp-kids('.s-policy__summary-card', $t: 0 24px, $s: 0.86, $step: 120ms, $count: 3, $dur: 0.95s, $ease: var(--ease-pop));
+            }
+
+            .s-policy__plan-row.js-reveal:not(.is-revealed) {
+                translate: -64px 0;
+            }
+
+            .s-policy__plan-row--special {
+                .s-policy__ribbon-wrap {
+                    transform-origin: 50% 0;
+                    rotate: -14deg;
+                    opacity: 0;
+                    transition: rotate 1.1s var(--ease-pop) 0.7s, opacity 0.5s ease 0.7s;
+                }
+
+                &.is-revealed .s-policy__ribbon-wrap {
+                    rotate: none;
+                    opacity: 1;
+                }
+            }
+
+            .s-policy__bank {
+                @include ldp-kids('.s-policy__bank-col', $t: 0 26px, $step: 120ms, $count: 3);
+            }
+
+            .s-policy__gift {
+                @include ldp-kids('.s-policy__gift-col', $t: 0 24px, $s: 0.9, $step: 130ms, $count: 2, $ease: var(--ease-pop));
+            }
+
+            // S12 – brands zoom in, awards rise, ecosystem bars fill, OTA scores pop
+            .s-developer__brands {
+                @include ldp-kids('.s-developer__brand-item', $t: 0 12px, $s: 0.78, $step: 45ms, $count: 8, $dur: 0.8s, $ease: var(--ease-pop));
+            }
+
+            .s-developer__awards {
+                @include ldp-kids('.s-developer__award-card', $t: 0 40px, $step: 130ms, $count: 3, $dur: 1.05s);
+            }
+
+            .s-developer__ecosystem .s-developer__eco-cell {
+                clip-path: inset(0 100% 0 0);
+                transition: clip-path 1.05s var(--ease-io), background-color 0.25s ease;
+            }
+
+            .s-developer__ecosystem.is-revealed .s-developer__eco-cell {
+                clip-path: inset(0 0 0 0);
+            }
+
+            @for $c from 1 through 3 {
+                .s-developer__ecosystem.is-revealed .s-developer__eco-col:nth-child(#{$c}) {
+                    .s-developer__eco-cell:nth-child(1) {
+                        transition-delay: #{($c - 1) * 0.14s}, 0s;
+                    }
+
+                    .s-developer__eco-cell:nth-child(2) {
+                        transition-delay: #{($c - 1) * 0.14s + 0.1s}, 0s;
+                    }
+                }
+            }
+
+            .s-developer__ratings {
+                @include ldp-kids('.s-developer__rating-item', $t: 0 22px, $s: 0.8, $step: 110ms, $count: 4, $dur: 0.85s, $ease: var(--ease-pop));
+            }
+
+            // Footer – social icons pop in sequence
+            .s-footer__grid {
+                @include ldp-kids('.s-footer__social-link', $t: 0 14px, $s: 0.5, $step: 70ms, $count: 5, $dur: 0.7s, $ease: var(--ease-pop));
+            }
+        }
+
+        // Mobile: vertical stepper line draws top-to-bottom
+        @media (max-width: 768px) {
+            .s-policy__timeline::before {
+                transform: scaleY(0);
+                transform-origin: top center;
+            }
+
+            .s-policy__plan-row.is-revealed .s-policy__timeline::before {
+                transform: scaleY(1);
+            }
+
+            .s-policy__plans > .js-reveal {
+                opacity: 1;
+                translate: none;
+            }
+
+            // Keep Retreat hanging ribbons completely still on mobile
+            .s-retreat__ribbons,
+            .s-retreat__ribbons.js-reveal {
+                opacity: 1;
+                translate: none;
+                transition: none;
+
+                .s-retreat__ribbon {
+                    opacity: 1;
+                    translate: none;
+                    rotate: none;
+                    animation: none;
+                    transition: none;
+                }
+            }
+
+            // Show mobile carousel photos directly without scale/parallax transforms on swipe
+            .s-products__gallery .ldp-frame,
+            .s-living__bento .ldp-frame,
+            .s-developer__projects .ldp-frame {
+                img {
+                    scale: 1 !important;
+                    translate: none !important;
+                    transition: none !important;
+                }
+            }
+        }
+    }
+}

@@ -55,15 +55,15 @@
         {{-- Cashflow 400 TRIỆU / THÁNG + Tệp Khách Thuê --}}
         <div class="s-operation__highlight js-reveal">
             <div class="s-operation__cashflow">
-                <div class="s-operation__cashflow-label font-display text-gradient-number text-uppercase">
+                <div class="s-operation__cashflow-label font-body text-gradient-number text-uppercase">
                     {{ $cfLabel }}
                 </div>
                 <div class="s-operation__cashflow-val">
-                    <span class="s-operation__cashflow-num font-display text-gradient-number">{{ $cfNum }}</span>
+                    <span class="s-operation__cashflow-num font-body-bold text-gradient-number">{{ $cfNum }}</span>
                     <span class="s-operation__cashflow-unit">
-                        <span class="s-operation__cashflow-unit-top font-display text-gradient-number text-uppercase">{{ $cfUnitTop }}</span>
+                        <span class="s-operation__cashflow-unit-top font-body text-gradient-number text-uppercase">{{ $cfUnitTop }}</span>
                         <span class="s-operation__cashflow-line" aria-hidden="true"></span>
-                        <span class="s-operation__cashflow-unit-bottom font-display text-gradient-number text-uppercase">{{ $cfUnitBot }}</span>
+                        <span class="s-operation__cashflow-unit-bottom font-body text-gradient-number text-uppercase">{{ $cfUnitBot }}</span>
                     </span>
                 </div>
             </div>

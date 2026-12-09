@@ -10,6 +10,8 @@
     ]);
     $defaultDemand = $demands[0]['label'] ?? 'Để ở';
     $contactEndpoint = Route::has('public.send.contact') ? route('public.send.contact') : '#';
+    $formTs = time();
+    $formSig = \App\Http\Middleware\ProtectContactForm::signTimestamp($formTs);
 @endphp
 
 <section class="s-lead" id="dang-ky-nhan-thong-tin">
@@ -40,6 +42,12 @@
             >
                 @csrf
                 <input type="hidden" name="demand" id="js-lead-demand" value="{{ $defaultDemand }}">
+                <input type="hidden" name="_ldp_ts" value="{{ $formTs }}">
+                <input type="hidden" name="_ldp_sig" value="{{ $formSig }}">
+                <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;" aria-hidden="true">
+                    <label for="lead-website-url">Website</label>
+                    <input type="text" id="lead-website-url" name="website_url" tabindex="-1" autocomplete="off" value="">
+                </div>
 
                 {{-- Họ và tên* --}}
                 <div class="s-lead__field">
@@ -52,6 +60,7 @@
                         type="text"
                         class="s-lead__input font-body fs-body-lg text-dark"
                         autocomplete="name"
+                        maxlength="40"
                         required
                     >
                 </div>
@@ -67,6 +76,7 @@
                         type="tel"
                         class="s-lead__input font-body fs-body-lg text-dark"
                         autocomplete="tel"
+                        maxlength="20"
                         required
                     >
                 </div>
@@ -82,6 +92,7 @@
                         type="email"
                         class="s-lead__input font-body fs-body-lg text-dark"
                         autocomplete="email"
+                        maxlength="80"
                     >
                 </div>
 

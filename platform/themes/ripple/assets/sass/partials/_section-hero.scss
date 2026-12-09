@@ -26,8 +26,9 @@
     }
 
     @media (max-width: $bp-sm) {
-        aspect-ratio: auto;
-        height: 68vh;
-        min-height: 420px;
+        aspect-ratio: 3 / 4;
+        height: auto;
+        max-height: clamp(420px, 66vh, 540px);
+        min-height: 360px;
     }
 }

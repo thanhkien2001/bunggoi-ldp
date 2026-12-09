@@ -89,7 +89,7 @@
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             padding-top: 10px;
             padding-bottom: 10px;
         }
@@ -130,14 +130,14 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: clamp(8px, 0.8vw, 12px);
+        flex-wrap: nowrap;
+        gap: clamp(6px, 0.65vw, 10px);
     }
 
     // Rectangular demand buttons (sharp 0px corners, white inactive / dark-green gradient active)
     &__demand-btn {
         height: clamp(28px, 3.2vh, 36px);
-        padding: 0 clamp(12px, 1.2vw, 22px);
+        padding: 0 clamp(10px, 0.95vw, 18px);
         border: none;
         border-radius: 0;
         background: $color-white;
@@ -151,7 +151,7 @@
         transition: background 0.25s ease, color 0.25s ease;
 
         &:first-child {
-            min-width: clamp(90px, 6.6vw, 124px);
+            min-width: clamp(74px, 5.4vw, 104px);
         }
 
         &:hover:not(.is-active) {
@@ -232,15 +232,24 @@
     }
 
     &__status {
-        margin-top: 10px;
+        margin-top: 12px;
         min-height: 20px;
 
         &.is-success {
-            color: $color-primary;
+            color: #095d30;
+            background: rgba(4, 143, 70, 0.1);
+            border: 1px solid rgba(4, 143, 70, 0.35);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 600;
         }
 
         &.is-error {
             color: $color-danger;
+            background: rgba(198, 40, 40, 0.08);
+            border: 1px solid rgba(198, 40, 40, 0.25);
+            border-radius: 8px;
+            padding: 9px 14px;
         }
     }
 
@@ -275,6 +284,67 @@
 
         &__demand-group {
             justify-content: flex-start;
+        }
+    }
+
+    @media (max-width: $bp-sm) {
+        &__media {
+            height: 220px;
+        }
+
+        &__panel {
+            margin-top: -20px;
+            border-top-right-radius: 20px;
+            padding: 26px 16px 28px;
+        }
+
+        &__heading {
+            margin-bottom: 16px;
+        }
+
+        &__form {
+            margin-bottom: 4px;
+        }
+
+        &__field {
+            height: 50px;
+
+            &--demand {
+                height: auto;
+                min-height: 54px;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 8px;
+                padding-bottom: 10px;
+                gap: 8px;
+            }
+        }
+
+        &__demand-group {
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            width: 100%;
+            gap: 6px;
+        }
+
+        &__demand-btn {
+            height: 30px;
+            padding: 0 10px;
+            font-size: 13px;
+
+            &:first-child {
+                min-width: auto;
+            }
+        }
+
+        &__consent {
+            margin-top: 14px;
+            margin-bottom: 18px;
+        }
+
+        &__submit {
+            width: 100%;
+            height: 42px;
         }
     }
 }

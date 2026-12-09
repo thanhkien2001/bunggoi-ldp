@@ -279,7 +279,7 @@
     // ── Tablet / mobile: stack content, keep ribbons in flow ──
     @media (max-width: $bp-md) {
         height: auto;
-        padding-bottom: 96px;
+        padding-bottom: 84px;
 
         &__stage {
             height: auto;
@@ -288,7 +288,7 @@
         }
 
         &__content {
-            padding-top: 40px;
+            padding-top: 32px;
             order: 2;
         }
 
@@ -297,10 +297,8 @@
             order: 1;
             justify-content: center;
             margin-inline: auto;
-            transform: scale(0.82);
-            transform-origin: top center;
-            height: 300px;
-            column-gap: 4px;
+            height: auto;
+            column-gap: 10px;
         }
 
         &__cards {
@@ -317,12 +315,129 @@
         &__footer {
             position: static;
             order: 3;
-            margin-top: 32px;
+            margin-top: 28px;
         }
 
         &__cta {
             width: min(320px, 90%);
             height: 44px;
+        }
+    }
+
+    @media (max-width: $bp-sm) {
+        padding-bottom: 44px;
+
+        // With retreat-stream-mobile.webp (upper sky mist + lower villas), confine soft glow strictly behind text
+        &__glow {
+            background: linear-gradient(
+                180deg,
+                rgba(244, 248, 253, 0.16) 0%,
+                rgba(244, 248, 253, 0.48) 32%,
+                rgba(244, 248, 253, 0.36) 50%,
+                rgba(255, 255, 255, 0) 64%
+            );
+        }
+
+        &__ribbons {
+            column-gap: 8px;
+            margin-bottom: 14px;
+            transform: none;
+        }
+
+        &__ribbon--partner {
+            width: 154px;
+            height: auto;
+            min-height: 224px;
+        }
+
+        &__ribbon-body {
+            padding: 20px 8px 30px;
+        }
+
+        &__logo-hata {
+            width: 112px;
+        }
+
+        &__ribbon-text {
+            margin-top: 4px;
+            font-size: 9px;
+            line-height: 1.35;
+        }
+
+        &__logo-ocean {
+            width: 110px;
+            margin: 12px auto 0;
+        }
+
+        &__ribbon--award {
+            width: 156px;
+            height: auto;
+            min-height: 230px;
+            padding: 58px 10px 30px;
+        }
+
+        &__award-title {
+            font-size: 10px;
+        }
+
+        &__award-year {
+            margin-top: 4px;
+            font-size: 16px;
+
+            &::after {
+                width: 60px;
+                margin-top: 6px;
+            }
+        }
+
+        &__award-desc {
+            margin-top: 6px;
+            font-size: 9px;
+            line-height: 1.4;
+        }
+
+        &__content {
+            padding-top: 4px;
+        }
+
+        &__subtitle {
+            margin-bottom: 18px;
+
+            br {
+                display: none;
+            }
+        }
+
+        &__cards {
+            @include mobile-swipe-track(100%, 12px);
+        }
+
+        &__card,
+        &__card--price,
+        &__card--timeline,
+        &__card--cashflow {
+            width: auto;
+            margin-left: 0;
+            height: auto;
+            min-height: 146px;
+            padding: 18px 16px;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.56) 0%,
+                rgba(255, 255, 255, 0.36) 100%
+            );
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.62);
+        }
+
+        &__note {
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.72);
+        }
+
+        &__cta {
+            width: min(320px, 100%);
+            height: 42px;
         }
     }
 }

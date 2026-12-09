@@ -1,5 +1,10 @@
 @php
-    $retreatBg = ldp_opt_responsive_media('bg_retreat_bg', 'bg_retreat_bg_mobile', 'themes/ripple/images/retreat-stream.webp');
+    $retreatBg = ldp_opt_responsive_media(
+        'bg_retreat_bg',
+        'bg_retreat_bg_mobile',
+        'themes/ripple/images/retreat-stream.webp',
+        'themes/ripple/images/retreat-stream-mobile.webp'
+    );
     $retreatTitle1 = ldp_opt_text('bg_retreat_title_1', 'URBAN RETREAT IN PHU QUOC');
     $retreatTitle2 = ldp_opt_text('bg_retreat_title_2', 'THUNG LŨNG XANH GIỮA LÒNG PHỐ ĐẢO');
     $retreatSubtitle1 = ldp_opt_text('bg_retreat_subtitle_1', 'Nhà vườn và biệt thự ven suối do Hata Homes phát triển,');
@@ -27,7 +32,15 @@
     $p2Logo = ldp_opt_media('bg_retreat_p2_logo', 'themes/ripple/images/logo-blue-ocean-color.webp');
     $p2Lines = ldp_opt_lines('bg_retreat_p2_text', ['ĐƠN VỊ VẬN HÀNH', 'CÁ NHÂN HÓA', 'HƠN 10 DỰ ÁN Ở PHÚ QUỐC']);
 
+    $defaultAwardBg = asset('themes/ripple/images/ribbon-dot-property.webp');
     $awardBg = ldp_opt_responsive_media('bg_retreat_award_bg', 'bg_retreat_award_bg_mobile', 'themes/ripple/images/ribbon-dot-property.webp');
+    $awardStyleVars = [];
+    if ($awardBg['desktop'] !== $defaultAwardBg) {
+        $awardStyleVars[] = "--ribbon-bg-desktop: url('" . e($awardBg['desktop']) . "')";
+    }
+    if ($awardBg['mobile'] !== '') {
+        $awardStyleVars[] = "--ribbon-bg-mobile: url('" . e($awardBg['mobile']) . "')";
+    }
     $awardTitleLines = ldp_opt_lines('bg_retreat_award_title', ['DOT PROPERTY', 'AWARDS']);
     $awardYear = ldp_opt_text('bg_retreat_award_year', '2025');
     $awardDescLines = ldp_opt_lines('bg_retreat_award_desc', ['DỰ ÁN KIẾN TẠO', 'LỐI SỐNG ĐÔ THỊ', 'HƯỚNG ĐẾN SỨC KHỎE', 'TỐT NHẤT ĐÔNG NAM Á']);
@@ -122,7 +135,7 @@
 
             <aside
                 class="s-retreat__ribbon s-retreat__ribbon--award"
-                style="--ribbon-bg-desktop: url('{{ $awardBg['desktop'] }}');@if($awardBg['mobile'] !== '') --ribbon-bg-mobile: url('{{ $awardBg['mobile'] }}');@endif"
+                @if(!empty($awardStyleVars)) style="{{ implode('; ', $awardStyleVars) }};" @endif
             >
                 <p class="s-retreat__award-title font-sans fs-body text-white text-uppercase">{!! implode('<br>', array_map('e', $awardTitleLines)) !!}</p>
                 <p class="s-retreat__award-year font-sans-bold fs-heading-md text-white">{{ $awardYear }}</p>

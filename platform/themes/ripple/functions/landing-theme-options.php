@@ -40,6 +40,41 @@ if (! function_exists('ldp_opt_lines')) {
     }
 }
 
+if (! function_exists('ldp_resolve_storage_url')) {
+    /**
+     * Resolve a Theme Option media/file value against the current request origin when stored locally.
+     */
+    function ldp_resolve_storage_url(string $rawPath): string
+    {
+        $path = trim($rawPath);
+        if ($path === '') {
+            return '';
+        }
+
+        if (preg_match('#^https?://#i', $path)) {
+            $parsed = parse_url($path);
+            $host = strtolower($parsed['host'] ?? '');
+            $reqHost = strtolower(request()->getHost() ?: '');
+            if (
+                ! RvMedia::isUsingCloud()
+                && in_array($host, ['127.0.0.1', 'localhost', $reqHost], true)
+                && isset($parsed['path'])
+                && str_starts_with($parsed['path'], '/storage/')
+            ) {
+                return asset(ltrim($parsed['path'], '/'));
+            }
+
+            return $path;
+        }
+
+        if (! RvMedia::isUsingCloud()) {
+            return asset('storage/' . ltrim($path, '/'));
+        }
+
+        return RvMedia::url($path);
+    }
+}
+
 if (! function_exists('ldp_opt_media')) {
     /**
      * Resolve a media Theme Option URL, falling back to a theme asset path.
@@ -48,7 +83,7 @@ if (! function_exists('ldp_opt_media')) {
     {
         $val = theme_option($key);
         if (is_string($val) && trim($val) !== '') {
-            return RvMedia::getImageUrl(trim($val));
+            return ldp_resolve_storage_url($val);
         }
 
         return $fallbackAsset !== '' ? asset($fallbackAsset) : '';
@@ -72,7 +107,7 @@ if (! function_exists('ldp_opt_responsive_media')) {
         $mobile = '';
 
         if (is_string($mobileRaw) && trim($mobileRaw) !== '') {
-            $mobile = RvMedia::getImageUrl(trim($mobileRaw));
+            $mobile = ldp_resolve_storage_url($mobileRaw);
         } elseif ($fallbackMobile !== '') {
             $mobile = asset($fallbackMobile);
         }
@@ -165,6 +200,17 @@ if (! function_exists('ldp_opt_repeater')) {
     $mediaField = static fn (string $id, string $label, string $helper = ''): array => array_filter([
         'id'         => $id,
         'type'       => 'mediaImage',
+        'label'      => $label,
+        'helper'     => $helper ?: null,
+        'attributes' => [
+            'name'  => $id,
+            'value' => null,
+        ],
+    ], static fn ($v) => $v !== null);
+
+    $fileField = static fn (string $id, string $label, string $helper = ''): array => array_filter([
+        'id'         => $id,
+        'type'       => 'mediaFile',
         'label'      => $label,
         'helper'     => $helper ?: null,
         'attributes' => [
@@ -422,6 +468,11 @@ if (! function_exists('ldp_opt_repeater')) {
                 $responsiveMediaFields('bg_masterplan_image', 'bg_masterplan_image_mobile', 'Ảnh Mặt Bằng Tổng Thể'),
                 [
                     $textField('bg_masterplan_cta_text', 'Chữ nút Xem chi tiết', 'XEM CHI TIẾT TỔNG MẶT BẰNG'),
+                    $fileField(
+                        'bg_masterplan_cta_url',
+                        'File Mặt Bằng Tổng Thể (PDF)',
+                        'Upload hoặc chọn file PDF từ Media để khách tải về khi bấm nút. Để trống sẽ dùng file Google Drive mặc định.'
+                    ),
                 ]
             ),
         ])

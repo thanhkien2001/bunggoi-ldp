@@ -225,4 +225,75 @@
             }
         }
     }
+
+    @media (max-width: $bp-sm) {
+        &__hero {
+            min-height: 580px;
+            padding-bottom: 295px;
+        }
+
+        // Crisp mobile portrait background: feather top cream mist into paper texture without hazing lower villas
+        &__hero-bg {
+            -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 16%, #000 32%);
+            mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 16%, #000 32%);
+        }
+
+        &__hero-content {
+            padding-top: 30px;
+        }
+
+        &__desc {
+            margin-top: 12px;
+        }
+
+        &__packages {
+            padding-top: 32px;
+            padding-bottom: 44px;
+        }
+
+        &__pkg-title {
+            margin-bottom: 20px;
+        }
+
+        &__pkg-grid {
+            @include mobile-swipe-track(100%, 12px);
+            margin-bottom: 6px;
+        }
+
+        &__pkg-col {
+            padding: 18px 16px;
+            border-radius: $radius-md;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(45, 67, 52, 0.16);
+            box-shadow: 0 4px 14px rgba(23, 62, 45, 0.05);
+
+            &:first-child,
+            &:last-child {
+                padding: 18px 16px;
+            }
+
+            &:not(:last-child)::after {
+                display: none;
+            }
+        }
+
+        &__bento {
+            @include mobile-swipe-track(100%, 12px);
+            margin-top: 18px;
+        }
+
+        &__bento-item {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 232px;
+            border-radius: $radius-md;
+
+            &--top,
+            &--sub,
+            &--tall {
+                height: 232px;
+                aspect-ratio: auto;
+            }
+        }
+    }
 }

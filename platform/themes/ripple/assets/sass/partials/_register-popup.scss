@@ -1,0 +1,462 @@
+/* ==========================================================================
+   Standalone Registration Popup Modal (#dang-ky-nhan-thong-tin / #dang-ki-nhan-thong-tin)
+   Split 2-Column Design (Left Villa Perspective + Right Cream Form Panel)
+   Completely decoupled from Section 2 SCSS
+   ========================================================================== */
+
+.s-reg-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 26, 18, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+
+    &.is-active {
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.28s ease, visibility 0s;
+    }
+
+    &__dialog {
+        position: relative;
+        width: min(94vw, 1080px);
+        max-height: 92vh;
+        display: grid;
+        grid-template-columns: 46% 54%;
+        border-radius: 18px;
+        overflow: hidden;
+        background-color: $color-cream;
+        box-shadow: 0 28px 70px rgba(8, 24, 16, 0.48);
+        transform: translateY(14px) scale(0.97);
+        transition: transform 0.3s $ease-smooth;
+    }
+
+    &.is-open &__dialog {
+        transform: translateY(0) scale(1);
+    }
+
+    &__close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 5;
+        width: 34px;
+        height: 34px;
+        border: none;
+        border-radius: 50%;
+        background: $color-white;
+        color: $color-text;
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 10px rgba(23, 62, 45, 0.16);
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            background: $color-primary;
+            color: $color-white;
+            transform: scale(1.06);
+        }
+    }
+
+    // Left Villa Visual Column
+    &__media {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        background-color: #77bae4;
+        overflow: hidden;
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        display: block;
+    }
+
+    // Right Cream Registration Form Panel
+    &__panel {
+        position: relative;
+        padding: 40px clamp(26px, 2.8vw, 40px) 28px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        scrollbar-width: thin;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('../images/emblem-bunggoi.svg') no-repeat center 54%;
+            background-size: 82% auto;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+    }
+
+    &__inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+    }
+
+    &__heading {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto 20px;
+        font-size: clamp(18px, 1.56vw, 24px);
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+        text-wrap: balance;
+    }
+
+    &__field {
+        position: relative;
+        height: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border-bottom: 1px solid rgba(45, 67, 52, 0.55);
+        padding-bottom: 5px;
+        transition: border-color 0.25s ease;
+
+        &:focus-within {
+            border-bottom-color: $color-primary;
+        }
+
+        &--demand {
+            height: auto;
+            min-height: 58px;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+    }
+
+    &__label {
+        position: absolute;
+        top: 12px;
+        left: 0;
+        font-size: 17px;
+        line-height: 1.25;
+        pointer-events: none;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    &__field:focus-within &__label,
+    &__field.has-value &__label {
+        transform: translateY(-6px) scale(0.76);
+        transform-origin: left top;
+        opacity: 0.72;
+    }
+
+    &__input {
+        width: 100%;
+        height: 34px;
+        border: none;
+        background: transparent;
+        outline: none;
+        padding: 4px 0 2px;
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+    &__demand-label {
+        flex-shrink: 0;
+        font-size: 17px;
+        white-space: nowrap;
+    }
+
+    // Strict single-row demand group (never drops buttons to second line)
+    &__demand-group {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    &__demand-btn {
+        height: 34px;
+        padding: 0 13px;
+        border: none;
+        border-radius: 0;
+        background: $color-white;
+        color: $color-text;
+        font-size: 15.5px;
+        line-height: 1;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.25s ease, color 0.25s ease;
+
+        &:hover:not(.is-active) {
+            background: rgba(8, 135, 68, 0.12);
+        }
+
+        &.is-active {
+            background: linear-gradient(90deg, #068f46 0%, #104d2a 100%);
+            color: $color-white;
+        }
+    }
+
+    &__consent {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+        margin-bottom: 20px;
+        font-size: 15px;
+        line-height: 1.35;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    &__checkbox {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+    }
+
+    &__checkbox-box {
+        position: relative;
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        border: 1px solid rgba(45, 67, 52, 0.72);
+        background: transparent;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid $color-white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+    }
+
+    &__checkbox:checked+&__checkbox-box {
+        background: $color-primary;
+        border-color: $color-primary;
+
+        &::after {
+            opacity: 1;
+        }
+    }
+
+    &__checkbox:focus-visible+&__checkbox-box {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+    }
+
+    &__submit-wrap {
+        text-align: center;
+    }
+
+    &__submit {
+        min-width: 240px;
+        height: 44px;
+        padding: 0 36px;
+    }
+
+    &__status {
+        margin-top: 12px;
+        min-height: 18px;
+
+        &.is-success {
+            color: #095d30;
+            background: rgba(4, 143, 70, 0.1);
+            border: 1px solid rgba(4, 143, 70, 0.35);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 600;
+        }
+
+        &.is-error {
+            color: $color-danger;
+            background: rgba(198, 40, 40, 0.08);
+            border: 1px solid rgba(198, 40, 40, 0.25);
+            border-radius: 8px;
+            padding: 9px 14px;
+        }
+    }
+
+    @media (max-width: $bp-md) {
+        padding: 14px;
+
+        &__dialog {
+            width: min(100%, 540px);
+            grid-template-columns: 1fr;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        &__media {
+            height: 210px;
+            min-height: 210px;
+        }
+
+        &__panel {
+            padding: 24px 22px 24px;
+            overflow-y: visible;
+        }
+
+        &__heading {
+            max-width: 100%;
+            margin-bottom: 14px;
+            font-size: 20px;
+        }
+    }
+
+    @media (max-width: $bp-sm) {
+        align-items: stretch;
+        justify-content: stretch;
+        padding: 0;
+        background: rgba(10, 26, 18, 0.48);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        transition: opacity 0.35s ease, visibility 0s linear 0.6s;
+
+        &.is-open {
+            transition: opacity 0.35s ease, visibility 0s;
+        }
+
+        &__dialog {
+            width: 100%;
+            max-width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100vh;
+            max-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0;
+            box-shadow: 0 -16px 44px rgba(8, 24, 16, 0.45);
+            contain: layout paint;
+            transform: translate3d(0, 100%, 0);
+            transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        &.is-open &__dialog {
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.68s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        &__close {
+            top: max(14px, env(safe-area-inset-top, 14px));
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            font-size: 21px;
+        }
+
+        &__media {
+            height: clamp(210px, 28dvh, 270px);
+            min-height: 210px;
+            flex-shrink: 0;
+        }
+
+        &__panel {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            justify-content: flex-start;
+            justify-content: safe center;
+            padding: 20px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+        }
+
+        &__heading {
+            font-size: clamp(15px, 4.35vw, 18.5px);
+            margin-bottom: 10px;
+        }
+
+        &__field {
+            height: 52px;
+
+            &--demand {
+                height: auto;
+                min-height: 54px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                padding-block: 8px;
+            }
+        }
+
+        &__label,
+        &__demand-label {
+            font-size: 15.5px;
+        }
+
+        &__input {
+            height: 30px;
+            font-size: 16px;
+        }
+
+        &__demand-group {
+            width: 100%;
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            gap: 6px;
+        }
+
+        &__demand-btn {
+            height: 31px;
+            padding: 0 10px;
+            font-size: 13.5px;
+        }
+
+        &__consent {
+            margin-top: 12px;
+            margin-bottom: 16px;
+            gap: 10px;
+            font-size: 13.5px;
+        }
+
+        &__submit {
+            width: 100%;
+            min-width: 0;
+            height: 42px;
+        }
+    }
+}

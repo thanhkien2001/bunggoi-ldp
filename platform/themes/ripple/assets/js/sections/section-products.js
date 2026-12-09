@@ -117,6 +117,11 @@ export function initSectionProducts() {
                 int2El.setAttribute('data-lightbox-src', item.interior2);
             }
 
+            const galleryEl = section.querySelector('.s-products__gallery');
+            if (galleryEl && window.matchMedia('(max-width: 768px)').matches) {
+                galleryEl.scrollTo({ left: 0, behavior: 'smooth' });
+            }
+
             if (fpStage && Array.isArray(item.floorplans)) {
                 fpStage.innerHTML = item.floorplans
                     .map(

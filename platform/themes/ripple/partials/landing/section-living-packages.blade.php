@@ -1,5 +1,10 @@
 @php
-    $livingMedia = ldp_opt_responsive_media('bg_living_bg', 'bg_living_bg_mobile', 'themes/ripple/images/living-balcony.webp');
+    $livingMedia = ldp_opt_responsive_media(
+        'bg_living_bg',
+        'bg_living_bg_mobile',
+        'themes/ripple/images/living-balcony.webp',
+        'themes/ripple/images/living-balcony-mobile.webp'
+    );
     $livingTitle1 = ldp_opt_text('bg_living_title_1', 'KHÔNG GIAN SỐNG');
     $livingTitle2 = ldp_opt_text('bg_living_title_2', 'GẮN KẾT THIÊN NHIÊN');
     $livingDesc = ldp_opt_text('bg_living_desc', 'Lấy cảm hứng từ triết lý Biophilic Design, mỗi không gian tại Búng Gội Verdura Estate đều đón trọn ánh sáng tự nhiên, mở tầm nhìn ra cảnh quan và đưa khoảng xanh vào đời sống thường ngày. Bố trí tiện nghi, dễ sử dụng, để gia chủ và du khách thảnh thơi nghỉ ngơi, làm việc và tận hưởng nhịp sống riêng giữa thiên nhiên Phú Quốc.');

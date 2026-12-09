@@ -102,7 +102,7 @@ export function initSectionAmenities() {
             track.innerHTML = items
                 .map(
                     (item) => `
-                    <article class="s-amenities__card js-lightbox-trigger" data-lightbox-src="${item.img}" data-lightbox-alt="${item.title}">
+                    <article class="s-amenities__card js-lightbox-trigger is-fresh" data-lightbox-src="${item.img}" data-lightbox-alt="${item.title}">
                         <img src="${item.img}" alt="${item.title}" loading="lazy">
                         <h3 class="s-amenities__card-caption font-body fs-caption text-white text-uppercase">
                             ${item.title}

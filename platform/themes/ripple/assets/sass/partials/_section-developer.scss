@@ -273,4 +273,96 @@
             gap: 32px 20px;
         }
     }
+
+    @media (max-width: $bp-sm) {
+        &__band--hata,
+        &__band--awards,
+        &__band--ecosystem {
+            padding-top: 38px;
+            padding-bottom: 42px;
+        }
+
+        &__intro {
+            max-width: 100%;
+            margin-bottom: 26px;
+        }
+
+        &__desc,
+        &__bo-desc,
+        &__ratings {
+            max-width: 100%;
+        }
+
+        &__logo-hata {
+            width: 200px;
+            margin-bottom: 14px;
+        }
+
+        &__brands {
+            gap: 20px;
+        }
+
+        &__brands-row {
+            gap: 14px 18px;
+        }
+
+        &__brand-item img {
+            max-height: 36px;
+            max-width: 92px;
+        }
+
+        &__block-title {
+            margin-bottom: 20px;
+        }
+
+        &__awards {
+            @include mobile-swipe-track(100%, 12px);
+            margin-bottom: 8px;
+        }
+
+        &__award-card {
+            padding: 26px 20px 24px;
+            gap: 16px;
+            border-radius: 12px;
+        }
+
+        &__award-icon {
+            width: 44px;
+            height: 44px;
+        }
+
+        &__awards + .ldp-mb-nav + &__block-title {
+            margin-top: 28px;
+        }
+
+        &__block-title--bo {
+            margin-top: 22px;
+        }
+
+        &__projects {
+            @include mobile-swipe-track(100%, 12px);
+        }
+
+        &__project-card {
+            border-radius: 12px;
+        }
+
+        &__ecosystem {
+            @include mobile-swipe-track(100%, 12px);
+            margin-bottom: 8px;
+        }
+
+        &__eco-cell {
+            padding: 14px 12px;
+            border-radius: 8px;
+        }
+
+        &__bo-desc {
+            margin-bottom: 24px;
+        }
+
+        &__ratings {
+            gap: 20px 14px;
+        }
+    }
 }

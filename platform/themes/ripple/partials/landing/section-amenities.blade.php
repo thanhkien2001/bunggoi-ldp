@@ -29,7 +29,7 @@
             $imgRaw = trim($row['img'] ?? '');
             $fallbackImg = $defaults[$idx % count($defaults)]['img'] ?? ($defaults[0]['img'] ?? '');
             $mapped[] = [
-                'img'   => $imgRaw !== '' ? RvMedia::getImageUrl($imgRaw) : $fallbackImg,
+                'img'   => $imgRaw !== '' ? ldp_resolve_storage_url($imgRaw) : $fallbackImg,
                 'title' => $row['title'] ?? '',
             ];
         }
@@ -65,12 +65,12 @@
     ];
 @endphp
 
-<section class="s-amenities ldp-section-cream" id="tien-ich" data-amenities='@json($amenityGroups)'>
+<section class="s-amenities ldp-section-cream" id="tien-ich" data-amenities='@json($amenityGroups, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)'>
     <div class="ldp-container">
         <div class="s-amenities__header js-reveal">
-            <h2 class="s-amenities__title font-display-semibold fs-heading-xl text-primary text-uppercase">
-                <span>{{ $amenitiesTitle1 }}</span>
-                <span>{{ $amenitiesTitle2 }}</span>
+            <h2 class="s-amenities__title font-body-bold fs-heading-lg text-uppercase">
+                <span class="text-gradient-heading">{{ $amenitiesTitle1 }}</span>
+                <span class="text-gradient-heading">{{ $amenitiesTitle2 }}</span>
             </h2>
             <p class="font-body fs-body-lg text-dark">
                 {{ $amenitiesDesc }}

@@ -1,18 +1,5 @@
 /**
  * Section 7: Mặt Bằng Tổng Thể
- * Opens lightbox zoom modal when clicking CTA button or masterplan frame.
+ * Clicking the masterplan image opens zoom lightbox (common.js), while CTA links directly to downloadable PDF.
  */
-import { openLightbox } from './common';
-
-export function initSectionMasterplan() {
-    const zoomBtn = document.querySelector('.js-masterplan-zoom');
-    if (!zoomBtn) return;
-
-    zoomBtn.addEventListener('click', () => {
-        const src = zoomBtn.getAttribute('data-lightbox-src');
-        const alt = zoomBtn.getAttribute('data-lightbox-alt') || 'Mặt bằng tổng thể Búng Gội Verdura Estate';
-        if (src) {
-            openLightbox(src, alt);
-        }
-    });
-}
+export function initSectionMasterplan() {}

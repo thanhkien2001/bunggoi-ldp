@@ -43,11 +43,13 @@ export function initHeader() {
         });
     }
 
-    // 3. Smooth scroll with fixed header offset for all in-page anchor links
+    // 3. Smooth scroll with fixed header offset for all in-page anchor links (skip modal triggers)
+    const registerPopupHashes = new Set(['#dang-ky-nhan-thong-tin', '#dang-ki-nhan-thong-tin']);
+
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (e) => {
-            const href = anchor.getAttribute('href');
-            if (!href || href === '#') return;
+            const href = (anchor.getAttribute('href') || '').trim();
+            if (!href || href === '#' || registerPopupHashes.has(href)) return;
 
             const target = document.querySelector(href);
             if (!target) return;

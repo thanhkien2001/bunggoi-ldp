@@ -142,7 +142,7 @@
                             <div class="s-policy__milestone">
                                 <span class="s-policy__milestone-pct font-body text-dark">{{ $ms['pct'] }}</span>
                                 <span class="s-policy__milestone-dot" aria-hidden="true"></span>
-                                <span class="s-policy__milestone-desc font-body fs-caption text-dark">{!! implode('<br>', array_map('e', $ms['desc'])) !!}</span>
+                                <span class="s-policy__milestone-desc font-body fs-caption text-dark">{!! implode(' <br>', array_map('e', $ms['desc'])) !!}</span>
                             </div>
                         @endforeach
                     </div>
@@ -192,7 +192,7 @@
                             @endphp
                             <div class="s-policy__perk-item">
                                 <span class="s-policy__milestone-dot" aria-hidden="true"></span>
-                                <span class="s-policy__milestone-desc font-body fs-caption text-dark">{!! implode('<br>', array_map('e', $perkParts)) !!}</span>
+                                <span class="s-policy__milestone-desc font-body fs-caption text-dark">{!! implode(' <br>', array_map('e', $perkParts)) !!}</span>
                             </div>
                         @endforeach
                     </div>

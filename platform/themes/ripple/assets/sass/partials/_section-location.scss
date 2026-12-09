@@ -152,9 +152,25 @@
         }
     }
 
-    @media (max-width: $bp-xs) {
+    @media (max-width: $bp-sm) {
+        padding-bottom: 44px;
+
+        &__content {
+            padding: 36px 16px 20px;
+        }
+
         &__time-row {
-            grid-template-columns: 128px 1fr;
+            grid-template-columns: 132px 1fr;
+            padding: 12px 0;
+        }
+
+        &__map-wrap {
+            padding: 0 16px;
+        }
+
+        &__map-frame {
+            aspect-ratio: 4 / 3.4;
+            border-radius: $radius-md;
         }
     }
 }

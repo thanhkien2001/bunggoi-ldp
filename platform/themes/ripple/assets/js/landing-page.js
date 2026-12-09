@@ -2,12 +2,13 @@
    Búng Gội Verdura Estate — Landing Page JS Entry Point
    ========================================================================== */
 
-import { initScrollReveal, initLightbox } from './sections/common';
+import { initScrollReveal, initLightbox, initMobileCarousels } from './sections/common';
+import { initMotion, whenMotionReady } from './sections/motion';
 import { initHeader } from './sections/header';
 import { initSectionHero } from './sections/section-hero';
 import { initSectionRegister } from './sections/section-register';
+import { initRegisterPopup } from './sections/register-popup';
 import { initSectionRetreat } from './sections/section-retreat';
-import { initSectionOverview } from './sections/section-overview';
 import { initSectionLocation } from './sections/section-location';
 import { initSectionProducts } from './sections/section-products';
 import { initSectionMasterplan } from './sections/section-masterplan';
@@ -19,13 +20,15 @@ import { initSectionDeveloper } from './sections/section-developer';
 import { initSectionFooter } from './sections/section-footer';
 
 document.addEventListener('DOMContentLoaded', () => {
-    initScrollReveal();
+    initMotion();
+    whenMotionReady(initScrollReveal);
     initLightbox();
+    initMobileCarousels();
     initHeader();
     initSectionHero();
     initSectionRegister();
+    initRegisterPopup();
     initSectionRetreat();
-    initSectionOverview();
     initSectionLocation();
     initSectionProducts();
     initSectionMasterplan();

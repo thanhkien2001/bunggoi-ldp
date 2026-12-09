@@ -98,7 +98,7 @@ class LandingThemeOptionsSeeder extends BaseSeeder
             'bg_ov_prod2_num'       => '34',
             'bg_ov_prod2_name'      => 'biệt thự',
             'bg_ov_prod2_area'      => '(172-184m²)',
-            'bg_ov_legal_label'     => 'Pháp lý',
+            'bg_ov_legal_label'     => 'Pháp lý', 
             'bg_ov_legal_val'       => 'Đất ở sở hữu lâu dài, sổ hồng từng căn',
             'bg_ov_prog_label'      => 'Tiến độ',
             'bg_ov_prog_val'        => 'Bàn giao 2027 - vận hành 2028',
