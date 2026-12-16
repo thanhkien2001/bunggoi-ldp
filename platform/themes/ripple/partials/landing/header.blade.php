@@ -1,6 +1,6 @@
 @php
     $headerLogo = ldp_opt_media('bg_logo_header', 'themes/ripple/images/logo-bunggoi-header.svg');
-    $hotline = ldp_opt_text('bg_hotline', '0903.40.61.86');
+    $hotline = ldp_opt_text('bg_hotline', '0867.90.37.04');
     $hotlineTel = preg_replace('/[^0-9+]/', '', $hotline);
 
     $navLeft = ldp_opt_repeater('bg_nav_left', [

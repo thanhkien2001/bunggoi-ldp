@@ -17,10 +17,7 @@ export function initSectionProducts() {
     const tabs = section.querySelectorAll('[data-product-key]');
     const showcase = document.getElementById('js-product-showcase');
     const titleEl = document.getElementById('js-product-title');
-    const floorsEl = document.getElementById('js-product-floors');
-    const locationEl = document.getElementById('js-product-location');
-    const areaEl = document.getElementById('js-product-area');
-    const unitsEl = document.getElementById('js-product-units');
+    const specsEl = document.getElementById('js-product-specs');
     const extEl = document.getElementById('js-product-ext');
     const int1El = document.getElementById('js-product-int1');
     const int2El = document.getElementById('js-product-int2');
@@ -96,12 +93,30 @@ export function initSectionProducts() {
 
         window.setTimeout(() => {
             if (titleEl) titleEl.textContent = item.title;
-            if (floorsEl) floorsEl.textContent = item.floors;
-            if (areaEl) areaEl.textContent = item.area;
-            if (unitsEl) unitsEl.textContent = item.units;
 
-            if (locationEl && Array.isArray(item.location)) {
-                locationEl.innerHTML = item.location.map((line) => `<div>${line}</div>`).join('');
+            if (specsEl && Array.isArray(item.specs)) {
+                specsEl.replaceChildren(
+                    ...item.specs.map((spec) => {
+                        const lines = Array.isArray(spec.lines) ? spec.lines : [];
+                        const row = document.createElement('div');
+                        row.className = `s-products__spec-row${lines.length > 1 ? ' s-products__spec-row--top' : ''}`;
+
+                        const label = document.createElement('div');
+                        label.className = 'font-body-bold fs-caption text-dark';
+                        label.textContent = spec.label || '';
+
+                        const val = document.createElement('div');
+                        val.className = 's-products__spec-val font-body-bold fs-caption text-dark';
+                        lines.forEach((line) => {
+                            const lineEl = document.createElement('div');
+                            lineEl.textContent = line;
+                            val.appendChild(lineEl);
+                        });
+
+                        row.append(label, val);
+                        return row;
+                    })
+                );
             }
 
             if (extEl && item.exterior) {

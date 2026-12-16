@@ -367,7 +367,7 @@ export function initMotion() {
             (el) => el.classList.add('is-in')
         );
 
-        const carouselSel = '.s-retreat__cards, .s-policy__summary-grid, .s-policy__plans';
+        const carouselSel = '.s-policy__summary-grid, .s-policy__plans';
         const mqMobile = window.matchMedia('(max-width: 768px)');
         const standaloneNums = [];
         const carouselMap = new Map();

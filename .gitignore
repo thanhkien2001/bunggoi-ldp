@@ -1,6 +1,8 @@
 /node_modules
 /public/hot
-/public/storage
+/public/storage/*
+!/public/storage/san-pham/
+!/public/storage/tong-mat-bang-du-an-bung-goi-verdua-estate-phat-trien-boi-hata-homes-thuoc-tap-doan-hata-corp.pdf
 /storage/*.key
 /vendor
 /public/vendor
@@ -25,3 +27,13 @@ yarn-error.log
 /drive-download-*.zip
 /dist-demo
 /.cloudflare
+/BGVE_Thong so cac loai can.docx
+/data-product.txt
+/FERN TOWNHOUSE
+/FERN TOWNHOUSE _
+/FERN TOWNHOUSE-*.zip
+/FINE TOWN VILLA
+/MINT TOWNHOUSE
+/PINE TOWHOUSE
+/WILLOW VILLA
+/WILLOW VILLA SIGNATURE

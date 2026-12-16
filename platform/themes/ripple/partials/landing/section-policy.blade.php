@@ -12,7 +12,7 @@
     $c3Suffix = ldp_opt_text('bg_policy_c3_suffix', 'trong');
     $c3SuffixBold = ldp_opt_text('bg_policy_c3_suffix_bold', '12 tháng');
 
-    $plansHeading = ldp_opt_text('bg_policy_plans_heading', 'THẺ PHƯƠNG ÁN THANH TOÁN');
+    $plansHeading = ldp_opt_text('bg_policy_plans_heading', 'PHƯƠNG THỨC THANH TOÁN');
 
     $defaultStdPlans = [
         [
@@ -157,11 +157,18 @@
                               fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
                     </svg>
                     <div class="s-policy__plan-content s-policy__plan-content--95">
-                        <span class="s-policy__plan-name font-body fs-body-lg text-dark text-uppercase">{{ $p4Name }}</span>
+                        <span class="s-policy__plan-name font-body fs-body-lg text-dark text-uppercase">
+                            {{ $p4Name }}<span class="s-policy__plan-name-95-extra"><br>{{ $p4Badge }} <span class="s-policy__plan-sub-inline">{{ $p4Sub }}</span></span>
+                        </span>
                         <div class="s-policy__plan-badge-stack">
                             <span class="s-policy__plan-badge font-body-bold text-gradient-heading">{{ $p4Badge }}</span>
                             <span class="s-policy__plan-sub font-body fs-body-lg text-dark text-uppercase">{{ $p4Sub }}</span>
                         </div>
+                        @if(trim($p4RibbonVal) !== '')
+                            <span class="s-policy__plan-badge s-policy__plan-badge--mobile-ck font-body-bold text-gradient-heading text-uppercase">
+                                CK {{ $p4RibbonVal }}
+                            </span>
+                        @endif
                     </div>
                 </div>
 

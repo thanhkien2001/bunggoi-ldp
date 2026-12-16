@@ -416,7 +416,7 @@ export function initRegisterPopup() {
                 handleSuccess();
             }
         } catch {
-            setStatus('Có lỗi kết nối, vui lòng liên hệ trực tiếp Hotline 0903.40.61.86.', 'is-error');
+            setStatus('Có lỗi kết nối, vui lòng liên hệ trực tiếp Hotline 0867.90.37.04.', 'is-error');
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;

@@ -288,14 +288,17 @@
     }
 
     @media (max-width: $bp-sm) {
+        background-color: $color-cream;
+
         &__media {
-            height: 220px;
+            display: none;
         }
 
         &__panel {
-            margin-top: -20px;
-            border-top-right-radius: 20px;
-            padding: 26px 16px 28px;
+            margin-top: 0;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            padding: 28px 16px;
         }
 
         &__heading {

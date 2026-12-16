@@ -315,16 +315,10 @@ export function initLightbox() {
  */
 export function initMobileCarousels() {
     const configs = [
-        { sel: '.s-retreat__cards', dark: true },
         { sel: '.s-products__gallery', dark: false, flatten: ['.s-products__gallery-sub'] },
-        { sel: '.s-living__pkg-grid', dark: false },
         { sel: '.s-living__bento', dark: false, flatten: ['.s-living__bento-left', '.s-living__bento-bottom'] },
-        { sel: '.s-operation__asset-grid', dark: false },
-        { sel: '.s-policy__summary-grid', dark: false },
         { sel: '.s-policy__plans', dark: false },
-        { sel: '.s-developer__awards', dark: true },
         { sel: '.s-developer__projects', dark: true },
-        { sel: '.s-developer__ecosystem', dark: true },
     ];
 
     const mq = window.matchMedia('(max-width: 768px)');

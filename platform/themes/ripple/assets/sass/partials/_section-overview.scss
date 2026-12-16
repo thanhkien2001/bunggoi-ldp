@@ -128,13 +128,13 @@
 
     &__table {
         width: 100%;
-        max-width: u(862);
+        max-width: max(700px, u(862));
         margin-inline: auto;
     }
 
     &__row {
         display: grid;
-        grid-template-columns: 54.9% 45.1%;
+        grid-template-columns: minmax(0, 54.9fr) minmax(0, 45.1fr);
         align-items: center;
         column-gap: u(12);
         padding: u(13) 0;
@@ -150,7 +150,7 @@
         }
 
         &--metrics {
-            grid-template-columns: 41.2% 46% 12.8%;
+            grid-template-columns: minmax(0, 41.2fr) minmax(0, 46fr) auto;
             padding: u(13) 0;
         }
     }

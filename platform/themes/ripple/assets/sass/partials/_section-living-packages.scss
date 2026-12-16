@@ -256,20 +256,31 @@
         }
 
         &__pkg-grid {
-            @include mobile-swipe-track(100%, 12px);
-            margin-bottom: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-bottom: 18px;
+            border-radius: $radius-md;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(45, 67, 52, 0.16);
+            box-shadow: 0 4px 14px rgba(23, 62, 45, 0.05);
+            overflow: hidden;
         }
 
         &__pkg-col {
-            padding: 18px 16px;
-            border-radius: $radius-md;
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid rgba(45, 67, 52, 0.16);
-            box-shadow: 0 4px 14px rgba(23, 62, 45, 0.05);
+            padding: 14px 16px;
+            border-radius: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
 
             &:first-child,
             &:last-child {
-                padding: 18px 16px;
+                padding: 14px 16px;
+            }
+
+            &:not(:last-child) {
+                border-bottom: 1px solid rgba(45, 67, 52, 0.14);
             }
 
             &:not(:last-child)::after {

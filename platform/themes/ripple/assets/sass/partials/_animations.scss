@@ -125,7 +125,7 @@
         translate: none;
         scale: none;
         rotate: none;
-        @if $clip { clip-path: inset(0 0 0 0); }
+        @if $clip { clip-path: inset(-2px -6px -2px -2px); }
 
         @for $i from 1 through $count {
             &:nth-child(#{$i}) {
@@ -535,7 +535,7 @@
             }
 
             .s-products__showcase {
-                @include ldp-kids('.s-products__spec-row', $t: 0 0, $clip: inset(0 100% 0 0), $step: 80ms, $count: 5, $dur: 0.95s);
+                @include ldp-kids('.s-products__spec-row', $t: 0 0, $clip: inset(0 100% 0 0), $step: 70ms, $count: 10, $dur: 0.95s);
             }
 
             // S8 – package columns rise in sequence

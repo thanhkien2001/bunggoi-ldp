@@ -279,24 +279,30 @@
         }
 
         &__asset-grid {
-            @include mobile-swipe-track(100%, 12px);
-            margin-bottom: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 0;
         }
 
         &__asset-col {
-            padding: 18px 16px;
+            padding: 14px 16px;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.76);
             border: 1px solid rgba(45, 67, 52, 0.14);
 
             &:first-child,
             &:last-child {
-                padding: 18px 16px;
+                padding: 14px 16px;
             }
 
             &:not(:last-child)::after {
                 display: none;
             }
+        }
+
+        &__asset-col-title {
+            margin-bottom: 5px;
         }
 
         &__cta-wrap,

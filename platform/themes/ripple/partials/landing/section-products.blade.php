@@ -16,39 +16,81 @@
     );
     $row1Count = max(1, (int) ldp_opt_text('bg_products_row1_count', '3'));
 
+    $parseSpecs = static function (string $raw): array {
+        $rows = [];
+        $lines = preg_split('/\r\n|\r|\n/', $raw) ?: [];
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if ($trimmed === '') {
+                continue;
+            }
+            if (str_contains($trimmed, '|')) {
+                [$label, $val] = array_map('trim', explode('|', $trimmed, 2));
+                if ($label === '') {
+                    continue;
+                }
+                $rows[] = [
+                    'label' => $label,
+                    'lines' => $val !== '' ? [$val] : [],
+                ];
+            } elseif (! empty($rows)) {
+                $rows[count($rows) - 1]['lines'][] = $trimmed;
+            }
+        }
+
+        return $rows;
+    };
+
     $rawItems = ldp_opt_repeater('bg_products_items');
     if (! empty($rawItems)) {
         $productsData = [];
         foreach ($rawItems as $idx => $item) {
             $slug = 'product-' . $idx;
-            $locLines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $item['location'] ?? '') ?: [])));
+            $specs = $parseSpecs($item['specs'] ?? '');
+            if (empty($specs)) {
+                $locLines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $item['location'] ?? '') ?: [])));
+                if (trim($item['floors'] ?? '') !== '') {
+                    $specs[] = ['label' => 'Số tầng', 'lines' => [trim($item['floors'])]];
+                }
+                if (! empty($locLines)) {
+                    $specs[] = ['label' => 'Vị trí', 'lines' => $locLines];
+                }
+                if (trim($item['area'] ?? '') !== '') {
+                    $specs[] = ['label' => 'Diện tích', 'lines' => [trim($item['area'])]];
+                }
+                if (trim($item['units'] ?? '') !== '') {
+                    $specs[] = ['label' => 'Số căn', 'lines' => [trim($item['units'])]];
+                }
+            }
             $resolveImg = static fn (string $val, string $fallback): string => trim($val) !== '' ? ldp_resolve_storage_url(trim($val)) : $fallback;
+            $floorplans = array_values(array_filter([
+                trim($item['fp1'] ?? '') !== '' ? ldp_resolve_storage_url(trim($item['fp1'])) : null,
+                trim($item['fp2'] ?? '') !== '' ? ldp_resolve_storage_url(trim($item['fp2'])) : null,
+                trim($item['fp3'] ?? '') !== '' ? ldp_resolve_storage_url(trim($item['fp3'])) : null,
+            ]));
+            if (empty($floorplans)) {
+                $floorplans = [$fpDefault1, $fpDefault2, $fpDefault3];
+            }
+
             $productsData[$slug] = [
                 'tab'        => $item['tab'] ?? ('SẢN PHẨM ' . ($idx + 1)),
                 'title'      => $item['title'] ?? ($item['tab'] ?? ''),
-                'floors'     => $item['floors'] ?? '3 tầng',
-                'location'   => $locLines,
-                'area'       => $item['area'] ?? '',
-                'units'      => $item['units'] ?? '',
+                'specs'      => $specs,
                 'exterior'   => $resolveImg($item['exterior'] ?? '', $extDefault),
                 'interior1'  => $resolveImg($item['interior1'] ?? '', $intDefault1),
                 'interior2'  => $resolveImg($item['interior2'] ?? '', $intDefault2),
-                'floorplans' => [
-                    $resolveImg($item['fp1'] ?? '', $fpDefault1),
-                    $resolveImg($item['fp2'] ?? '', $fpDefault2),
-                    $resolveImg($item['fp3'] ?? '', $fpDefault3),
-                ],
+                'floorplans' => $floorplans,
             ];
         }
     } else {
         $productsData = [
             'willow-signature' => [
                 'tab' => 'WILLOW VILLA SIGNATURE',
-                'title' => 'BIỆT THỰ ĐƠN LẬP VEN SUỐI',
-                'floors' => '3 tầng',
-                'location' => ['Tựa núi Bà Tân', 'Ban công sau đón bình minh', 'Ban công trước đón hoàng hôn'],
-                'area' => '172 - 184m²',
-                'units' => '5 cặp',
+                'title' => 'Biệt thự đơn lập ven suối',
+                'specs' => [
+                    ['label' => 'Số lượng', 'lines' => ['05 cặp căn']],
+                    ['label' => 'Đặc điểm', 'lines' => ['100% ban công sau đón bình minh – ban công trước đón hoàng hôn', 'Vị trí ven suối – tựa núi Bà Tân', 'Thiết kế cho phép đập thông']],
+                ],
                 'exterior' => $extDefault,
                 'interior1' => $intDefault1,
                 'interior2' => $intDefault2,
@@ -56,11 +98,18 @@
             ],
             'willow-villa' => [
                 'tab' => 'WILLOW VILLA',
-                'title' => 'BIỆT THỰ VEN SUỐI WILLOW VILLA',
-                'floors' => '3 tầng',
-                'location' => ['Liền kề dòng suối tự nhiên', 'Sân vườn rộng thoáng 3 mặt', 'Tầm nhìn cảnh quan thung lũng'],
-                'area' => '172 - 180m²',
-                'units' => '12 căn',
+                'title' => 'Biệt thự ven suối',
+                'specs' => [
+                    ['label' => 'Số lượng', 'lines' => ['28 căn']],
+                    ['label' => 'Số tầng', 'lines' => ['03 tầng']],
+                    ['label' => 'Số phòng ngủ', 'lines' => ['03 phòng ngủ']],
+                    ['label' => 'Bể bơi', 'lines' => ['01 bể bơi / bể sục']],
+                    ['label' => 'Diện tích đất', 'lines' => ['141 – 237 m²']],
+                    ['label' => 'Tổng sàn xây dựng', 'lines' => ['198 – 243 m²']],
+                    ['label' => 'Khoảng lùi sân vườn trước', 'lines' => ['5.7 m']],
+                    ['label' => 'Khoảng lùi sân vườn sau', 'lines' => ['2.3 m']],
+                    ['label' => 'Mật độ xây dựng theo thiết kế', 'lines' => ['50%']],
+                ],
                 'exterior' => $extDefault,
                 'interior1' => $intDefault1,
                 'interior2' => $intDefault2,
@@ -68,23 +117,54 @@
             ],
             'pine-town-villa' => [
                 'tab' => 'PINE TOWN VILLA',
-                'title' => 'BIỆT THỰ PHỐ VƯỜN PINE TOWN',
-                'floors' => '3 tầng',
-                'location' => ['Trục cảnh quan trung tâm', 'Kết nối nhanh Clubhouse & hồ bơi', 'Khoảng lùi trước sau thông thoáng'],
-                'area' => '140 - 172m²',
-                'units' => '12 căn',
+                'title' => 'Biệt thự nhà vườn',
+                'specs' => [
+                    ['label' => 'Số lượng', 'lines' => ['06 căn']],
+                    ['label' => 'Số tầng', 'lines' => ['02 tầng']],
+                    ['label' => 'Số phòng ngủ', 'lines' => ['03 phòng ngủ']],
+                    ['label' => 'Bể bơi', 'lines' => ['01 bể bơi']],
+                    ['label' => 'Diện tích đất', 'lines' => ['165 – 260 m²']],
+                    ['label' => 'Tổng sàn xây dựng', 'lines' => ['185 m²']],
+                    ['label' => 'Khoảng lùi sân vườn trước', 'lines' => ['4 – 7 m']],
+                    ['label' => 'Khoảng lùi sân vườn sau', 'lines' => ['3 – 5 m']],
+                    ['label' => 'Mật độ xây dựng theo thiết kế', 'lines' => ['48% – 53%']],
+                ],
+                'exterior' => $extDefault,
+                'interior1' => $intDefault1,
+                'interior2' => $intDefault2,
+                'floorplans' => [$fpDefault1, $fpDefault2],
+            ],
+            'pine-townhouse' => [
+                'tab' => 'PINE TOWNHOUSE',
+                'title' => 'Nhà vườn liền kề 7m',
+                'specs' => [
+                    ['label' => 'Số lượng', 'lines' => ['40 căn']],
+                    ['label' => 'Số tầng', 'lines' => ['03 tầng']],
+                    ['label' => 'Số phòng ngủ', 'lines' => ['02 phòng ngủ']],
+                    ['label' => 'Diện tích đất', 'lines' => ['91 – 144 m²']],
+                    ['label' => 'Tổng sàn xây dựng', 'lines' => ['178 m²']],
+                    ['label' => 'Khoảng lùi sân vườn trước', 'lines' => ['2.4 – 6 m']],
+                    ['label' => 'Khoảng lùi sân vườn sau', 'lines' => ['1 – 3 m']],
+                    ['label' => 'Mật độ xây dựng theo thiết kế', 'lines' => ['60%']],
+                ],
                 'exterior' => $extDefault,
                 'interior1' => $intDefault1,
                 'interior2' => $intDefault2,
                 'floorplans' => [$fpDefault1, $fpDefault2, $fpDefault3],
             ],
-            'fern-townhouse-1' => [
+            'fern-townhouse' => [
                 'tab' => 'FERN TOWNHOUSE',
-                'title' => 'NHÀ VƯỜN LIỀN KỀ FERN TOWNHOUSE',
-                'floors' => '3 tầng',
-                'location' => ['Nội khu yên tĩnh gần công viên', 'Sân vườn riêng đón nắng gió tự nhiên'],
-                'area' => '91 - 110m²',
-                'units' => '38 căn',
+                'title' => 'Nhà vườn liền kề 6m',
+                'specs' => [
+                    ['label' => 'Số lượng', 'lines' => ['15 căn']],
+                    ['label' => 'Số tầng', 'lines' => ['03 tầng']],
+                    ['label' => 'Số phòng ngủ', 'lines' => ['02 phòng ngủ']],
+                    ['label' => 'Diện tích đất', 'lines' => ['113 – 181 m²']],
+                    ['label' => 'Tổng sàn xây dựng', 'lines' => ['173 – 178 m²']],
+                    ['label' => 'Khoảng lùi sân vườn trước', 'lines' => ['5 – 6 m']],
+                    ['label' => 'Khoảng lùi sân vườn sau', 'lines' => ['2 m']],
+                    ['label' => 'Mật độ xây dựng theo thiết kế', 'lines' => ['40%']],
+                ],
                 'exterior' => $extDefault,
                 'interior1' => $intDefault1,
                 'interior2' => $intDefault2,
@@ -92,35 +172,35 @@
             ],
             'fern-townhouse-star' => [
                 'tab' => 'FERN TOWNHOUSE*',
-                'title' => 'NHÀ VƯỜN GÓC FERN TOWNHOUSE*',
-                'floors' => '3 tầng',
-                'location' => ['Vị trí góc 2 mặt thoáng', 'Tối ưu ánh sáng và mảng xanh sân vườn'],
-                'area' => '110 - 120m²',
-                'units' => '16 căn',
+                'title' => 'Nhà vườn liền kề mặt tiền 6m',
+                'specs' => [
+                    ['label' => 'Số lượng', 'lines' => ['09 căn']],
+                    ['label' => 'Số tầng', 'lines' => ['02 tầng']],
+                    ['label' => 'Số phòng ngủ', 'lines' => ['02 phòng ngủ']],
+                    ['label' => 'Diện tích đất', 'lines' => ['102 – 130 m²']],
+                    ['label' => 'Tổng sàn xây dựng', 'lines' => ['133 m²']],
+                    ['label' => 'Khoảng lùi sân vườn trước', 'lines' => ['4 m']],
+                    ['label' => 'Khoảng lùi sân vườn sau', 'lines' => ['0.3 m']],
+                    ['label' => 'Mật độ xây dựng theo thiết kế', 'lines' => ['66%']],
+                ],
                 'exterior' => $extDefault,
                 'interior1' => $intDefault1,
                 'interior2' => $intDefault2,
-                'floorplans' => [$fpDefault1, $fpDefault2, $fpDefault3],
-            ],
-            'fern-townhouse-2' => [
-                'tab' => 'FERN TOWNHOUSE',
-                'title' => 'NHÀ VƯỜN LIỀN KỀ FERN GARDEN',
-                'floors' => '3 tầng',
-                'location' => ['Trục đường nội khu kết nối tiện ích', 'Phù hợp an cư và cho thuê dài ngày'],
-                'area' => '95 - 115m²',
-                'units' => '32 căn',
-                'exterior' => $extDefault,
-                'interior1' => $intDefault1,
-                'interior2' => $intDefault2,
-                'floorplans' => [$fpDefault1, $fpDefault2, $fpDefault3],
+                'floorplans' => [$fpDefault1, $fpDefault2],
             ],
             'mint-townhouse' => [
                 'tab' => 'MINT TOWNHOUSE',
-                'title' => 'NHÀ VƯỜN LIỀN KỀ MINT TOWNHOUSE',
-                'floors' => '3 tầng',
-                'location' => ['Liền kề trục thương mại & cổng vào', 'Thuận tiện kết nối đường Búng Gội'],
-                'area' => '91 - 108m²',
-                'units' => '30 căn',
+                'title' => 'Nhà vườn liền kề 5m',
+                'specs' => [
+                    ['label' => 'Số lượng', 'lines' => ['45 căn']],
+                    ['label' => 'Số tầng', 'lines' => ['03 tầng']],
+                    ['label' => 'Số phòng ngủ', 'lines' => ['03 phòng ngủ']],
+                    ['label' => 'Diện tích đất', 'lines' => ['100 m²']],
+                    ['label' => 'Tổng sàn xây dựng', 'lines' => ['184 – 187 m²']],
+                    ['label' => 'Khoảng lùi sân vườn trước', 'lines' => ['5 m']],
+                    ['label' => 'Khoảng lùi sân vườn sau', 'lines' => ['2 m']],
+                    ['label' => 'Mật độ xây dựng theo thiết kế', 'lines' => ['64%']],
+                ],
                 'exterior' => $extDefault,
                 'interior1' => $intDefault1,
                 'interior2' => $intDefault2,
@@ -172,27 +252,18 @@
                     {{ $defaultProduct['title'] }}
                 </h3>
 
-                <div class="s-products__specs">
-                    <div class="s-products__spec-row">
-                        <div class="font-body-bold fs-caption text-dark">Số tầng</div>
-                        <div class="s-products__spec-val font-body-bold fs-caption text-dark" id="js-product-floors">{{ $defaultProduct['floors'] }}</div>
-                    </div>
-                    <div class="s-products__spec-row s-products__spec-row--top">
-                        <div class="font-body-bold fs-caption text-dark">Vị trí</div>
-                        <div class="s-products__spec-val font-body-bold fs-caption text-dark" id="js-product-location">
-                            @foreach($defaultProduct['location'] as $line)
-                                <div>{{ $line }}</div>
-                            @endforeach
+                <div class="s-products__specs" id="js-product-specs">
+                    @foreach($defaultProduct['specs'] as $spec)
+                        @php $isMulti = count($spec['lines']) > 1; @endphp
+                        <div class="s-products__spec-row {{ $isMulti ? 's-products__spec-row--top' : '' }}">
+                            <div class="font-body-bold fs-caption text-dark">{{ $spec['label'] }}</div>
+                            <div class="s-products__spec-val font-body-bold fs-caption text-dark">
+                                @foreach($spec['lines'] as $line)
+                                    <div>{{ $line }}</div>
+                                @endforeach
+                            </div>
                         </div>
-                    </div>
-                    <div class="s-products__spec-row">
-                        <div class="font-body-bold fs-caption text-dark">Diện tích</div>
-                        <div class="s-products__spec-val font-body-bold fs-caption text-dark" id="js-product-area">{{ $defaultProduct['area'] }}</div>
-                    </div>
-                    <div class="s-products__spec-row">
-                        <div class="font-body-bold fs-caption text-dark">Số căn</div>
-                        <div class="s-products__spec-val font-body-bold fs-caption text-dark" id="js-product-units">{{ $defaultProduct['units'] }}</div>
-                    </div>
+                    @endforeach
                 </div>
 
                 {{-- 3D Isometric Floor Plan Carousel --}}
@@ -225,9 +296,9 @@
                     </button>
 
                     <div class="s-products__fp-dots" id="js-fp-dots" aria-label="Chọn tầng">
-                        <button type="button" class="s-products__fp-dot is-active" data-fp-dot="0" aria-label="Tầng 1"></button>
-                        <button type="button" class="s-products__fp-dot" data-fp-dot="1" aria-label="Tầng 2"></button>
-                        <button type="button" class="s-products__fp-dot" data-fp-dot="2" aria-label="Tầng 3"></button>
+                        @foreach($defaultProduct['floorplans'] as $idx => $fpSrc)
+                            <button type="button" class="s-products__fp-dot {{ $idx === 0 ? 'is-active' : '' }}" data-fp-dot="{{ $idx }}" aria-label="Tầng {{ $idx + 1 }}"></button>
+                        @endforeach
                     </div>
                 </div>
             </div>

@@ -1,7 +1,7 @@
 @php
     $footerBg = ldp_opt_responsive_media('bg_footer_bg', 'bg_footer_bg_mobile', 'themes/ripple/images/footer-pool.webp');
     $footerLogo = ldp_opt_media('bg_logo_footer', 'themes/ripple/images/logo-bunggoi-white.svg');
-    $hotline = ldp_opt_text('bg_hotline', '0903.40.61.86');
+    $hotline = ldp_opt_text('bg_hotline', '0867.90.37.04');
     $hotlineTel = preg_replace('/[^0-9+]/', '', $hotline);
 
     $footerBrand = ldp_opt_text('bg_footer_brand', 'BÚNG GỘI VERDURA ESTATE');

@@ -409,30 +409,45 @@
         }
 
         &__cards {
-            @include mobile-swipe-track(100%, 12px);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         &__card,
         &__card--price,
         &__card--timeline,
         &__card--cashflow {
-            width: auto;
+            width: 100%;
             margin-left: 0;
             height: auto;
-            min-height: 146px;
+            min-height: 120px;
+            justify-content: center;
             padding: 18px 16px;
             background: linear-gradient(
                 180deg,
-                rgba(255, 255, 255, 0.56) 0%,
-                rgba(255, 255, 255, 0.36) 100%
+                rgba(255, 255, 255, 0.88) 0%,
+                rgba(255, 255, 255, 0.78) 100%
             );
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+                0 6px 18px rgba(10, 30, 20, 0.08);
+        }
+
+        &__label {
+            margin-top: 0;
         }
 
         &__note {
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.72);
+            margin-top: 8px;
+            padding-inline: 4px;
+            text-shadow: none;
+        }
+
+        &__footer {
+            margin-top: 22px;
         }
 
         &__cta {

@@ -172,7 +172,7 @@ class ProtectContactForm
 
         $ipHourKey = 'contact_submit_hour:' . sha1($ip);
         if (RateLimiter::tooManyAttempts($ipHourKey, 8)) {
-            return $this->reject($request, $ip, 'ip_hour_limit', 'Quý khách đã đạt giới hạn gửi thông tin trong giờ này. Vui lòng liên hệ trực tiếp Hotline 0903.40.61.86.', 429);
+            return $this->reject($request, $ip, 'ip_hour_limit', 'Quý khách đã đạt giới hạn gửi thông tin trong giờ này. Vui lòng liên hệ trực tiếp Hotline 0867.90.37.04.', 429);
         }
 
         $phoneCooldownKey = 'contact_submit_phone:' . sha1($digitsOnly);

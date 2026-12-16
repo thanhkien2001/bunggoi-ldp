@@ -249,7 +249,7 @@ if (! function_exists('ldp_opt_repeater')) {
                 $textField('bg_seo_title', 'SEO Title', 'Búng Gội Verdura Estate - Urban Retreat in Phu Quoc'),
                 $textareaField('bg_seo_description', 'SEO Description', 'Búng Gội Verdura Estate - Nhà vườn và biệt thự ven suối tại Phú Quốc do Hata Homes phát triển, Blue Ocean Hospitality vận hành.', 3),
                 $mediaField('bg_logo_header', 'Logo Header'),
-                $textField('bg_hotline', 'Số Hotline (Header & Footer)', '0903.40.61.86'),
+                $textField('bg_hotline', 'Số Hotline (Header & Footer)', '0867.90.37.04'),
                 $repeaterField('bg_nav_left', 'Menu Trái (4 mục)', [
                     $textField('label', 'Nhãn hiển thị', 'TỔNG QUAN'),
                     $textField('href', 'Đường dẫn neo (#id hoặc URL)', '#tong-quan'),
@@ -439,17 +439,20 @@ if (! function_exists('ldp_opt_repeater')) {
                 $repeaterField('bg_products_items', 'Danh sách Dòng Sản Phẩm', [
                     $textField('tab', 'Tên nút Tab', 'WILLOW VILLA SIGNATURE'),
                     $textField('title', 'Tên chi tiết sản phẩm', 'BIỆT THỰ ĐƠN LẬP VEN SUỐI'),
-                    $textField('floors', 'Số tầng', '3 tầng'),
-                    $textareaField('location', 'Vị trí (mỗi dòng 1 ý)', "Tựa núi Bà Tân\nBan công sau đón bình minh\nBan công trước đón hoàng hôn", 3),
-                    $textField('area', 'Diện tích', '172 - 184m²'),
-                    $textField('units', 'Số căn', '5 cặp'),
+                    $textareaField(
+                        'specs',
+                        'Bảng thông số chi tiết (mỗi dòng: Nhãn | Giá trị)',
+                        "Số lượng | 28 căn\nSố tầng | 03 tầng\nSố phòng ngủ | 03 phòng ngủ\nDiện tích đất | 141 – 237 m²",
+                        9,
+                        'Mỗi dòng dạng "Nhãn | Giá trị". Nếu một thông số có nhiều dòng (như Đặc điểm), viết tiếp các dòng sau không có dấu "|".'
+                    ),
                     $mediaField('exterior', 'Ảnh Ngoại Thất Chính'),
                     $mediaField('interior1', 'Ảnh Nội Thất Trái'),
                     $mediaField('interior2', 'Ảnh Nội Thất Phải'),
                     $mediaField('fp1', 'Mặt Bằng 3D - Tầng 1'),
                     $mediaField('fp2', 'Mặt Bằng 3D - Tầng 2'),
                     $mediaField('fp3', 'Mặt Bằng 3D - Tầng 3'),
-                ], 'Để trống toàn bộ repeater nếu muốn dùng 7 dòng sản phẩm mặc định của thiết kế.'),
+                ], 'Mỗi tab có thể tùy biến số dòng thông số khác nhau. Để trống toàn bộ repeater nếu muốn dùng 7 dòng sản phẩm mặc định.'),
             ],
         ])
 
@@ -586,7 +589,7 @@ if (! function_exists('ldp_opt_repeater')) {
                 $textField('bg_policy_c3_val', 'Thẻ 3 - Số lớn', '0%'),
                 $textField('bg_policy_c3_suffix', 'Thẻ 3 - Chữ phụ', 'trong'),
                 $textField('bg_policy_c3_suffix_bold', 'Thẻ 3 - Chữ đậm', '12 tháng'),
-                $textField('bg_policy_plans_heading', 'Tiêu đề Phương án thanh toán', 'THẺ PHƯƠNG ÁN THANH TOÁN'),
+                $textField('bg_policy_plans_heading', 'Tiêu đề Phương án thanh toán', 'PHƯƠNG THỨC THANH TOÁN'),
                 $repeaterField('bg_policy_std_plans', '3 Phương án thanh toán tiêu chuẩn (có mốc timeline)', [
                     $textareaField('name', 'Tên phương án (2 dòng)', "THANH TOÁN THEO\nTIẾN ĐỘ", 2),
                     $textField('badge', 'Nhãn chiết khấu nổi bật', 'CK 8%'),
@@ -693,7 +696,7 @@ if (! function_exists('ldp_opt_repeater')) {
                     $textField('bg_social_fb', 'Link Facebook', 'https://facebook.com/...'),
                     $textField('bg_social_yt', 'Link YouTube', 'https://youtube.com/...'),
                     $textField('bg_social_tt', 'Link TikTok', 'https://tiktok.com/...'),
-                    $textField('bg_social_zalo', 'Link Zalo', 'https://zalo.me/0903406186'),
+                    $textField('bg_social_zalo', 'Link Zalo', 'https://zalo.me/0867903704'),
                     $textField('bg_social_in', 'Link LinkedIn', 'https://linkedin.com/...'),
                     $textField('bg_footer_disclaimer', 'Dòng chú thích cuối trang', 'Hình ảnh phối cảnh mang tính minh họa. Thông tin chính thức theo hợp đồng ký kết giữa chủ đầu tư và khách hàng.'),
                 ]
