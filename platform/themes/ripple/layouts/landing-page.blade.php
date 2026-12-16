@@ -9,9 +9,23 @@
     <title>{{ theme_option('bg_seo_title') ?: theme_option('site_title', 'Búng Gội Verdura Estate - Urban Retreat in Phu Quoc') }}</title>
     <meta name="description" content="{{ theme_option('bg_seo_description') ?: theme_option('site_description', 'Búng Gội Verdura Estate - Nhà vườn và biệt thự ven suối tại Phú Quốc do Hata Homes phát triển, Blue Ocean Hospitality vận hành.') }}">
     @php
-        $ldpCssUrl = asset('themes/ripple/css/landing-page.css');
-        $ldpJsUrl  = asset('themes/ripple/js/landing-page.js');
+        $ldpCssUrl  = asset('themes/ripple/css/landing-page.css');
+        $ldpJsUrl   = asset('themes/ripple/js/landing-page.js');
+        $faviconUrl = ldp_opt_media('favicon', 'themes/ripple/images/favicon-bunggoi.svg');
+        $faviconExt = strtolower(pathinfo(parse_url($faviconUrl, PHP_URL_PATH) ?: '', PATHINFO_EXTENSION));
+        $faviconMime = match ($faviconExt) {
+            'svg'   => 'image/svg+xml',
+            'png'   => 'image/png',
+            'webp'  => 'image/webp',
+            'ico'   => 'image/x-icon',
+            default => 'image/png',
+        };
     @endphp
+    @if ($faviconUrl)
+        <link rel="icon" type="{{ $faviconMime }}" href="{{ $faviconUrl }}">
+        <link rel="shortcut icon" href="{{ $faviconUrl }}">
+        <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
+    @endif
     <link rel="stylesheet" href="{{ $ldpCssUrl }}?v={{ file_exists(public_path('themes/ripple/css/landing-page.css')) ? filemtime(public_path('themes/ripple/css/landing-page.css')) : time() }}">
 </head>
 <body @if (BaseHelper::isRtlEnabled()) dir="rtl" @endif>
@@ -87,28 +101,5 @@
 </div>
 
 <script src="{{ $ldpJsUrl }}?v={{ file_exists(public_path('themes/ripple/js/landing-page.js')) ? filemtime(public_path('themes/ripple/js/landing-page.js')) : time() }}"></script>
-
-<!-- Debug size -->
-<div id="screen-size-debug" style="position: fixed; bottom: 10px; left: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 8px; font-family: monospace; font-size: 11px; z-index: 999999; pointer-events: none; border-radius: 3px;">
-    <span id="debug-w">0</span>
-</div>
-<script>
-    (function() {
-        function u() {
-            var w = window.innerWidth;
-            var h = window.innerHeight;
-            var b = 'xs';
-            if (w >= 1400) b = 'xxl';
-            else if (w >= 1200) b = 'xl';
-            else if (w >= 992) b = 'lg';
-            else if (w >= 768) b = 'md';
-            else if (w >= 576) b = 'sm';
-            var el = document.getElementById('debug-w');
-            if (el) el.textContent = w + 'px × ' + h + 'px (' + b + ')';
-        }
-        u();
-        window.addEventListener('resize', u);
-    })();
-</script>
 </body>
 </html>
