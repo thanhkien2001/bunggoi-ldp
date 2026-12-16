@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 8.0.33, for macos13.3 (arm64)
+-- MySQL dump 10.13  Distrib 8.4.13, for Linux (x86_64)
 --
--- Host: localhost    Database: botble
+-- Host: localhost    Database: bunggoi-ldp
 -- ------------------------------------------------------
--- Server version	8.0.33
+-- Server version	8.4.13-0ubuntu0.26.04.1
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -25,7 +25,7 @@ DROP TABLE IF EXISTS `activations`;
 CREATE TABLE `activations` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `user_id` bigint unsigned NOT NULL,
-  `code` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `completed` tinyint(1) NOT NULL DEFAULT '0',
   `completed_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -54,14 +54,14 @@ DROP TABLE IF EXISTS `admin_notifications`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `admin_notifications` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `action_label` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `action_url` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `action_label` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `action_url` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `read_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `permission` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `permission` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -85,21 +85,21 @@ DROP TABLE IF EXISTS `audit_histories`;
 CREATE TABLE `audit_histories` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `user_id` bigint unsigned NOT NULL,
-  `module` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `request` text COLLATE utf8mb4_unicode_ci,
-  `action` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_agent` text COLLATE utf8mb4_unicode_ci,
-  `ip_address` varchar(39) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `module` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `request` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `action` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_agent` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `ip_address` varchar(39) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `reference_user` bigint unsigned NOT NULL,
   `reference_id` bigint unsigned NOT NULL,
-  `reference_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reference_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `audit_histories_user_id_index` (`user_id`),
   KEY `audit_histories_module_index` (`module`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -108,6 +108,7 @@ CREATE TABLE `audit_histories` (
 
 LOCK TABLES `audit_histories` WRITE;
 /*!40000 ALTER TABLE `audit_histories` DISABLE KEYS */;
+INSERT INTO `audit_histories` VALUES (1,2,'to the system',NULL,'logged in','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',0,2,'Normal Admin','info','2026-12-07 07:11:38','2026-12-07 07:11:38'),(2,2,'to the system',NULL,'logged in','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',0,2,'Normal Admin','info','2026-12-08 00:38:00','2026-12-08 00:38:00'),(3,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,13,'Kien Che','danger','2026-12-08 02:01:45','2026-12-08 02:01:45'),(4,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,10,'Elsa Steuber','danger','2026-12-08 02:01:45','2026-12-08 02:01:45'),(5,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,9,'Dr. Urban Roberts','danger','2026-12-08 02:01:45','2026-12-08 02:01:45'),(6,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,8,'Dr. Helen Deckow','danger','2026-12-08 02:01:45','2026-12-08 02:01:45'),(7,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,7,'Marianne Abshire','danger','2026-12-08 02:01:45','2026-12-08 02:01:45'),(8,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,6,'Reid Hyatt Sr.','danger','2026-12-08 02:01:45','2026-12-08 02:01:45'),(9,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,5,'Stacey Waters','danger','2026-12-08 02:01:45','2026-12-08 02:01:45'),(10,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,4,'Wendell Cruickshank','danger','2026-12-08 02:01:46','2026-12-08 02:01:46'),(11,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,3,'Ephraim Ruecker','danger','2026-12-08 02:01:46','2026-12-08 02:01:46'),(12,2,'contact','{\"_method\":\"DELETE\",\"ids\":[\"13\",\"10\",\"9\",\"8\",\"7\",\"6\",\"5\",\"4\",\"3\",\"2\"],\"class\":\"Botble\\\\Contact\\\\Tables\\\\ContactTable\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,2,'Mr. Cruz Hessel','danger','2026-12-08 02:01:46','2026-12-08 02:01:46'),(13,2,'contact','{\"_method\":\"DELETE\"}','deleted','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',2,1,'Dr. Brigitte Leannon DDS','danger','2026-12-08 02:01:52','2026-12-08 02:01:52'),(14,2,'to the system',NULL,'logged in','Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1','127.0.0.1',0,2,'Normal Admin','info','2026-12-08 07:43:15','2026-12-08 07:43:15'),(15,2,'to the system',NULL,'logged in','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',0,2,'Normal Admin','info','2026-12-09 01:08:32','2026-12-09 01:08:32'),(16,1,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,1,'Super Admin','info','2026-12-09 01:45:11','2026-12-09 01:45:11'),(17,2,'to the system',NULL,'logged in','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',0,2,'Normal Admin','info','2026-12-09 07:03:17','2026-12-09 07:03:17'),(18,2,'to the system',NULL,'logged in','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',0,2,'Normal Admin','info','2026-12-09 20:53:48','2026-12-09 20:53:48'),(19,2,'to the system',NULL,'logged in','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 04:26:18','2026-12-10 04:26:18'),(20,2,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 04:52:26','2026-12-10 04:52:26'),(21,2,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 04:53:23','2026-12-10 04:53:23'),(22,2,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 04:54:29','2026-12-10 04:54:29'),(23,2,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 05:16:12','2026-12-10 05:16:12'),(24,2,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 05:16:37','2026-12-10 05:16:37'),(25,2,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 05:24:36','2026-12-10 05:24:36'),(26,2,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 05:25:17','2026-12-10 05:25:17'),(27,2,'to the system',NULL,'logged in','Symfony','127.0.0.1',0,2,'Normal Admin','info','2026-12-10 05:25:36','2026-12-10 05:25:36'),(28,2,'to the system',NULL,'logged in','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','127.0.0.1',0,2,'Normal Admin','info','2026-12-16 03:51:58','2026-12-16 03:51:58');
 /*!40000 ALTER TABLE `audit_histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -120,11 +121,11 @@ DROP TABLE IF EXISTS `blocks`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `blocks` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `alias` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` longtext COLLATE utf8mb4_unicode_ci,
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
+  `name` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `alias` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `user_id` bigint unsigned DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -151,11 +152,11 @@ DROP TABLE IF EXISTS `blocks_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `blocks_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `blocks_id` bigint unsigned NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` longtext COLLATE utf8mb4_unicode_ci,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`lang_code`,`blocks_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -178,13 +179,13 @@ DROP TABLE IF EXISTS `categories`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `categories` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `parent_id` bigint unsigned NOT NULL DEFAULT '0',
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `author_id` bigint unsigned NOT NULL,
   `author_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Botble\\ACL\\Models\\User',
-  `icon` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `icon` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `order` tinyint NOT NULL DEFAULT '0',
   `is_featured` tinyint NOT NULL DEFAULT '0',
   `is_default` tinyint unsigned NOT NULL DEFAULT '0',
@@ -215,10 +216,10 @@ DROP TABLE IF EXISTS `categories_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `categories_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `categories_id` bigint unsigned NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`lang_code`,`categories_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -241,12 +242,12 @@ DROP TABLE IF EXISTS `contact_replies`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `contact_replies` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `message` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `message` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `contact_id` bigint unsigned NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -255,6 +256,7 @@ CREATE TABLE `contact_replies` (
 
 LOCK TABLES `contact_replies` WRITE;
 /*!40000 ALTER TABLE `contact_replies` DISABLE KEYS */;
+INSERT INTO `contact_replies` VALUES (1,'<p>ok la</p>',15,'2026-12-09 07:05:38','2026-12-09 07:05:38');
 /*!40000 ALTER TABLE `contact_replies` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -267,17 +269,17 @@ DROP TABLE IF EXISTS `contacts`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `contacts` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `phone` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `address` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `subject` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'unread',
+  `name` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `subject` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'unread',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -286,7 +288,7 @@ CREATE TABLE `contacts` (
 
 LOCK TABLES `contacts` WRITE;
 /*!40000 ALTER TABLE `contacts` DISABLE KEYS */;
-INSERT INTO `contacts` VALUES (1,'Dr. Brigitte Leannon DDS','pmann@example.com','1-360-574-6105','79591 Bernhard Station\nReynamouth, OK 03731-7638','Dolores aut sint vitae ut molestiae.','Veritatis perferendis velit eos minus quia qui qui est. Dolorem saepe cupiditate ut sapiente dolorem. Debitis ipsum et et culpa ipsa saepe nihil. Sapiente quo vitae quaerat ab labore placeat ut provident. Nobis dolores quia harum ipsa accusantium non. Quaerat fuga aut nisi ea ea id et iste. Omnis laudantium quia incidunt in quis et debitis. Aut nulla veritatis voluptate id maiores aut. Ut distinctio fugiat praesentium quisquam. Consequatur nisi ut voluptas magni exercitationem.','unread','2023-07-18 23:22:52','2023-07-18 23:22:52'),(2,'Mr. Cruz Hessel','bwelch@example.net','607-853-4902','2649 Prince Shoal Apt. 915\nRippinport, FL 58131','Est ut est aut ducimus nulla.','Non autem saepe eligendi ducimus voluptatum impedit. Voluptates et nesciunt vel dolorum in quis. Ea quod error itaque nesciunt doloribus quia inventore. Occaecati repellat ullam consequuntur. Itaque nisi esse laudantium fugit atque fuga. Et consequatur sit expedita quis nostrum eum delectus. Esse sit eum quidem reprehenderit itaque et animi.','read','2023-07-18 23:22:52','2023-07-18 23:22:52'),(3,'Ephraim Ruecker','bernhard.isabella@example.com','(601) 552-4369','390 Edgar Street\nNew Gracielaton, IL 63842-7845','Nemo ad sapiente voluptates at et.','Officiis ea eveniet numquam aliquam commodi similique. Fugit quod id eveniet debitis quo dicta. Qui in veritatis alias. Odio expedita voluptas deserunt molestias nulla assumenda. Qui sed voluptatem est nostrum enim sunt. Eveniet sunt doloremque dignissimos nesciunt nemo aut. Fugit vitae eius eos quis explicabo.','read','2023-07-18 23:22:52','2023-07-18 23:22:52'),(4,'Wendell Cruickshank','pasquale73@example.net','+15869580175','842 Abagail Roads Suite 549\nWindlerburgh, OH 92078-2194','Ea consequuntur aut culpa ea voluptatem.','Reiciendis a dignissimos enim est tempora nemo. Magnam amet quaerat qui magnam nostrum veritatis. Reprehenderit animi nostrum ea maiores tenetur eligendi alias. Aut nemo harum magnam ut voluptas cum dicta. Optio impedit ullam ut facilis quasi. In quam explicabo et consequuntur pariatur. A et rerum unde. Eveniet saepe aut vel quidem eius ut. Voluptatem voluptatum quidem cum veritatis fuga. Ut ad autem facere inventore voluptate. Minima perspiciatis nihil vel aliquam aliquam.','unread','2023-07-18 23:22:52','2023-07-18 23:22:52'),(5,'Stacey Waters','qstark@example.org','754-434-8679','931 Kirstin Wall Apt. 759\nKendallport, UT 55948','Quisquam est ex voluptatem dolorum provident.','In quia debitis repellendus laudantium fuga deserunt. Reprehenderit ut in enim. Eaque eaque reprehenderit ipsam provident voluptates. Autem fuga non est est. Ex rerum placeat at enim laborum et exercitationem occaecati. Dolor quos aliquid enim hic beatae tempora qui dolor. Enim doloremque non cupiditate ratione odio et cupiditate. Voluptatem omnis facilis ut velit perspiciatis. Inventore illum veritatis et alias quis possimus ut. Sint aut est est corrupti sunt rerum velit quas.','unread','2023-07-18 23:22:52','2023-07-18 23:22:52'),(6,'Reid Hyatt Sr.','llabadie@example.net','+1-985-727-0485','567 Wintheiser Point Suite 879\nPort Olivertown, NM 02623-2816','Minima ab odit omnis cupiditate incidunt.','Voluptatem expedita explicabo natus quia. Libero natus laboriosam possimus consectetur ex eos amet. Autem possimus quo magni dolore culpa aliquam. Sed dolores saepe ad et corrupti sed. Occaecati ipsam et ad. Accusantium voluptas repellendus aliquid impedit. Labore iure consectetur est beatae vel dignissimos. Id sit omnis autem assumenda itaque placeat quod. Eos sed repudiandae consequatur aliquid.','read','2023-07-18 23:22:52','2023-07-18 23:22:52'),(7,'Marianne Abshire','clint35@example.com','+1-458-665-7299','5182 April Points Suite 379\nDeckowtown, MI 22079','Accusamus voluptate consequatur velit debitis.','Eos voluptas enim maiores quisquam modi. At harum aliquam est ducimus suscipit in. Hic ducimus earum aut esse magni voluptates placeat eveniet. Placeat veritatis est deserunt sunt voluptate recusandae vitae. In nisi quo qui illo facilis minus consequuntur. Omnis quia qui autem minima sint ex occaecati ut. Architecto error vitae rerum harum. Eveniet et nulla praesentium sit vitae et. Assumenda et voluptatem vel dolorum harum quam porro. Est quia eveniet dolore delectus.','unread','2023-07-18 23:22:52','2023-07-18 23:22:52'),(8,'Dr. Helen Deckow','lessie62@example.com','(346) 215-7961','750 Cathryn Points\nAliceburgh, ID 94198','Quae architecto animi temporibus nemo unde.','Sunt est est libero voluptas velit. Atque dolorem aut sapiente corporis. Vel sequi enim doloremque ut voluptate excepturi non possimus. Enim et corporis error non nesciunt quas. Molestiae ut quaerat quia. Quo repudiandae vitae qui repellendus. Molestias beatae et quam doloremque in quod. Sunt ducimus numquam quae est id. Sunt voluptas vero sint voluptatem dolor neque quo totam. Est inventore quam nesciunt eos ducimus. In iusto odit ipsum velit sunt rerum doloribus.','unread','2023-07-18 23:22:52','2023-07-18 23:22:52'),(9,'Dr. Urban Roberts','rosanna.feil@example.com','912-529-1861','10099 Kihn Shoals\nEast Savannabury, KY 57504','Enim soluta reiciendis incidunt veritatis nulla.','Eos ipsa in aspernatur autem expedita numquam. Rerum distinctio vero repudiandae rem sapiente recusandae repellat nihil. Earum quia ut aliquid quo assumenda sunt odio. At perspiciatis nesciunt repellat et odit velit velit. Blanditiis sint minus alias aut. Fuga omnis quis officiis architecto praesentium molestiae et. Fugit itaque vel quo id voluptas fuga qui. Maiores neque vel in inventore aliquam ut.','read','2023-07-18 23:22:52','2023-07-18 23:22:52'),(10,'Elsa Steuber','hwalter@example.org','(941) 344-4232','683 Kuhic Fork Suite 365\nSmithamchester, WI 09898','Accusamus itaque illum omnis non voluptas.','Minima reiciendis quae et vero. Laboriosam repellat facilis omnis earum et porro. Iure deleniti nulla quasi aliquam eum sint alias. Aut sit quos eos aut eum. Est inventore cum ab. Doloremque laborum quo amet dolores in nesciunt. Reiciendis cum ex omnis dolores. Ab aliquam rerum est nihil dolorum.','read','2023-07-18 23:22:52','2023-07-18 23:22:52');
+INSERT INTO `contacts` VALUES (15,'Kien Che','thanhkien2021008@gmail.com','0395004764',NULL,'Đăng ký nhận bảng giá Búng Gội Verdura Estate','Nhu cầu: Nghỉ vài ngày | Dòng sản phẩm quan tâm: adf | Khung giờ tiện liên hệ: 11h','read','2026-12-08 02:03:04','2026-12-09 07:05:38');
 /*!40000 ALTER TABLE `contacts` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -299,12 +301,12 @@ DROP TABLE IF EXISTS `custom_fields`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `custom_fields` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `use_for` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `use_for` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `use_for_id` bigint unsigned NOT NULL,
   `field_item_id` bigint unsigned NOT NULL,
-  `type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci,
+  `type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id`),
   KEY `custom_fields_field_item_id_index` (`field_item_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -327,9 +329,9 @@ DROP TABLE IF EXISTS `custom_fields_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `custom_fields_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `custom_fields_id` bigint unsigned NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`lang_code`,`custom_fields_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -352,7 +354,7 @@ DROP TABLE IF EXISTS `dashboard_widget_settings`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dashboard_widget_settings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `settings` text COLLATE utf8mb4_unicode_ci,
+  `settings` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `user_id` bigint unsigned NOT NULL,
   `widget_id` bigint unsigned NOT NULL,
   `order` tinyint unsigned NOT NULL DEFAULT '0',
@@ -383,11 +385,11 @@ DROP TABLE IF EXISTS `dashboard_widgets`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dashboard_widgets` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -396,6 +398,7 @@ CREATE TABLE `dashboard_widgets` (
 
 LOCK TABLES `dashboard_widgets` WRITE;
 /*!40000 ALTER TABLE `dashboard_widgets` DISABLE KEYS */;
+INSERT INTO `dashboard_widgets` VALUES (1,'widget_total_themes','2026-12-07 07:11:38','2026-12-07 07:11:38'),(2,'widget_total_users','2026-12-07 07:11:38','2026-12-07 07:11:38'),(3,'widget_total_pages','2026-12-07 07:11:38','2026-12-07 07:11:38'),(4,'widget_total_plugins','2026-12-07 07:11:38','2026-12-07 07:11:38'),(5,'widget_analytics_general','2026-12-07 07:11:38','2026-12-07 07:11:38'),(6,'widget_analytics_page','2026-12-07 07:11:38','2026-12-07 07:11:38'),(7,'widget_analytics_browser','2026-12-07 07:11:38','2026-12-07 07:11:38'),(8,'widget_analytics_referrer','2026-12-07 07:11:38','2026-12-07 07:11:38'),(9,'widget_posts_recent','2026-12-07 07:11:38','2026-12-07 07:11:38'),(10,'widget_audit_logs','2026-12-07 07:11:38','2026-12-07 07:11:38'),(11,'widget_request_errors','2026-12-07 07:11:38','2026-12-07 07:11:38');
 /*!40000 ALTER TABLE `dashboard_widgets` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -408,11 +411,11 @@ DROP TABLE IF EXISTS `failed_jobs`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `failed_jobs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `uuid` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `connection` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `queue` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `exception` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uuid` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `connection` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `exception` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`)
@@ -437,12 +440,12 @@ DROP TABLE IF EXISTS `field_groups`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `field_groups` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `rules` text COLLATE utf8mb4_unicode_ci,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `rules` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `order` int NOT NULL DEFAULT '0',
   `created_by` bigint unsigned DEFAULT NULL,
   `updated_by` bigint unsigned DEFAULT NULL,
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -472,11 +475,11 @@ CREATE TABLE `field_items` (
   `field_group_id` bigint unsigned NOT NULL,
   `parent_id` bigint unsigned DEFAULT NULL,
   `order` int DEFAULT '0',
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `instructions` text COLLATE utf8mb4_unicode_ci,
-  `options` text COLLATE utf8mb4_unicode_ci,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `instructions` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `options` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id`),
   KEY `field_items_field_group_id_index` (`field_group_id`),
   KEY `field_items_parent_id_index` (`parent_id`)
@@ -501,13 +504,13 @@ DROP TABLE IF EXISTS `galleries`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `galleries` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `is_featured` tinyint unsigned NOT NULL DEFAULT '0',
   `order` tinyint unsigned NOT NULL DEFAULT '0',
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `user_id` bigint unsigned NOT NULL,
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -533,10 +536,10 @@ DROP TABLE IF EXISTS `galleries_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `galleries_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `galleries_id` bigint unsigned NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` longtext COLLATE utf8mb4_unicode_ci,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`lang_code`,`galleries_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -559,9 +562,9 @@ DROP TABLE IF EXISTS `gallery_meta`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `gallery_meta` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `images` text COLLATE utf8mb4_unicode_ci,
+  `images` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `reference_id` bigint unsigned NOT NULL,
-  `reference_type` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reference_type` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -587,9 +590,9 @@ DROP TABLE IF EXISTS `gallery_meta_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `gallery_meta_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `gallery_meta_id` bigint unsigned NOT NULL,
-  `images` text COLLATE utf8mb4_unicode_ci,
+  `images` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`lang_code`,`gallery_meta_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -612,8 +615,8 @@ DROP TABLE IF EXISTS `jobs`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `jobs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `queue` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `attempts` tinyint unsigned NOT NULL,
   `reserved_at` int unsigned DEFAULT NULL,
   `available_at` int unsigned NOT NULL,
@@ -641,10 +644,10 @@ DROP TABLE IF EXISTS `language_meta`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `language_meta` (
   `lang_meta_id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `lang_meta_code` text COLLATE utf8mb4_unicode_ci,
-  `lang_meta_origin` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_meta_code` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `lang_meta_origin` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `reference_id` bigint unsigned NOT NULL,
-  `reference_type` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reference_type` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`lang_meta_id`),
   KEY `language_meta_reference_id_index` (`reference_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -669,10 +672,10 @@ DROP TABLE IF EXISTS `languages`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `languages` (
   `lang_id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `lang_name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lang_locale` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lang_code` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lang_flag` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `lang_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_locale` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_flag` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `lang_is_default` tinyint unsigned NOT NULL DEFAULT '0',
   `lang_order` int NOT NULL DEFAULT '0',
   `lang_is_rtl` tinyint unsigned NOT NULL DEFAULT '0',
@@ -700,20 +703,20 @@ DROP TABLE IF EXISTS `media_files`;
 CREATE TABLE `media_files` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `user_id` bigint unsigned NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `alt` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `alt` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `folder_id` bigint unsigned NOT NULL DEFAULT '0',
-  `mime_type` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mime_type` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `size` int NOT NULL,
-  `url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `options` text COLLATE utf8mb4_unicode_ci,
+  `url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `options` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `media_files_user_id_index` (`user_id`),
   KEY `media_files_index` (`folder_id`,`user_id`,`created_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=81 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -722,7 +725,7 @@ CREATE TABLE `media_files` (
 
 LOCK TABLES `media_files` WRITE;
 /*!40000 ALTER TABLE `media_files` DISABLE KEYS */;
-INSERT INTO `media_files` VALUES (1,0,'1','1',1,'image/jpeg',2165,'galleries/1.jpg','[]','2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(2,0,'10','10',1,'image/jpeg',2165,'galleries/10.jpg','[]','2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(3,0,'2','2',1,'image/jpeg',2165,'galleries/2.jpg','[]','2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(4,0,'3','3',1,'image/jpeg',2165,'galleries/3.jpg','[]','2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(5,0,'4','4',1,'image/jpeg',2165,'galleries/4.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(6,0,'5','5',1,'image/jpeg',2165,'galleries/5.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(7,0,'6','6',1,'image/jpeg',2165,'galleries/6.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(8,0,'7','7',1,'image/jpeg',2165,'galleries/7.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(9,0,'8','8',1,'image/jpeg',2165,'galleries/8.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(10,0,'9','9',1,'image/jpeg',2165,'galleries/9.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(11,0,'1','1',2,'image/jpeg',2165,'news/1.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(12,0,'10','10',2,'image/jpeg',2165,'news/10.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(13,0,'11','11',2,'image/jpeg',2165,'news/11.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(14,0,'12','12',2,'image/jpeg',2165,'news/12.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(15,0,'13','13',2,'image/jpeg',2165,'news/13.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(16,0,'14','14',2,'image/jpeg',2165,'news/14.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(17,0,'15','15',2,'image/jpeg',2165,'news/15.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(18,0,'16','16',2,'image/jpeg',2165,'news/16.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(19,0,'2','2',2,'image/jpeg',2165,'news/2.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(20,0,'3','3',2,'image/jpeg',2165,'news/3.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(21,0,'4','4',2,'image/jpeg',2165,'news/4.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(22,0,'5','5',2,'image/jpeg',2165,'news/5.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(23,0,'6','6',2,'image/jpeg',2165,'news/6.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(24,0,'7','7',2,'image/jpeg',2165,'news/7.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(25,0,'8','8',2,'image/jpeg',2165,'news/8.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(26,0,'9','9',2,'image/jpeg',2165,'news/9.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(27,0,'1','1',3,'image/jpeg',2165,'members/1.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(28,0,'10','10',3,'image/jpeg',2165,'members/10.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(29,0,'2','2',3,'image/jpeg',2165,'members/2.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(30,0,'3','3',3,'image/jpeg',2165,'members/3.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(31,0,'4','4',3,'image/jpeg',2165,'members/4.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(32,0,'5','5',3,'image/jpeg',2165,'members/5.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(33,0,'6','6',3,'image/jpeg',2165,'members/6.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(34,0,'7','7',3,'image/jpeg',2165,'members/7.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(35,0,'8','8',3,'image/jpeg',2165,'members/8.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(36,0,'9','9',3,'image/jpeg',2165,'members/9.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(37,0,'favicon','favicon',4,'image/png',667,'general/favicon.png','[]','2023-07-18 23:22:52','2023-07-18 23:22:52',NULL),(38,0,'logo','logo',4,'image/png',22972,'general/logo.png','[]','2023-07-18 23:22:52','2023-07-18 23:22:52',NULL);
+INSERT INTO `media_files` VALUES (1,0,'1','1',1,'image/jpeg',2165,'galleries/1.jpg','[]','2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(2,0,'10','10',1,'image/jpeg',2165,'galleries/10.jpg','[]','2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(3,0,'2','2',1,'image/jpeg',2165,'galleries/2.jpg','[]','2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(4,0,'3','3',1,'image/jpeg',2165,'galleries/3.jpg','[]','2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(5,0,'4','4',1,'image/jpeg',2165,'galleries/4.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(6,0,'5','5',1,'image/jpeg',2165,'galleries/5.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(7,0,'6','6',1,'image/jpeg',2165,'galleries/6.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(8,0,'7','7',1,'image/jpeg',2165,'galleries/7.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(9,0,'8','8',1,'image/jpeg',2165,'galleries/8.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(10,0,'9','9',1,'image/jpeg',2165,'galleries/9.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(11,0,'1','1',2,'image/jpeg',2165,'news/1.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(12,0,'10','10',2,'image/jpeg',2165,'news/10.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(13,0,'11','11',2,'image/jpeg',2165,'news/11.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(14,0,'12','12',2,'image/jpeg',2165,'news/12.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(15,0,'13','13',2,'image/jpeg',2165,'news/13.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(16,0,'14','14',2,'image/jpeg',2165,'news/14.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(17,0,'15','15',2,'image/jpeg',2165,'news/15.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(18,0,'16','16',2,'image/jpeg',2165,'news/16.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(19,0,'2','2',2,'image/jpeg',2165,'news/2.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(20,0,'3','3',2,'image/jpeg',2165,'news/3.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(21,0,'4','4',2,'image/jpeg',2165,'news/4.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(22,0,'5','5',2,'image/jpeg',2165,'news/5.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(23,0,'6','6',2,'image/jpeg',2165,'news/6.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(24,0,'7','7',2,'image/jpeg',2165,'news/7.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(25,0,'8','8',2,'image/jpeg',2165,'news/8.jpg','[]','2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(26,0,'9','9',2,'image/jpeg',2165,'news/9.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(27,0,'1','1',3,'image/jpeg',2165,'members/1.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(28,0,'10','10',3,'image/jpeg',2165,'members/10.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(29,0,'2','2',3,'image/jpeg',2165,'members/2.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(30,0,'3','3',3,'image/jpeg',2165,'members/3.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(31,0,'4','4',3,'image/jpeg',2165,'members/4.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(32,0,'5','5',3,'image/jpeg',2165,'members/5.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(33,0,'6','6',3,'image/jpeg',2165,'members/6.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(34,0,'7','7',3,'image/jpeg',2165,'members/7.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(35,0,'8','8',3,'image/jpeg',2165,'members/8.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(36,0,'9','9',3,'image/jpeg',2165,'members/9.jpg','[]','2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(37,0,'favicon','favicon',4,'image/png',667,'general/favicon.png','[]','2023-07-18 23:22:52','2023-07-18 23:22:52',NULL),(38,0,'logo','logo',4,'image/png',22972,'general/logo.png','[]','2023-07-18 23:22:52','2023-07-18 23:22:52',NULL),(40,2,'Tổng Mặt Bằng Dự Án Búng Gội Verdua Estate _ Phát triển bởi Hata Homes thuộc Tập Đoàn Hata Corp','Tổng Mặt Bằng Dự Án Búng Gội Verdua Estate _ Phát triển bởi Hata Homes thuộc Tập Đoàn Hata Corp',7,'application/pdf',2208489,'tong-mat-bang-du-an-bung-goi-verdua-estate-phat-trien-boi-hata-homes-thuoc-tap-doan-hata-corp.pdf','[]','2026-12-09 01:45:26','2026-12-09 01:45:26',NULL),(41,2,'willow-villa-signature-exterior','willow-villa-signature-exterior',5,'image/webp',496450,'san-pham/willow-villa-signature-exterior.webp','[]','2026-12-10 04:52:26','2026-12-10 04:52:26',NULL),(42,2,'willow-villa-signature-interior-1','willow-villa-signature-interior-1',5,'image/webp',167196,'san-pham/willow-villa-signature-interior-1.webp','[]','2026-12-10 04:52:26','2026-12-10 04:52:26',NULL),(43,2,'willow-villa-signature-interior-2','willow-villa-signature-interior-2',5,'image/webp',129208,'san-pham/willow-villa-signature-interior-2.webp','[]','2026-12-10 04:52:26','2026-12-10 04:52:26',NULL),(44,2,'willow-villa-signature-tang-1','willow-villa-signature-tang-1',5,'image/webp',259464,'san-pham/willow-villa-signature-tang-1.webp','[]','2026-12-10 04:52:27','2026-12-10 04:52:27',NULL),(45,2,'willow-villa-signature-tang-2','willow-villa-signature-tang-2',5,'image/webp',215478,'san-pham/willow-villa-signature-tang-2.webp','[]','2026-12-10 04:52:27','2026-12-10 04:52:27',NULL),(46,2,'willow-villa-signature-tang-3','willow-villa-signature-tang-3',5,'image/webp',267106,'san-pham/willow-villa-signature-tang-3.webp','[]','2026-12-10 04:52:27','2026-12-10 04:52:27',NULL),(47,2,'willow-villa-exterior','willow-villa-exterior',5,'image/webp',530472,'san-pham/willow-villa-exterior.webp','[]','2026-12-10 04:52:28','2026-12-10 04:52:28',NULL),(48,2,'willow-villa-interior-1','willow-villa-interior-1',5,'image/webp',78314,'san-pham/willow-villa-interior-1.webp','[]','2026-12-10 04:52:28','2026-12-10 04:52:28',NULL),(49,2,'willow-villa-interior-2','willow-villa-interior-2',5,'image/webp',130322,'san-pham/willow-villa-interior-2.webp','[]','2026-12-10 04:52:28','2026-12-10 04:52:28',NULL),(50,2,'willow-villa-tang-1','willow-villa-tang-1',5,'image/webp',295872,'san-pham/willow-villa-tang-1.webp','[]','2026-12-10 04:52:28','2026-12-10 04:52:28',NULL),(51,2,'willow-villa-tang-2','willow-villa-tang-2',5,'image/webp',116274,'san-pham/willow-villa-tang-2.webp','[]','2026-12-10 04:52:28','2026-12-10 04:52:28',NULL),(52,2,'willow-villa-tang-3','willow-villa-tang-3',5,'image/webp',134822,'san-pham/willow-villa-tang-3.webp','[]','2026-12-10 04:52:29','2026-12-10 04:52:29',NULL),(53,2,'pine-town-villa-exterior','pine-town-villa-exterior',5,'image/webp',473108,'san-pham/pine-town-villa-exterior.webp','[]','2026-12-10 04:52:29','2026-12-10 04:52:29',NULL),(54,2,'pine-town-villa-interior-1','pine-town-villa-interior-1',5,'image/webp',63682,'san-pham/pine-town-villa-interior-1.webp','[]','2026-12-10 04:52:29','2026-12-10 04:52:29',NULL),(55,2,'pine-town-villa-interior-2','pine-town-villa-interior-2',5,'image/webp',98184,'san-pham/pine-town-villa-interior-2.webp','[]','2026-12-10 04:52:29','2026-12-10 04:52:29',NULL),(56,2,'pine-town-villa-tang-1','pine-town-villa-tang-1',5,'image/webp',124996,'san-pham/pine-town-villa-tang-1.webp','[]','2026-12-10 04:52:30','2026-12-10 04:52:30',NULL),(57,2,'pine-town-villa-tang-2','pine-town-villa-tang-2',5,'image/webp',77962,'san-pham/pine-town-villa-tang-2.webp','[]','2026-12-10 04:52:30','2026-12-10 04:52:30',NULL),(58,2,'pine-townhouse-exterior','pine-townhouse-exterior',5,'image/webp',553210,'san-pham/pine-townhouse-exterior.webp','[]','2026-12-10 04:52:30','2026-12-10 04:52:30',NULL),(59,2,'pine-townhouse-interior-1','pine-townhouse-interior-1',5,'image/webp',93702,'san-pham/pine-townhouse-interior-1.webp','[]','2026-12-10 04:52:30','2026-12-10 04:52:30',NULL),(60,2,'pine-townhouse-interior-2','pine-townhouse-interior-2',5,'image/webp',166342,'san-pham/pine-townhouse-interior-2.webp','[]','2026-12-10 04:52:30','2026-12-10 04:52:30',NULL),(61,2,'pine-townhouse-tang-1','pine-townhouse-tang-1',5,'image/webp',239380,'san-pham/pine-townhouse-tang-1.webp','[]','2026-12-10 04:52:31','2026-12-10 04:52:31',NULL),(62,2,'pine-townhouse-tang-2','pine-townhouse-tang-2',5,'image/webp',198378,'san-pham/pine-townhouse-tang-2.webp','[]','2026-12-10 04:52:31','2026-12-10 04:52:31',NULL),(63,2,'pine-townhouse-tang-3','pine-townhouse-tang-3',5,'image/webp',271244,'san-pham/pine-townhouse-tang-3.webp','[]','2026-12-10 04:52:31','2026-12-10 04:52:31',NULL),(64,2,'fern-townhouse-exterior','fern-townhouse-exterior',5,'image/webp',493700,'san-pham/fern-townhouse-exterior.webp','[]','2026-12-10 04:52:31','2026-12-10 04:52:31',NULL),(65,2,'fern-townhouse-interior-1','fern-townhouse-interior-1',5,'image/webp',164160,'san-pham/fern-townhouse-interior-1.webp','[]','2026-12-10 04:52:32','2026-12-10 04:52:32',NULL),(66,2,'fern-townhouse-interior-2','fern-townhouse-interior-2',5,'image/webp',113514,'san-pham/fern-townhouse-interior-2.webp','[]','2026-12-10 04:52:32','2026-12-10 04:52:32',NULL),(67,2,'fern-townhouse-tang-1','fern-townhouse-tang-1',5,'image/webp',135406,'san-pham/fern-townhouse-tang-1.webp','[]','2026-12-10 04:52:32','2026-12-10 04:52:32',NULL),(68,2,'fern-townhouse-tang-2','fern-townhouse-tang-2',5,'image/webp',255856,'san-pham/fern-townhouse-tang-2.webp','[]','2026-12-10 04:52:32','2026-12-10 04:52:32',NULL),(69,2,'mint-townhouse-exterior','mint-townhouse-exterior',5,'image/webp',435350,'san-pham/mint-townhouse-exterior.webp','[]','2026-12-10 04:52:33','2026-12-10 04:52:33',NULL),(70,2,'mint-townhouse-interior-1','mint-townhouse-interior-1',5,'image/webp',86860,'san-pham/mint-townhouse-interior-1.webp','[]','2026-12-10 04:52:33','2026-12-10 04:52:33',NULL),(71,2,'mint-townhouse-interior-2','mint-townhouse-interior-2',5,'image/webp',107392,'san-pham/mint-townhouse-interior-2.webp','[]','2026-12-10 04:52:33','2026-12-10 04:52:33',NULL),(72,2,'mint-townhouse-tang-1','mint-townhouse-tang-1',5,'image/webp',176084,'san-pham/mint-townhouse-tang-1.webp','[]','2026-12-10 04:52:33','2026-12-10 04:52:33',NULL),(73,2,'mint-townhouse-tang-2','mint-townhouse-tang-2',5,'image/webp',98146,'san-pham/mint-townhouse-tang-2.webp','[]','2026-12-10 04:52:34','2026-12-10 04:52:34',NULL),(74,2,'mint-townhouse-tang-3','mint-townhouse-tang-3',5,'image/webp',90588,'san-pham/mint-townhouse-tang-3.webp','[]','2026-12-10 04:52:34','2026-12-10 04:52:34',NULL),(75,2,'fern-townhouse-3t-exterior','fern-townhouse-3t-exterior',5,'image/webp',490334,'san-pham/fern-townhouse-3t-exterior.webp','[]','2026-12-10 05:16:12','2026-12-10 05:16:12',NULL),(76,2,'fern-townhouse-3t-interior-1','fern-townhouse-3t-interior-1',5,'image/webp',110570,'san-pham/fern-townhouse-3t-interior-1.webp','[]','2026-12-10 05:16:13','2026-12-10 05:16:13',NULL),(77,2,'fern-townhouse-3t-interior-2','fern-townhouse-3t-interior-2',5,'image/webp',76774,'san-pham/fern-townhouse-3t-interior-2.webp','[]','2026-12-10 05:16:13','2026-12-10 05:16:13',NULL),(78,2,'fern-townhouse-3t-tang-1','fern-townhouse-3t-tang-1',5,'image/webp',253504,'san-pham/fern-townhouse-3t-tang-1.webp','[]','2026-12-10 05:16:13','2026-12-10 05:16:13',NULL),(79,2,'fern-townhouse-3t-tang-2','fern-townhouse-3t-tang-2',5,'image/webp',235524,'san-pham/fern-townhouse-3t-tang-2.webp','[]','2026-12-10 05:16:13','2026-12-10 05:16:13',NULL),(80,2,'fern-townhouse-3t-tang-3','fern-townhouse-3t-tang-3',5,'image/webp',254232,'san-pham/fern-townhouse-3t-tang-3.webp','[]','2026-12-10 05:16:14','2026-12-10 05:16:14',NULL);
 /*!40000 ALTER TABLE `media_files` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -736,8 +739,8 @@ DROP TABLE IF EXISTS `media_folders`;
 CREATE TABLE `media_folders` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `user_id` bigint unsigned NOT NULL,
-  `name` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `slug` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `slug` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `parent_id` bigint unsigned NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -745,7 +748,7 @@ CREATE TABLE `media_folders` (
   PRIMARY KEY (`id`),
   KEY `media_folders_user_id_index` (`user_id`),
   KEY `media_folders_index` (`parent_id`,`user_id`,`created_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -754,7 +757,7 @@ CREATE TABLE `media_folders` (
 
 LOCK TABLES `media_folders` WRITE;
 /*!40000 ALTER TABLE `media_folders` DISABLE KEYS */;
-INSERT INTO `media_folders` VALUES (1,0,'galleries','galleries',0,'2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(2,0,'news','news',0,'2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(3,0,'members','members',0,'2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(4,0,'general','general',0,'2023-07-18 23:22:52','2023-07-18 23:22:52',NULL);
+INSERT INTO `media_folders` VALUES (1,0,'galleries','galleries',0,'2023-07-18 23:22:49','2023-07-18 23:22:49',NULL),(2,0,'news','news',0,'2023-07-18 23:22:50','2023-07-18 23:22:50',NULL),(3,0,'members','members',0,'2023-07-18 23:22:51','2023-07-18 23:22:51',NULL),(4,0,'general','general',0,'2023-07-18 23:22:52','2023-07-18 23:22:52',NULL),(5,2,'san-pham','san-pham',0,'2026-12-10 04:52:26','2026-12-10 04:52:26',NULL);
 /*!40000 ALTER TABLE `media_folders` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -767,8 +770,8 @@ DROP TABLE IF EXISTS `media_settings`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `media_settings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `key` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci,
+  `key` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `media_id` bigint unsigned DEFAULT NULL,
   `user_id` bigint unsigned DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -795,11 +798,11 @@ DROP TABLE IF EXISTS `member_activity_logs`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `member_activity_logs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `action` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_agent` text COLLATE utf8mb4_unicode_ci,
-  `reference_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `reference_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `ip_address` varchar(39) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `action` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_agent` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `reference_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `reference_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ip_address` varchar(39) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `member_id` bigint unsigned NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -825,8 +828,8 @@ DROP TABLE IF EXISTS `member_password_resets`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `member_password_resets` (
-  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   KEY `member_password_resets_email_index` (`email`),
   KEY `member_password_resets_token_index` (`token`)
@@ -851,18 +854,18 @@ DROP TABLE IF EXISTS `members`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `members` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `first_name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `last_name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci,
-  `gender` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `password` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `first_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `last_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `gender` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `avatar_id` bigint unsigned DEFAULT NULL,
   `dob` date DEFAULT NULL,
-  `phone` varchar(25) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `confirmed_at` datetime DEFAULT NULL,
-  `email_verify_token` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email_verify_token` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remember_token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -890,7 +893,7 @@ DROP TABLE IF EXISTS `menu_locations`;
 CREATE TABLE `menu_locations` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `menu_id` bigint unsigned NOT NULL,
-  `location` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `location` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -920,13 +923,13 @@ CREATE TABLE `menu_nodes` (
   `menu_id` bigint unsigned NOT NULL,
   `parent_id` bigint unsigned NOT NULL DEFAULT '0',
   `reference_id` bigint unsigned DEFAULT NULL,
-  `reference_type` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `url` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `icon_font` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `reference_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `url` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `icon_font` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `position` tinyint unsigned NOT NULL DEFAULT '0',
-  `title` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `css_class` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `target` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '_self',
+  `title` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `css_class` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `target` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '_self',
   `has_child` tinyint unsigned NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -957,9 +960,9 @@ DROP TABLE IF EXISTS `menus`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `menus` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
+  `name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -986,10 +989,10 @@ DROP TABLE IF EXISTS `meta_boxes`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `meta_boxes` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `meta_key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_value` text COLLATE utf8mb4_unicode_ci,
+  `meta_key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `reference_id` bigint unsigned NOT NULL,
-  `reference_type` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reference_type` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -1015,7 +1018,7 @@ DROP TABLE IF EXISTS `migrations`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `migrations` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `migration` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `migration` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1040,13 +1043,13 @@ DROP TABLE IF EXISTS `pages`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `pages` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `content` longtext COLLATE utf8mb4_unicode_ci,
+  `name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `user_id` bigint unsigned DEFAULT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `template` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `template` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -1060,7 +1063,7 @@ CREATE TABLE `pages` (
 
 LOCK TABLES `pages` WRITE;
 /*!40000 ALTER TABLE `pages` DISABLE KEYS */;
-INSERT INTO `pages` VALUES (1,'Homepage','<div>[featured-posts][/featured-posts]</div><div>[recent-posts title=\"What\'s new?\"][/recent-posts]</div><div>[featured-categories-posts title=\"Best for you\" category_id=\"2\"][/featured-categories-posts]</div><div>[all-galleries limit=\"8\" title=\"Galleries\"][/all-galleries]</div>',1,NULL,'no-sidebar',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49'),(2,'Blog','---',1,NULL,'default',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49'),(3,'Contact','<p>Address: North Link Building, 10 Admiralty Street, 757695 Singapore</p><p>Hotline: 18006268</p><p>Email: contact@botble.com</p><p>[google-map]North Link Building, 10 Admiralty Street, 757695 Singapore[/google-map]</p><p>For the fastest reply, please use the contact form below.</p><p>[contact-form][/contact-form]</p>',1,NULL,'default',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49'),(4,'Cookie Policy','<h3>EU Cookie Consent</h3><p>To use this website we are using Cookies and collecting some Data. To be compliant with the EU GDPR we give you to choose if you allow us to use certain Cookies and to collect some Data.</p><h4>Essential Data</h4><p>The Essential Data is needed to run the Site you are visiting technically. You can not deactivate them.</p><p>- Session Cookie: PHP uses a Cookie to identify user sessions. Without this Cookie the Website is not working.</p><p>- XSRF-Token Cookie: Laravel automatically generates a CSRF \"token\" for each active user session managed by the application. This token is used to verify that the authenticated user is the one actually making the requests to the application.</p>',1,NULL,'default',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49'),(5,'Galleries','<div>[gallery title=\"Galleries\"][/gallery]</div>',1,NULL,'default',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49');
+INSERT INTO `pages` VALUES (1,'Homepage','<div>[featured-posts][/featured-posts]</div><div>[recent-posts title=\"What\'s new?\"][/recent-posts]</div><div>[featured-categories-posts title=\"Best for you\" category_id=\"2\"][/featured-categories-posts]</div><div>[all-galleries limit=\"8\" title=\"Galleries\"][/all-galleries]</div>',1,NULL,'landing-page',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49'),(2,'Blog','---',1,NULL,'default',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49'),(3,'Contact','<p>Address: North Link Building, 10 Admiralty Street, 757695 Singapore</p><p>Hotline: 18006268</p><p>Email: contact@botble.com</p><p>[google-map]North Link Building, 10 Admiralty Street, 757695 Singapore[/google-map]</p><p>For the fastest reply, please use the contact form below.</p><p>[contact-form][/contact-form]</p>',1,NULL,'default',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49'),(4,'Cookie Policy','<h3>EU Cookie Consent</h3><p>To use this website we are using Cookies and collecting some Data. To be compliant with the EU GDPR we give you to choose if you allow us to use certain Cookies and to collect some Data.</p><h4>Essential Data</h4><p>The Essential Data is needed to run the Site you are visiting technically. You can not deactivate them.</p><p>- Session Cookie: PHP uses a Cookie to identify user sessions. Without this Cookie the Website is not working.</p><p>- XSRF-Token Cookie: Laravel automatically generates a CSRF \"token\" for each active user session managed by the application. This token is used to verify that the authenticated user is the one actually making the requests to the application.</p>',1,NULL,'default',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49'),(5,'Galleries','<div>[gallery title=\"Galleries\"][/gallery]</div>',1,NULL,'default',NULL,'published','2023-07-18 23:22:49','2023-07-18 23:22:49');
 /*!40000 ALTER TABLE `pages` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1072,11 +1075,11 @@ DROP TABLE IF EXISTS `pages_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `pages_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `pages_id` bigint unsigned NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` longtext COLLATE utf8mb4_unicode_ci,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`lang_code`,`pages_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -1098,8 +1101,8 @@ DROP TABLE IF EXISTS `password_reset_tokens`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `password_reset_tokens` (
-  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1123,11 +1126,11 @@ DROP TABLE IF EXISTS `personal_access_tokens`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `personal_access_tokens` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `tokenable_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tokenable_type` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `tokenable_id` bigint unsigned NOT NULL,
-  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `abilities` text COLLATE utf8mb4_unicode_ci,
+  `name` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `abilities` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `last_used_at` timestamp NULL DEFAULT NULL,
   `expires_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -1206,16 +1209,16 @@ DROP TABLE IF EXISTS `posts`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `posts` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` longtext COLLATE utf8mb4_unicode_ci,
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `author_id` bigint unsigned NOT NULL,
   `author_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Botble\\ACL\\Models\\User',
   `is_featured` tinyint unsigned NOT NULL DEFAULT '0',
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `views` int unsigned NOT NULL DEFAULT '0',
-  `format_type` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `format_type` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -1244,11 +1247,11 @@ DROP TABLE IF EXISTS `posts_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `posts_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `posts_id` bigint unsigned NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` longtext COLLATE utf8mb4_unicode_ci,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`lang_code`,`posts_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -1272,14 +1275,14 @@ DROP TABLE IF EXISTS `request_logs`;
 CREATE TABLE `request_logs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `status_code` int DEFAULT NULL,
-  `url` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `url` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `count` int NOT NULL DEFAULT '0',
-  `user_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `referrer` text COLLATE utf8mb4_unicode_ci,
+  `user_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `referrer` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1288,6 +1291,7 @@ CREATE TABLE `request_logs` (
 
 LOCK TABLES `request_logs` WRITE;
 /*!40000 ALTER TABLE `request_logs` DISABLE KEYS */;
+INSERT INTO `request_logs` VALUES (1,404,'http://127.0.0.1:8000/storage/general/logo.png',16,NULL,NULL,'2026-12-06 23:42:09','2026-12-16 03:52:07'),(2,404,'http://127.0.0.1:8000/storage/news/5-540x360.jpg',2,NULL,NULL,'2026-12-06 23:42:09','2026-12-06 23:47:11'),(3,404,'http://127.0.0.1:8000/storage/news/16-540x360.jpg',2,NULL,NULL,'2026-12-06 23:42:09','2026-12-06 23:47:11'),(4,404,'http://127.0.0.1:8000/storage/news/10-540x360.jpg',2,NULL,NULL,'2026-12-06 23:42:09','2026-12-06 23:47:11'),(5,404,'http://127.0.0.1:8000/storage/news/8-540x360.jpg',2,NULL,NULL,'2026-12-06 23:42:09','2026-12-06 23:47:11'),(6,404,'http://127.0.0.1:8000/storage/news/11-540x360.jpg',2,NULL,NULL,'2026-12-06 23:42:10','2026-12-06 23:47:11'),(7,404,'http://127.0.0.1:8000/storage/general/favicon.png',16,NULL,NULL,'2026-12-06 23:42:10','2026-12-16 03:52:07'),(8,404,'http://127.0.0.1:8000/.well-known/appspecific/com.chrome.devtools.json',53,NULL,NULL,'2026-12-06 23:56:37','2026-12-10 05:23:39');
 /*!40000 ALTER TABLE `request_logs` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1300,12 +1304,12 @@ DROP TABLE IF EXISTS `revisions`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `revisions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `revisionable_type` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `revisionable_type` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `revisionable_id` bigint unsigned NOT NULL,
   `user_id` bigint unsigned DEFAULT NULL,
-  `key` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `old_value` text COLLATE utf8mb4_unicode_ci,
-  `new_value` text COLLATE utf8mb4_unicode_ci,
+  `key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `old_value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `new_value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -1359,10 +1363,10 @@ DROP TABLE IF EXISTS `roles`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `roles` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `slug` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `permissions` text COLLATE utf8mb4_unicode_ci,
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `slug` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `permissions` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `is_default` tinyint unsigned NOT NULL DEFAULT '0',
   `created_by` bigint unsigned NOT NULL,
   `updated_by` bigint unsigned NOT NULL,
@@ -1394,13 +1398,13 @@ DROP TABLE IF EXISTS `settings`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `settings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `key` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci,
+  `key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `settings_key_unique` (`key`)
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=256 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1409,7 +1413,7 @@ CREATE TABLE `settings` (
 
 LOCK TABLES `settings` WRITE;
 /*!40000 ALTER TABLE `settings` DISABLE KEYS */;
-INSERT INTO `settings` VALUES (1,'activated_plugins','[\"language\",\"language-advanced\",\"analytics\",\"audit-log\",\"backup\",\"block\",\"blog\",\"captcha\",\"contact\",\"cookie-consent\",\"custom-field\",\"gallery\",\"member\",\"request-log\",\"social-login\",\"translation\"]',NULL,'2023-07-18 23:22:52'),(2,'media_random_hash','48c55c3ec3de9141b58cf7e67f4d8d89',NULL,'2023-07-18 23:22:52'),(3,'api_enabled','0',NULL,'2023-07-18 23:22:52'),(4,'show_admin_bar','1',NULL,'2023-07-18 23:22:52'),(5,'theme','ripple',NULL,'2023-07-18 23:22:52'),(6,'language_hide_default','1',NULL,'2023-07-18 23:22:52'),(7,'language_switcher_display','list',NULL,'2023-07-18 23:22:52'),(8,'language_display','all',NULL,'2023-07-18 23:22:52'),(9,'language_hide_languages','[]',NULL,'2023-07-18 23:22:52'),(10,'theme-ripple-site_title','Just another Botble CMS site',NULL,NULL),(11,'theme-ripple-seo_description','With experience, we make sure to get every project done very fast and in time with high quality using our Botble CMS https://1.envato.market/LWRBY',NULL,NULL),(12,'theme-ripple-copyright','©2023 Botble Technologies. All right reserved.',NULL,NULL),(13,'theme-ripple-favicon','general/favicon.png',NULL,NULL),(14,'theme-ripple-website','https://botble.com',NULL,NULL),(15,'theme-ripple-contact_email','support@botble.com',NULL,NULL),(16,'theme-ripple-site_description','With experience, we make sure to get every project done very fast and in time with high quality using our Botble CMS https://1.envato.market/LWRBY',NULL,NULL),(17,'theme-ripple-phone','+(123) 345-6789',NULL,NULL),(18,'theme-ripple-address','214 West Arnold St. New York, NY 10002',NULL,NULL),(19,'theme-ripple-cookie_consent_message','Your experience on this site will be improved by allowing cookies ',NULL,NULL),(20,'theme-ripple-cookie_consent_learn_more_url','/cookie-policy',NULL,NULL),(21,'theme-ripple-cookie_consent_learn_more_text','Cookie Policy',NULL,NULL),(22,'theme-ripple-homepage_id','1',NULL,NULL),(23,'theme-ripple-blog_page_id','2',NULL,NULL),(24,'theme-ripple-logo','general/logo.png',NULL,NULL),(25,'theme-ripple-primary_color','#AF0F26',NULL,NULL),(26,'theme-ripple-primary_font','Roboto',NULL,NULL),(27,'theme-ripple-social_links','[[{\"key\":\"social-name\",\"value\":\"Facebook\"},{\"key\":\"social-icon\",\"value\":\"fab fa-facebook\"},{\"key\":\"social-url\",\"value\":\"https:\\/\\/facebook.com\"}],[{\"key\":\"social-name\",\"value\":\"Twitter\"},{\"key\":\"social-icon\",\"value\":\"fab fa-twitter\"},{\"key\":\"social-url\",\"value\":\"https:\\/\\/twitter.com\"}],[{\"key\":\"social-name\",\"value\":\"Youtube\"},{\"key\":\"social-icon\",\"value\":\"fab fa-youtube\"},{\"key\":\"social-url\",\"value\":\"https:\\/\\/youtube.com\"}]]',NULL,NULL);
+INSERT INTO `settings` VALUES (1,'activated_plugins','[\"language\",\"language-advanced\",\"analytics\",\"audit-log\",\"backup\",\"block\",\"blog\",\"captcha\",\"contact\",\"cookie-consent\",\"custom-field\",\"gallery\",\"member\",\"request-log\",\"social-login\",\"translation\"]',NULL,'2026-12-10 05:32:45'),(2,'media_random_hash','48c55c3ec3de9141b58cf7e67f4d8d89',NULL,'2026-12-10 05:32:45'),(3,'api_enabled','0',NULL,'2026-12-10 05:32:45'),(4,'show_admin_bar','1',NULL,'2026-12-10 05:32:45'),(5,'theme','ripple',NULL,'2026-12-10 05:32:45'),(6,'language_hide_default','1',NULL,'2026-12-10 05:32:45'),(7,'language_switcher_display','list',NULL,'2026-12-10 05:32:45'),(8,'language_display','all',NULL,'2026-12-10 05:32:45'),(9,'language_hide_languages','[]',NULL,'2026-12-10 05:32:45'),(10,'theme-ripple-site_title','Búng Gội Verdura Estate - Urban Retreat in Phu Quoc',NULL,'2026-12-10 05:32:46'),(11,'theme-ripple-seo_description','Búng Gội Verdura Estate - Nhà vườn và biệt thự ven suối tại Phú Quốc do Hata Homes phát triển, Blue Ocean Hospitality vận hành.',NULL,'2026-12-10 05:32:46'),(12,'theme-ripple-copyright','©2023 Botble Technologies. All right reserved.',NULL,'2026-12-10 05:32:46'),(13,'theme-ripple-favicon','general/favicon.png',NULL,'2026-12-10 05:32:46'),(14,'theme-ripple-website','https://botble.com',NULL,'2026-12-10 05:32:46'),(15,'theme-ripple-contact_email','support@botble.com',NULL,'2026-12-10 05:32:46'),(16,'theme-ripple-site_description','Búng Gội Verdura Estate - Nhà vườn và biệt thự ven suối tại Phú Quốc do Hata Homes phát triển, Blue Ocean Hospitality vận hành.',NULL,'2026-12-10 05:32:46'),(17,'theme-ripple-phone','+(123) 345-6789',NULL,'2026-12-10 05:32:46'),(18,'theme-ripple-address','214 West Arnold St. New York, NY 10002',NULL,'2026-12-10 05:32:45'),(19,'theme-ripple-cookie_consent_message','Your experience on this site will be improved by allowing cookies',NULL,'2026-12-10 05:32:46'),(20,'theme-ripple-cookie_consent_learn_more_url','/cookie-policy',NULL,'2026-12-10 05:32:46'),(21,'theme-ripple-cookie_consent_learn_more_text','Cookie Policy',NULL,'2026-12-10 05:32:46'),(22,'theme-ripple-homepage_id','1',NULL,'2026-12-10 05:32:46'),(23,'theme-ripple-blog_page_id','2',NULL,'2026-12-10 05:32:46'),(24,'theme-ripple-logo','general/logo.png',NULL,'2026-12-10 05:32:46'),(25,'theme-ripple-primary_color','#AF0F26',NULL,'2026-12-10 05:32:46'),(26,'theme-ripple-primary_font','Roboto',NULL,'2026-12-10 05:32:46'),(27,'theme-ripple-social_links','[[{\"key\":\"social-name\",\"value\":\"Facebook\"},{\"key\":\"social-icon\",\"value\":\"fab fa-facebook\"},{\"key\":\"social-url\",\"value\":\"https:\\/\\/facebook.com\"}],[{\"key\":\"social-name\",\"value\":\"Twitter\"},{\"key\":\"social-icon\",\"value\":\"fab fa-twitter\"},{\"key\":\"social-url\",\"value\":\"https:\\/\\/twitter.com\"}],[{\"key\":\"social-name\",\"value\":\"Youtube\"},{\"key\":\"social-icon\",\"value\":\"fab fa-youtube\"},{\"key\":\"social-url\",\"value\":\"https:\\/\\/youtube.com\"}]]',NULL,'2026-12-10 05:32:46'),(29,'theme-ripple-show_site_name','0',NULL,'2026-12-10 05:32:46'),(30,'theme-ripple-seo_title','Búng Gội Verdura Estate - Urban Retreat in Phu Quoc',NULL,'2026-12-10 05:32:46'),(31,'theme-ripple-seo_og_image','',NULL,'2026-12-10 05:32:46'),(32,'theme-ripple-default_breadcrumb_banner_image','',NULL,'2026-12-10 05:32:46'),(33,'theme-ripple-facebook_chat_enabled','no',NULL,'2026-12-10 05:32:46'),(34,'theme-ripple-facebook_page_id','',NULL,'2026-12-10 05:32:46'),(35,'theme-ripple-facebook_comment_enabled_in_post','no',NULL,'2026-12-10 05:32:46'),(36,'theme-ripple-facebook_app_id','',NULL,'2026-12-10 05:32:46'),(37,'theme-ripple-facebook_admins','[[{\"key\":\"text\",\"value\":null}]]',NULL,'2026-12-10 05:32:46'),(38,'theme-ripple-facebook_comment_enabled_in_gallery','no',NULL,'2026-12-10 05:32:46'),(39,'theme-ripple-number_of_posts_in_a_category','12',NULL,'2026-12-10 05:32:46'),(40,'theme-ripple-number_of_posts_in_a_tag','12',NULL,'2026-12-10 05:32:46'),(41,'theme-ripple-galleries_page_id',NULL,NULL,NULL),(42,'theme-ripple-bg_seo_title','Búng Gội Verdura Estate - Urban Retreat in Phu Quoc',NULL,'2026-12-10 05:32:46'),(43,'theme-ripple-bg_seo_description','Búng Gội Verdura Estate - Nhà vườn và biệt thự ven suối tại Phú Quốc do Hata Homes phát triển, Blue Ocean Hospitality vận hành.',NULL,'2026-12-10 05:32:46'),(44,'theme-ripple-bg_logo_header','',NULL,'2026-12-10 05:32:45'),(45,'theme-ripple-bg_hotline','0867.90.37.04',NULL,'2026-12-10 05:32:45'),(46,'theme-ripple-bg_nav_left','[[{\"key\":\"label\",\"value\":null},{\"key\":\"href\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(47,'theme-ripple-bg_nav_right','[[{\"key\":\"label\",\"value\":null},{\"key\":\"href\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(48,'theme-ripple-bg_hero_image','',NULL,'2026-12-10 05:32:45'),(49,'theme-ripple-bg_hero_image_mobile','',NULL,'2026-12-10 05:32:45'),(50,'theme-ripple-bg_hero_alt','Cổng chào Búng Gội Verdura Estate - Urban Retreat in Phu Quoc',NULL,'2026-12-10 05:32:45'),(51,'theme-ripple-bg_register_image','',NULL,'2026-12-10 05:32:46'),(52,'theme-ripple-bg_register_image_mobile','',NULL,'2026-12-10 05:32:46'),(53,'theme-ripple-bg_register_heading','NHẬN BẢNG GIÁ VÀ GIỎ HÀNG RIÊNG',NULL,'2026-12-10 05:32:46'),(54,'theme-ripple-bg_register_demands','[[{\"key\":\"label\",\"value\":null}]]',NULL,'2026-12-10 05:32:46'),(55,'theme-ripple-bg_register_consent_text','Tôi đồng ý nhận tư vấn và chấp thuận Chính sách bảo mật.',NULL,'2026-12-10 05:32:46'),(56,'theme-ripple-bg_register_btn','NHẬN TÀI LIỆU',NULL,'2026-12-10 05:32:46'),(57,'theme-ripple-bg_retreat_bg','',NULL,'2026-12-10 05:32:46'),(58,'theme-ripple-bg_retreat_bg_mobile','',NULL,'2026-12-10 05:32:46'),(59,'theme-ripple-bg_retreat_title_1','URBAN RETREAT IN PHU QUOC',NULL,'2026-12-10 05:32:46'),(60,'theme-ripple-bg_retreat_title_2','THUNG LŨNG XANH GIỮA LÒNG PHỐ ĐẢO',NULL,'2026-12-10 05:32:46'),(61,'theme-ripple-bg_retreat_subtitle_1','Nhà vườn và biệt thự ven suối do Hata Homes phát triển,',NULL,'2026-12-10 05:32:46'),(62,'theme-ripple-bg_retreat_subtitle_2','Blue Ocean Hospitality vận hành. Đất ở sở hữu lâu dài, sổ hồng từng căn.',NULL,'2026-12-10 05:32:46'),(63,'theme-ripple-bg_retreat_c1_label','BIỆT THỰ FULL NỘI THẤT',NULL,'2026-12-10 05:32:46'),(64,'theme-ripple-bg_retreat_c1_num','60',NULL,'2026-12-10 05:32:46'),(65,'theme-ripple-bg_retreat_c1_unit_top','TRIỆU',NULL,'2026-12-10 05:32:46'),(66,'theme-ripple-bg_retreat_c1_unit_bot','M²',NULL,'2026-12-10 05:32:46'),(67,'theme-ripple-bg_retreat_c2_label_1','BÀN GIAO',NULL,'2026-12-10 05:32:46'),(68,'theme-ripple-bg_retreat_c2_val_1','2027',NULL,'2026-12-10 05:32:46'),(69,'theme-ripple-bg_retreat_c2_label_2','VẬN HÀNH',NULL,'2026-12-10 05:32:46'),(70,'theme-ripple-bg_retreat_c2_val_2','2028',NULL,'2026-12-10 05:32:46'),(71,'theme-ripple-bg_retreat_c3_label','DÒNG TIỀN CAM KẾT',NULL,'2026-12-10 05:32:46'),(72,'theme-ripple-bg_retreat_c3_prefix','TRÊN',NULL,'2026-12-10 05:32:46'),(73,'theme-ripple-bg_retreat_c3_num','400',NULL,'2026-12-10 05:32:46'),(74,'theme-ripple-bg_retreat_c3_unit_top','TRIỆU',NULL,'2026-12-10 05:32:46'),(75,'theme-ripple-bg_retreat_c3_unit_bot','THÁNG',NULL,'2026-12-10 05:32:46'),(76,'theme-ripple-bg_retreat_c3_note','Dòng tiền cam kết theo chương trình cho thuê vận hành của chủ đầu tư, đã bao gồm các loại thuế, phí.',NULL,'2026-12-10 05:32:46'),(77,'theme-ripple-bg_retreat_p1_logo','',NULL,'2026-12-10 05:32:46'),(78,'theme-ripple-bg_retreat_p1_text','NHÀ PHÁT TRIỂN\nBẤT ĐỘNG SẢN BOUTIQUE\nHÀNG ĐẦU PHÚ QUỐC',NULL,'2026-12-10 05:32:46'),(79,'theme-ripple-bg_retreat_p2_logo','',NULL,'2026-12-10 05:32:46'),(80,'theme-ripple-bg_retreat_p2_text','ĐƠN VỊ VẬN HÀNH\nCÁ NHÂN HÓA\nHƠN 10 DỰ ÁN Ở PHÚ QUỐC',NULL,'2026-12-10 05:32:46'),(81,'theme-ripple-bg_retreat_award_bg','',NULL,'2026-12-10 05:32:46'),(82,'theme-ripple-bg_retreat_award_bg_mobile','',NULL,'2026-12-10 05:32:46'),(83,'theme-ripple-bg_retreat_award_title','DOT PROPERTY\nAWARDS',NULL,'2026-12-10 05:32:46'),(84,'theme-ripple-bg_retreat_award_year','2025',NULL,'2026-12-10 05:32:46'),(85,'theme-ripple-bg_retreat_award_desc','DỰ ÁN KIẾN TẠO\nLỐI SỐNG ĐÔ THỊ\nHƯỚNG ĐẾN SỨC KHỎE\nTỐT NHẤT ĐÔNG NAM Á',NULL,'2026-12-10 05:32:46'),(86,'theme-ripple-bg_retreat_cta_text','NHẬN TÀI LIỆU DỰ ÁN',NULL,'2026-12-10 05:32:46'),(87,'theme-ripple-bg_retreat_cta_url','#dang-ky-nhan-thong-tin',NULL,'2026-12-10 05:32:46'),(88,'theme-ripple-bg_overview_title_1','ĐỦ RIÊNG ĐỂ CHẬM LẠI',NULL,'2026-12-10 05:32:45'),(89,'theme-ripple-bg_overview_title_2','ĐỦ GẦN ĐỂ SỐNG TRỌN',NULL,'2026-12-10 05:32:45'),(90,'theme-ripple-bg_overview_desc','Búng Gội Verdura Estate là phát triển bởi Hata Homes và vận hành bởi Blue Ocean Hospitality gồm biệt thự và nhà vườn liền kề tại Phú Quốc. Tiên phong mô hình Urban Retreat – đô thị nghỉ dưỡng sinh thái đầu tiên tại Phú Quốc với núi bao quanh, suối chảy qua, biển gần kề. Một nơi đủ riêng để chậm lại nhưng vẫn đủ kết nối để sống, làm việc và tận hưởng theo nhịp riêng.',NULL,'2026-12-10 05:32:45'),(91,'theme-ripple-bg_overview_stats','[[{\"key\":\"value\",\"value\":null},{\"key\":\"label\",\"value\":null},{\"key\":\"counter_target\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(92,'theme-ripple-bg_overview_image','',NULL,'2026-12-10 05:32:45'),(93,'theme-ripple-bg_overview_image_mobile','',NULL,'2026-12-10 05:32:45'),(94,'theme-ripple-bg_ov_dev_label','Đơn vị phát triển',NULL,'2026-12-10 05:32:45'),(95,'theme-ripple-bg_ov_dev_val','Hata Homes (thành viên Hata Corp)',NULL,'2026-12-10 05:32:45'),(96,'theme-ripple-bg_ov_op_label','Vận hành',NULL,'2026-12-10 05:32:45'),(97,'theme-ripple-bg_ov_op_val','Blue Ocean Hospitality',NULL,'2026-12-10 05:32:45'),(98,'theme-ripple-bg_ov_loc_label','Vị trí',NULL,'2026-12-10 05:32:45'),(99,'theme-ripple-bg_ov_loc_val','Mặt đường Búng Gội, xã Cửa Dương, đặc khu Phú Quốc',NULL,'2026-12-10 05:32:45'),(100,'theme-ripple-bg_ov_scale_label','Quy mô',NULL,'2026-12-10 05:32:45'),(101,'theme-ripple-bg_ov_scale_num','4,5',NULL,'2026-12-10 05:32:45'),(102,'theme-ripple-bg_ov_scale_unit','ha',NULL,'2026-12-10 05:32:45'),(103,'theme-ripple-bg_ov_amen_label','Tiện ích',NULL,'2026-12-10 05:32:45'),(104,'theme-ripple-bg_ov_amen_num','8.000',NULL,'2026-12-10 05:32:45'),(105,'theme-ripple-bg_ov_amen_unit','m²',NULL,'2026-12-10 05:32:45'),(106,'theme-ripple-bg_ov_total_label','Tổng số căn',NULL,'2026-12-10 05:32:45'),(107,'theme-ripple-bg_ov_total_num','150',NULL,'2026-12-10 05:32:45'),(108,'theme-ripple-bg_ov_total_unit','căn',NULL,'2026-12-10 05:32:45'),(109,'theme-ripple-bg_ov_prod_label','Sản phẩm',NULL,'2026-12-10 05:32:45'),(110,'theme-ripple-bg_ov_prod1_num','116',NULL,'2026-12-10 05:32:45'),(111,'theme-ripple-bg_ov_prod1_name','nhà vườn liền kề',NULL,'2026-12-10 05:32:45'),(112,'theme-ripple-bg_ov_prod1_area','(91-120m²)',NULL,'2026-12-10 05:32:45'),(113,'theme-ripple-bg_ov_prod2_num','34',NULL,'2026-12-10 05:32:45'),(114,'theme-ripple-bg_ov_prod2_name','biệt thự',NULL,'2026-12-10 05:32:45'),(115,'theme-ripple-bg_ov_prod2_area','(172-184m²)',NULL,'2026-12-10 05:32:45'),(116,'theme-ripple-bg_ov_legal_label','Pháp lý',NULL,'2026-12-10 05:32:45'),(117,'theme-ripple-bg_ov_legal_val','Đất ở sở hữu lâu dài, sổ hồng từng căn',NULL,'2026-12-10 05:32:45'),(118,'theme-ripple-bg_ov_prog_label','Tiến độ',NULL,'2026-12-10 05:32:45'),(119,'theme-ripple-bg_ov_prog_val','Bàn giao 2027 - vận hành 2028',NULL,'2026-12-10 05:32:45'),(120,'theme-ripple-bg_ov_handover_label','Tiêu chuẩn bàn giao',NULL,'2026-12-10 05:32:45'),(121,'theme-ripple-bg_ov_handover_val','Xây thô, hoàn thiện mặt ngoài và sân vườn; nhà vườn và biệt thự đều được chọn thêm Gói Cơ bản hoặc Gói Full nội thất vận hành.',NULL,'2026-12-10 05:32:45'),(122,'theme-ripple-bg_overview_cta_text','TÌM HIỂU THÊM',NULL,'2026-12-10 05:32:45'),(123,'theme-ripple-bg_overview_cta_url','#vi-tri',NULL,'2026-12-10 05:32:45'),(124,'theme-ripple-bg_location_title_1','GIAO ĐIỂM TRUNG TÂM',NULL,'2026-12-10 05:32:45'),(125,'theme-ripple-bg_location_title_2','DƯ ĐỊA CAO TẠI PHÚ QUỐC',NULL,'2026-12-10 05:32:45'),(126,'theme-ripple-bg_location_tagline','VEN SUỐI - KỀ RỪNG - CẬN BIỂN - LIỀN PHỐ',NULL,'2026-12-10 05:32:45'),(127,'theme-ripple-bg_location_p1','Tọa lạc tại giao điểm hai trục xuyên đảo ĐT45 – ĐT973, Búng Gội Verdura Estate nối trung tâm đô thị Dương Đông với Ông Lang – Cửa Cạn, không gian phát triển mới phía Bắc đảo, đồng thời hướng ra bờ biển phía Tây. Một bên là thương mại, dịch vụ, tiện ích đô thị quanh năm; một bên là du lịch, sinh thái và các chức năng đô thị mới.',NULL,'2026-12-10 05:32:45'),(128,'theme-ripple-bg_location_p2','Giữa hai vùng phát triển ấy, dự án giữ trọn cảnh quan nhiều lớp nguyên bản: 5 ngọn núi bao quanh, dòng suối tự nhiên chảy qua, cây xanh và mặt nước hiện diện ngay trong không gian sống. Hạ tầng có thể mở rộng theo thời gian, nhưng địa thế thung lũng tự nhiên thì không thể tái tạo.',NULL,'2026-12-10 05:32:45'),(129,'theme-ripple-bg_location_times','[[{\"key\":\"number\",\"value\":null},{\"key\":\"unit\",\"value\":null},{\"key\":\"destinations\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(130,'theme-ripple-bg_location_map','',NULL,'2026-12-10 05:32:45'),(131,'theme-ripple-bg_location_map_mobile','',NULL,'2026-12-10 05:32:45'),(132,'theme-ripple-bg_products_title_1','6 DÒNG SẢN PHẨM',NULL,'2026-12-10 05:32:46'),(133,'theme-ripple-bg_products_title_2','1 NHỊP SỐNG GIAO HOÀ VỚI THIÊN NHIÊN',NULL,'2026-12-10 05:32:46'),(134,'theme-ripple-bg_products_desc','6 dòng sản phẩm nhà vườn và biệt thự cho những nhu cầu sống và nghỉ dưỡng khác nhau. Thiết kế sân vườn, ban công rộng cùng khoảng lùi trước – sau hợp lý giúp đưa trọn ánh sáng tự nhiên, gió trời và mảng xanh vào từng không gian, nhưng vẫn đảm bảo sự riêng tư tuyệt đối cho gia chủ.',NULL,'2026-12-10 05:32:46'),(135,'theme-ripple-bg_products_row1_count','3',NULL,'2026-12-10 05:32:46'),(136,'theme-ripple-bg_products_items','[[{\"key\":\"tab\",\"value\":\"WILLOW VILLA SIGNATURE\"},{\"key\":\"title\",\"value\":\"Biệt thự đơn lập ven suối\"},{\"key\":\"specs\",\"value\":\"Số lượng | 05 cặp căn\\nĐặc điểm | 100% ban công sau đón bình minh – ban công trước đón hoàng hôn\\nVị trí ven suối – tựa núi Bà Tân\\nThiết kế cho phép đập thông\"},{\"key\":\"exterior\",\"value\":\"san-pham/willow-villa-signature-exterior.webp\"},{\"key\":\"interior1\",\"value\":\"san-pham/willow-villa-signature-interior-1.webp\"},{\"key\":\"interior2\",\"value\":\"san-pham/willow-villa-signature-interior-2.webp\"},{\"key\":\"fp1\",\"value\":\"san-pham/willow-villa-signature-tang-1.webp\"},{\"key\":\"fp2\",\"value\":\"san-pham/willow-villa-signature-tang-2.webp\"},{\"key\":\"fp3\",\"value\":\"san-pham/willow-villa-signature-tang-3.webp\"}],[{\"key\":\"tab\",\"value\":\"WILLOW VILLA\"},{\"key\":\"title\",\"value\":\"Biệt thự ven suối\"},{\"key\":\"specs\",\"value\":\"Số lượng | 28 căn\\nSố tầng | 03 tầng\\nSố phòng ngủ | 03 phòng ngủ\\nBể bơi | 01 bể bơi / bể sục\\nDiện tích đất | 141 – 237 m²\\nTổng sàn xây dựng | 198 – 243 m²\\nKhoảng lùi sân vườn trước | 5.7 m\\nKhoảng lùi sân vườn sau | 2.3 m\\nMật độ xây dựng theo thiết kế | 50%\"},{\"key\":\"exterior\",\"value\":\"san-pham/willow-villa-exterior.webp\"},{\"key\":\"interior1\",\"value\":\"san-pham/willow-villa-interior-1.webp\"},{\"key\":\"interior2\",\"value\":\"san-pham/willow-villa-interior-2.webp\"},{\"key\":\"fp1\",\"value\":\"san-pham/willow-villa-tang-1.webp\"},{\"key\":\"fp2\",\"value\":\"san-pham/willow-villa-tang-2.webp\"},{\"key\":\"fp3\",\"value\":\"san-pham/willow-villa-tang-3.webp\"}],[{\"key\":\"tab\",\"value\":\"PINE TOWN VILLA\"},{\"key\":\"title\",\"value\":\"Biệt thự nhà vườn\"},{\"key\":\"specs\",\"value\":\"Số lượng | 06 căn\\nSố tầng | 02 tầng\\nSố phòng ngủ | 03 phòng ngủ\\nBể bơi | 01 bể bơi\\nDiện tích đất | 165 – 260 m²\\nTổng sàn xây dựng | 185 m²\\nKhoảng lùi sân vườn trước | 4 – 7 m\\nKhoảng lùi sân vườn sau | 3 – 5 m\\nMật độ xây dựng theo thiết kế | 48% – 53%\"},{\"key\":\"exterior\",\"value\":\"san-pham/pine-town-villa-exterior.webp\"},{\"key\":\"interior1\",\"value\":\"san-pham/pine-town-villa-interior-1.webp\"},{\"key\":\"interior2\",\"value\":\"san-pham/pine-town-villa-interior-2.webp\"},{\"key\":\"fp1\",\"value\":\"san-pham/pine-town-villa-tang-1.webp\"},{\"key\":\"fp2\",\"value\":\"san-pham/pine-town-villa-tang-2.webp\"},{\"key\":\"fp3\",\"value\":\"\"}],[{\"key\":\"tab\",\"value\":\"PINE TOWNHOUSE\"},{\"key\":\"title\",\"value\":\"Nhà vườn liền kề 7m\"},{\"key\":\"specs\",\"value\":\"Số lượng | 40 căn\\nSố tầng | 03 tầng\\nSố phòng ngủ | 02 phòng ngủ\\nDiện tích đất | 91 – 144 m²\\nTổng sàn xây dựng | 178 m²\\nKhoảng lùi sân vườn trước | 2.4 – 6 m\\nKhoảng lùi sân vườn sau | 1 – 3 m\\nMật độ xây dựng theo thiết kế | 60%\"},{\"key\":\"exterior\",\"value\":\"san-pham/pine-townhouse-exterior.webp\"},{\"key\":\"interior1\",\"value\":\"san-pham/pine-townhouse-interior-1.webp\"},{\"key\":\"interior2\",\"value\":\"san-pham/pine-townhouse-interior-2.webp\"},{\"key\":\"fp1\",\"value\":\"san-pham/pine-townhouse-tang-1.webp\"},{\"key\":\"fp2\",\"value\":\"san-pham/pine-townhouse-tang-2.webp\"},{\"key\":\"fp3\",\"value\":\"san-pham/pine-townhouse-tang-3.webp\"}],[{\"key\":\"tab\",\"value\":\"FERN TOWNHOUSE\"},{\"key\":\"title\",\"value\":\"Nhà vườn liền kề 6m\"},{\"key\":\"specs\",\"value\":\"Số lượng | 15 căn\\nSố tầng | 03 tầng\\nSố phòng ngủ | 02 phòng ngủ\\nDiện tích đất | 113 – 181 m²\\nTổng sàn xây dựng | 173 – 178 m²\\nKhoảng lùi sân vườn trước | 5 – 6 m\\nKhoảng lùi sân vườn sau | 2 m\\nMật độ xây dựng theo thiết kế | 40%\"},{\"key\":\"exterior\",\"value\":\"san-pham/fern-townhouse-3t-exterior.webp\"},{\"key\":\"interior1\",\"value\":\"san-pham/fern-townhouse-3t-interior-1.webp\"},{\"key\":\"interior2\",\"value\":\"san-pham/fern-townhouse-3t-interior-2.webp\"},{\"key\":\"fp1\",\"value\":\"san-pham/fern-townhouse-3t-tang-1.webp\"},{\"key\":\"fp2\",\"value\":\"san-pham/fern-townhouse-3t-tang-2.webp\"},{\"key\":\"fp3\",\"value\":\"san-pham/fern-townhouse-3t-tang-3.webp\"}],[{\"key\":\"tab\",\"value\":\"FERN TOWNHOUSE*\"},{\"key\":\"title\",\"value\":\"Nhà vườn liền kề mặt tiền 6m\"},{\"key\":\"specs\",\"value\":\"Số lượng | 09 căn\\nSố tầng | 02 tầng\\nSố phòng ngủ | 02 phòng ngủ\\nDiện tích đất | 102 – 130 m²\\nTổng sàn xây dựng | 133 m²\\nKhoảng lùi sân vườn trước | 4 m\\nKhoảng lùi sân vườn sau | 0.3 m\\nMật độ xây dựng theo thiết kế | 66%\"},{\"key\":\"exterior\",\"value\":\"san-pham/fern-townhouse-exterior.webp\"},{\"key\":\"interior1\",\"value\":\"san-pham/fern-townhouse-interior-1.webp\"},{\"key\":\"interior2\",\"value\":\"san-pham/fern-townhouse-interior-2.webp\"},{\"key\":\"fp1\",\"value\":\"san-pham/fern-townhouse-tang-1.webp\"},{\"key\":\"fp2\",\"value\":\"san-pham/fern-townhouse-tang-2.webp\"},{\"key\":\"fp3\",\"value\":\"\"}],[{\"key\":\"tab\",\"value\":\"MINT TOWNHOUSE\"},{\"key\":\"title\",\"value\":\"Nhà vườn liền kề 5m\"},{\"key\":\"specs\",\"value\":\"Số lượng | 45 căn\\nSố tầng | 03 tầng\\nSố phòng ngủ | 03 phòng ngủ\\nDiện tích đất | 100 m²\\nTổng sàn xây dựng | 184 – 187 m²\\nKhoảng lùi sân vườn trước | 5 m\\nKhoảng lùi sân vườn sau | 2 m\\nMật độ xây dựng theo thiết kế | 64%\"},{\"key\":\"exterior\",\"value\":\"san-pham/mint-townhouse-exterior.webp\"},{\"key\":\"interior1\",\"value\":\"san-pham/mint-townhouse-interior-1.webp\"},{\"key\":\"interior2\",\"value\":\"san-pham/mint-townhouse-interior-2.webp\"},{\"key\":\"fp1\",\"value\":\"san-pham/mint-townhouse-tang-1.webp\"},{\"key\":\"fp2\",\"value\":\"san-pham/mint-townhouse-tang-2.webp\"},{\"key\":\"fp3\",\"value\":\"san-pham/mint-townhouse-tang-3.webp\"}]]',NULL,'2026-12-10 05:32:46'),(137,'theme-ripple-bg_masterplan_title','MẶT BẰNG TỔNG THỂ',NULL,'2026-12-10 05:32:45'),(138,'theme-ripple-bg_masterplan_image','',NULL,'2026-12-10 05:32:45'),(139,'theme-ripple-bg_masterplan_image_mobile','',NULL,'2026-12-10 05:32:45'),(140,'theme-ripple-bg_masterplan_cta_text','XEM CHI TIẾT TỔNG MẶT BẰNG',NULL,'2026-12-10 05:32:45'),(141,'theme-ripple-bg_living_bg','',NULL,'2026-12-10 05:32:45'),(142,'theme-ripple-bg_living_bg_mobile','',NULL,'2026-12-10 05:32:45'),(143,'theme-ripple-bg_living_title_1','KHÔNG GIAN SỐNG',NULL,'2026-12-10 05:32:45'),(144,'theme-ripple-bg_living_title_2','GẮN KẾT THIÊN NHIÊN',NULL,'2026-12-10 05:32:45'),(145,'theme-ripple-bg_living_desc','Lấy cảm hứng từ triết lý Biophilic Design, mỗi không gian tại Búng Gội Verdura Estate đều đón trọn ánh sáng tự nhiên, mở tầm nhìn ra cảnh quan và đưa khoảng xanh vào đời sống thường ngày. Bố trí tiện nghi, dễ sử dụng, để gia chủ và du khách thảnh thơi nghỉ ngơi, làm việc và tận hưởng nhịp sống riêng giữa thiên nhiên Phú Quốc.',NULL,'2026-12-10 05:32:45'),(146,'theme-ripple-bg_living_pkg_title','3 GÓI BÀN GIAO',NULL,'2026-12-10 05:32:45'),(147,'theme-ripple-bg_living_packages','[[{\"key\":\"title\",\"value\":null},{\"key\":\"description\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(148,'theme-ripple-bg_living_bento_top','',NULL,'2026-12-10 05:32:45'),(149,'theme-ripple-bg_living_bento_sub1','',NULL,'2026-12-10 05:32:45'),(150,'theme-ripple-bg_living_bento_sub2','',NULL,'2026-12-10 05:32:45'),(151,'theme-ripple-bg_living_bento_tall','',NULL,'2026-12-10 05:32:45'),(152,'theme-ripple-bg_amenities_title_1','8.000M² TIỆN ÍCH',NULL,'2026-12-10 05:32:45'),(153,'theme-ripple-bg_amenities_title_2','BẮT ĐẦU TỪ NHU CẦU SỐNG',NULL,'2026-12-10 05:32:45'),(154,'theme-ripple-bg_amenities_desc','Sống gần thiên nhiên không có nghĩa phải rời xa những tiện nghi quen thuộc. Tại Búng Gội Verdura Estate, mọi tiện ích đều gắn với đời sống hằng ngày: chậm lại khi cần, nhưng vẫn giữ được nhịp sống của riêng mình.',NULL,'2026-12-10 05:32:45'),(155,'theme-ripple-bg_amenities_tab_1','SỐNG KHOẺ',NULL,'2026-12-10 05:32:45'),(156,'theme-ripple-bg_amenities_items_1','[[{\"key\":\"title\",\"value\":null},{\"key\":\"img\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(157,'theme-ripple-bg_amenities_tab_2','SỐNG CÙNG THIÊN NHIÊN',NULL,'2026-12-10 05:32:45'),(158,'theme-ripple-bg_amenities_items_2','[[{\"key\":\"title\",\"value\":null},{\"key\":\"img\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(159,'theme-ripple-bg_amenities_tab_3','SỐNG KẾT NỐI',NULL,'2026-12-10 05:32:45'),(160,'theme-ripple-bg_amenities_items_3','[[{\"key\":\"title\",\"value\":null},{\"key\":\"img\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(161,'theme-ripple-bg_amenities_tab_4','ẨM THỰC VÀ TIỆN ÍCH NGÀY',NULL,'2026-12-10 05:32:45'),(162,'theme-ripple-bg_amenities_items_4','[[{\"key\":\"title\",\"value\":null},{\"key\":\"img\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(163,'theme-ripple-bg_operation_title','VẬN HÀNH LƯU TRÚ DÀI NGÀY',NULL,'2026-12-10 05:32:45'),(164,'theme-ripple-bg_operation_intro','Từ năm 2028, dự án được định hướng vận hành theo mô hình lưu trú\ndài ngày (14 ngày - 3 tháng), do Blue Ocean Hospitality quản lý vận hành.',NULL,'2026-12-10 05:32:45'),(165,'theme-ripple-bg_operation_cf_label','DÒNG TIỀN CAM KẾT TRÊN',NULL,'2026-12-10 05:32:45'),(166,'theme-ripple-bg_operation_cf_num','400',NULL,'2026-12-10 05:32:45'),(167,'theme-ripple-bg_operation_cf_unit_top','TRIỆU',NULL,'2026-12-10 05:32:45'),(168,'theme-ripple-bg_operation_cf_unit_bot','THÁNG',NULL,'2026-12-10 05:32:45'),(169,'theme-ripple-bg_operation_tenants_title','TỆP KHÁCH THUÊ',NULL,'2026-12-10 05:32:45'),(170,'theme-ripple-bg_operation_tenants_items','[[{\"key\":\"text\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(171,'theme-ripple-bg_operation_asset_heading','GIẢI PHÁP TÀI SẢN',NULL,'2026-12-10 05:32:45'),(172,'theme-ripple-bg_operation_asset_cols','[[{\"key\":\"title\",\"value\":null},{\"key\":\"content\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(173,'theme-ripple-bg_policy_title_1','BIỆT THỰ FULL NỘI THẤT 60 TRIỆU/M²',NULL,'2026-12-10 05:32:46'),(174,'theme-ripple-bg_policy_title_2','SỞ HỮU LÂU DÀI - SỔ HỒNG TỪNG CĂN',NULL,'2026-12-10 05:32:46'),(175,'theme-ripple-bg_policy_date','Chính sách áp dụng từ 15/11/2026 đến 15/01/2027',NULL,'2026-12-10 05:32:46'),(176,'theme-ripple-bg_policy_c1_label','Ưu đãi đến',NULL,'2026-12-10 05:32:46'),(177,'theme-ripple-bg_policy_c1_val','25%',NULL,'2026-12-10 05:32:46'),(178,'theme-ripple-bg_policy_c2_label','Tặng gói nội thất đến',NULL,'2026-12-10 05:32:46'),(179,'theme-ripple-bg_policy_c2_val','500 TRIỆU',NULL,'2026-12-10 05:32:46'),(180,'theme-ripple-bg_policy_c3_label','Hỗ trợ lãi suất',NULL,'2026-12-10 05:32:46'),(181,'theme-ripple-bg_policy_c3_val','0%',NULL,'2026-12-10 05:32:46'),(182,'theme-ripple-bg_policy_c3_suffix','trong',NULL,'2026-12-10 05:32:46'),(183,'theme-ripple-bg_policy_c3_suffix_bold','12 tháng',NULL,'2026-12-10 05:32:46'),(184,'theme-ripple-bg_policy_plans_heading','PHƯƠNG THỨC THANH TOÁN',NULL,'2026-12-10 05:32:46'),(185,'theme-ripple-bg_policy_std_plans','[[{\"key\":\"name\",\"value\":null},{\"key\":\"badge\",\"value\":null},{\"key\":\"milestones\",\"value\":null}]]',NULL,'2026-12-10 05:32:46'),(186,'theme-ripple-bg_policy_p4_name','THANH TOÁN SỚM',NULL,'2026-12-10 05:32:46'),(187,'theme-ripple-bg_policy_p4_badge','95%',NULL,'2026-12-10 05:32:46'),(188,'theme-ripple-bg_policy_p4_sub','(BIỆT THỰ)',NULL,'2026-12-10 05:32:46'),(189,'theme-ripple-bg_policy_p4_ribbon_label','Chiết khấu',NULL,'2026-12-10 05:32:46'),(190,'theme-ripple-bg_policy_p4_ribbon_val','25%',NULL,'2026-12-10 05:32:46'),(191,'theme-ripple-bg_policy_p4_or_top','HOẶC',NULL,'2026-12-10 05:32:46'),(192,'theme-ripple-bg_policy_p4_or_bot','CHỌN GÓI ĐẶC QUYỀN',NULL,'2026-12-10 05:32:46'),(193,'theme-ripple-bg_policy_p4_perks','Tặng gói / full nội thất\nNhận trước / 5 năm tiền thuê\n15 đêm / nghỉ/ năm',NULL,'2026-12-10 05:32:46'),(194,'theme-ripple-bg_policy_bank_title','NGÂN HÀNG ĐỐI TÁC',NULL,'2026-12-10 05:32:46'),(195,'theme-ripple-bg_policy_bank_logo','',NULL,'2026-12-10 05:32:46'),(196,'theme-ripple-bg_policy_bank_c1_top','Hỗ trợ vay',NULL,'2026-12-10 05:32:45'),(197,'theme-ripple-bg_policy_bank_c1_val','25%',NULL,'2026-12-10 05:32:45'),(198,'theme-ripple-bg_policy_bank_c1_bot','khi nhận nhà',NULL,'2026-12-10 05:32:45'),(199,'theme-ripple-bg_policy_bank_c2_r1_label','Lãi suất ưu đãi',NULL,'2026-12-10 05:32:45'),(200,'theme-ripple-bg_policy_bank_c2_r1_val','0%',NULL,'2026-12-10 05:32:45'),(201,'theme-ripple-bg_policy_bank_c2_r2_label','trong',NULL,'2026-12-10 05:32:46'),(202,'theme-ripple-bg_policy_bank_c2_r2_val','12 THÁNG',NULL,'2026-12-10 05:32:46'),(203,'theme-ripple-bg_policy_bank_c3_top','Chiết khấu',NULL,'2026-12-10 05:32:46'),(204,'theme-ripple-bg_policy_bank_c3_val','3%',NULL,'2026-12-10 05:32:46'),(205,'theme-ripple-bg_policy_bank_c3_bot','cho khách hàng không vay',NULL,'2026-12-10 05:32:46'),(206,'theme-ripple-bg_policy_gift_title','QUÀ TẶNG HOÀN THIỆN NỘI THẤT',NULL,'2026-12-10 05:32:46'),(207,'theme-ripple-bg_policy_gift1_val','500 TRIỆU',NULL,'2026-12-10 05:32:46'),(208,'theme-ripple-bg_policy_gift1_label','Biệt thự',NULL,'2026-12-10 05:32:46'),(209,'theme-ripple-bg_policy_gift1_note','(không áp dụng đồng thời nếu biệt thự đã\nchọn gói ưu đãi tặng Full nội thất)',NULL,'2026-12-10 05:32:46'),(210,'theme-ripple-bg_policy_gift2_val','300 TRIỆU',NULL,'2026-12-10 05:32:46'),(211,'theme-ripple-bg_policy_gift2_label','Nhà vườn',NULL,'2026-12-10 05:32:46'),(212,'theme-ripple-bg_policy_cta_text','NHẬN PHIẾU TÍNH DÒNG TIỀN',NULL,'2026-12-10 05:32:46'),(213,'theme-ripple-bg_policy_cta_url','#dang-ky-nhan-thong-tin',NULL,'2026-12-10 05:32:46'),(214,'theme-ripple-bg_dev_kicker','KIẾN TẠO BỞI',NULL,'2026-12-10 05:32:45'),(215,'theme-ripple-bg_dev_logo','',NULL,'2026-12-10 05:32:45'),(216,'theme-ripple-bg_dev_tagline','NHÀ PHÁT TRIỂN BĐS BOUTIQUE HÀNG ĐẦU PHÚ QUỐC',NULL,'2026-12-10 05:32:45'),(217,'theme-ripple-bg_dev_desc','Thương hiệu phát triển bất động sản Boutique thuộc hệ sinh thái Hata Corp với gần 2 thập kỷ kinh nghiệm tại Phú Quốc. Kết nối phát triển dự án với năng lực xây dựng và vận hành dịch vụ để tạo ra tài sản tối ưu cho khách hàng.',NULL,'2026-12-10 05:32:45'),(218,'theme-ripple-bg_dev_brands_row1','[[{\"key\":\"name\",\"value\":null},{\"key\":\"logo\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(219,'theme-ripple-bg_dev_brands_row2','[[{\"key\":\"name\",\"value\":null},{\"key\":\"logo\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(220,'theme-ripple-bg_dev_awards_title','03 GIẢI THƯỞNG TIÊU BIỂU',NULL,'2026-12-10 05:32:45'),(221,'theme-ripple-bg_dev_awards','[[{\"key\":\"text\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(222,'theme-ripple-bg_dev_projects_title','CHUỖI DỰ ÁN ĐANG VẬN HÀNH THỰC TẾ TẠI BÃI TRƯỜNG',NULL,'2026-12-10 05:32:45'),(223,'theme-ripple-bg_dev_projects','[[{\"key\":\"name\",\"value\":null},{\"key\":\"image\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(224,'theme-ripple-bg_dev_eco_title','HỆ SINH THÁI KÍN',NULL,'2026-12-10 05:32:45'),(225,'theme-ripple-bg_dev_eco_cols','[[{\"key\":\"role\",\"value\":null},{\"key\":\"brand\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(226,'theme-ripple-bg_dev_bo_title','BLUE OCEAN HOSPITALITY',NULL,'2026-12-10 05:32:45'),(227,'theme-ripple-bg_dev_bo_desc','Đơn vị quản lý, vận hành nghỉ dưỡng, ẩm thực và giải trí, mang chuẩn mực mới cho trải nghiệm du lịch cao cấp.',NULL,'2026-12-10 05:32:45'),(228,'theme-ripple-bg_dev_rate_1_label','TỶ LỆ LẤP ĐẦY',NULL,'2026-12-10 05:32:45'),(229,'theme-ripple-bg_dev_rate_1_val','90%',NULL,'2026-12-10 05:32:45'),(230,'theme-ripple-bg_dev_rate_2_val','4,8/5',NULL,'2026-12-10 05:32:45'),(231,'theme-ripple-bg_dev_rate_3_val','4,9/5',NULL,'2026-12-10 05:32:45'),(232,'theme-ripple-bg_dev_rate_4_val','9/10',NULL,'2026-12-10 05:32:45'),(233,'theme-ripple-bg_footer_bg','',NULL,'2026-12-10 05:32:45'),(234,'theme-ripple-bg_footer_bg_mobile','',NULL,'2026-12-10 05:32:45'),(235,'theme-ripple-bg_logo_footer','',NULL,'2026-12-10 05:32:45'),(236,'theme-ripple-bg_footer_brand','BÚNG GỘI VERDURA ESTATE',NULL,'2026-12-10 05:32:45'),(237,'theme-ripple-bg_footer_dev','Hata Homes (thành viên Hata Corp)',NULL,'2026-12-10 05:32:45'),(238,'theme-ripple-bg_footer_addr','Mặt đường Búng Gội, xã Cửa Dương, đặc khu Phú Quốc',NULL,'2026-12-10 05:32:45'),(239,'theme-ripple-bg_footer_gallery_heading','Sales Gallery:',NULL,'2026-12-10 05:32:45'),(240,'theme-ripple-bg_footer_galleries','[[{\"key\":\"title\",\"value\":null},{\"key\":\"address\",\"value\":null}]]',NULL,'2026-12-10 05:32:45'),(241,'theme-ripple-bg_footer_cta_text','ĐẶT LỊCH HẸN',NULL,'2026-12-10 05:32:45'),(242,'theme-ripple-bg_footer_cta_url','#dang-ky-nhan-thong-tin',NULL,'2026-12-10 05:32:45'),(243,'theme-ripple-bg_social_fb','#',NULL,'2026-12-10 05:32:46'),(244,'theme-ripple-bg_social_yt','#',NULL,'2026-12-10 05:32:46'),(245,'theme-ripple-bg_social_tt','#',NULL,'2026-12-10 05:32:46'),(246,'theme-ripple-bg_social_zalo','https://zalo.me/0867903704',NULL,'2026-12-10 05:32:46'),(247,'theme-ripple-bg_social_in','#',NULL,'2026-12-10 05:32:46'),(248,'theme-ripple-bg_footer_disclaimer','Hình ảnh phối cảnh mang tính minh họa. Thông tin chính thức theo hợp đồng ký kết giữa chủ đầu tư và khách hàng.',NULL,'2026-12-10 05:32:45'),(249,'theme-ripple-cookie_consent_enable','yes',NULL,'2026-12-10 05:32:46'),(250,'theme-ripple-cookie_consent_style','full-width',NULL,'2026-12-10 05:32:46'),(251,'theme-ripple-cookie_consent_button_text','Allow cookies',NULL,'2026-12-10 05:32:46'),(252,'theme-ripple-cookie_consent_background_color','#000000',NULL,'2026-12-10 05:32:46'),(253,'theme-ripple-cookie_consent_text_color','#FFFFFF',NULL,'2026-12-10 05:32:46'),(254,'theme-ripple-cookie_consent_max_width','1170',NULL,'2026-12-10 05:32:46'),(255,'theme-ripple-bg_masterplan_cta_url','tong-mat-bang-du-an-bung-goi-verdua-estate-phat-trien-boi-hata-homes-thuoc-tap-doan-hata-corp.pdf',NULL,'2026-12-10 05:32:45');
 /*!40000 ALTER TABLE `settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1422,10 +1426,10 @@ DROP TABLE IF EXISTS `slugs`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `slugs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `reference_id` bigint unsigned NOT NULL,
-  `reference_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `prefix` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `reference_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `prefix` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -1451,10 +1455,10 @@ DROP TABLE IF EXISTS `slugs_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `slugs_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `slugs_id` bigint unsigned NOT NULL,
-  `key` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `prefix` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `prefix` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '',
   PRIMARY KEY (`lang_code`,`slugs_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -1477,11 +1481,11 @@ DROP TABLE IF EXISTS `tags`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tags` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `author_id` bigint unsigned NOT NULL,
   `author_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Botble\\ACL\\Models\\User',
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT '',
-  `status` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `status` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'published',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -1506,10 +1510,10 @@ DROP TABLE IF EXISTS `tags_translations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tags_translations` (
-  `lang_code` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lang_code` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `tags_id` bigint unsigned NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` varchar(400) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`lang_code`,`tags_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -1533,10 +1537,10 @@ DROP TABLE IF EXISTS `translations`;
 CREATE TABLE `translations` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `status` int NOT NULL DEFAULT '0',
-  `locale` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `group` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `key` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci,
+  `locale` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `group` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -1562,8 +1566,8 @@ DROP TABLE IF EXISTS `user_meta`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `user_meta` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `key` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `value` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `value` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `user_id` bigint unsigned NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -1590,19 +1594,19 @@ DROP TABLE IF EXISTS `users`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `users` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remember_token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `first_name` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `last_name` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `username` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `first_name` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `last_name` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `username` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `avatar_id` bigint unsigned DEFAULT NULL,
   `super_user` tinyint(1) NOT NULL DEFAULT '0',
   `manage_supers` tinyint(1) NOT NULL DEFAULT '0',
-  `permissions` text COLLATE utf8mb4_unicode_ci,
+  `permissions` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `last_login` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
@@ -1616,7 +1620,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'admin@botble.com',NULL,'$2y$10$X4hVKMUEpFkE1Aa/Wr8yyeTqHSeKyec.GDyiHhU7.0oovoHBQY0Yi',NULL,'2023-07-18 23:22:49','2023-07-18 23:22:49','Super','Admin','botble',NULL,1,1,NULL,NULL),(2,'user@botble.com',NULL,'$2y$10$heZcVuKeexDN5V7EXHuemuZSDFFI3M65fI1kOwsH8P7BwPgfucGLS',NULL,'2023-07-18 23:22:49','2023-07-18 23:22:49','Normal','Admin','admin',NULL,0,0,'{\"users.index\":true,\"users.create\":true,\"users.edit\":true,\"users.destroy\":true,\"roles.index\":true,\"roles.create\":true,\"roles.edit\":true,\"roles.destroy\":true,\"core.system\":true,\"core.manage.license\":true,\"media.index\":true,\"files.index\":true,\"files.create\":true,\"files.edit\":true,\"files.trash\":true,\"files.destroy\":true,\"folders.index\":true,\"folders.create\":true,\"folders.edit\":true,\"folders.trash\":true,\"folders.destroy\":true,\"settings.options\":true,\"settings.email\":true,\"settings.media\":true,\"settings.cronjob\":true,\"api.settings\":true,\"menus.index\":true,\"menus.create\":true,\"menus.edit\":true,\"menus.destroy\":true,\"pages.index\":true,\"pages.create\":true,\"pages.edit\":true,\"pages.destroy\":true,\"plugins.index\":true,\"plugins.edit\":true,\"plugins.remove\":true,\"plugins.marketplace\":true,\"core.appearance\":true,\"theme.index\":true,\"theme.activate\":true,\"theme.remove\":true,\"theme.options\":true,\"theme.custom-css\":true,\"theme.custom-js\":true,\"theme.custom-html\":true,\"widgets.index\":true,\"analytics.general\":true,\"analytics.page\":true,\"analytics.browser\":true,\"analytics.referrer\":true,\"audit-log.index\":true,\"audit-log.destroy\":true,\"backups.index\":true,\"backups.create\":true,\"backups.restore\":true,\"backups.destroy\":true,\"block.index\":true,\"block.create\":true,\"block.edit\":true,\"block.destroy\":true,\"plugins.blog\":true,\"posts.index\":true,\"posts.create\":true,\"posts.edit\":true,\"posts.destroy\":true,\"categories.index\":true,\"categories.create\":true,\"categories.edit\":true,\"categories.destroy\":true,\"tags.index\":true,\"tags.create\":true,\"tags.edit\":true,\"tags.destroy\":true,\"contacts.index\":true,\"contacts.edit\":true,\"contacts.destroy\":true,\"custom-fields.index\":true,\"custom-fields.create\":true,\"custom-fields.edit\":true,\"custom-fields.destroy\":true,\"galleries.index\":true,\"galleries.create\":true,\"galleries.edit\":true,\"galleries.destroy\":true,\"languages.index\":true,\"languages.create\":true,\"languages.edit\":true,\"languages.destroy\":true,\"member.index\":true,\"member.create\":true,\"member.edit\":true,\"member.destroy\":true,\"request-log.index\":true,\"request-log.destroy\":true,\"social-login.settings\":true,\"plugins.translation\":true,\"translations.locales\":true,\"translations.theme-translations\":true,\"translations.index\":true}',NULL);
+INSERT INTO `users` VALUES (1,'admin@botble.com',NULL,'$2y$10$X4hVKMUEpFkE1Aa/Wr8yyeTqHSeKyec.GDyiHhU7.0oovoHBQY0Yi',NULL,'2023-07-18 23:22:49','2023-07-18 23:22:49','Super','Admin','botble',NULL,1,1,NULL,NULL),(2,'user@botble.com',NULL,'$2y$10$heZcVuKeexDN5V7EXHuemuZSDFFI3M65fI1kOwsH8P7BwPgfucGLS','Tv5m4QoB68278p8h5bhpVKwn2ak6jRVzjJBK2DNXvNEFWFcXeOCECqbgHxkg','2023-07-18 23:22:49','2023-07-18 23:22:49','Normal','Admin','admin',NULL,0,0,'{\"users.index\":true,\"users.create\":true,\"users.edit\":true,\"users.destroy\":true,\"roles.index\":true,\"roles.create\":true,\"roles.edit\":true,\"roles.destroy\":true,\"core.system\":true,\"core.manage.license\":true,\"media.index\":true,\"files.index\":true,\"files.create\":true,\"files.edit\":true,\"files.trash\":true,\"files.destroy\":true,\"folders.index\":true,\"folders.create\":true,\"folders.edit\":true,\"folders.trash\":true,\"folders.destroy\":true,\"settings.options\":true,\"settings.email\":true,\"settings.media\":true,\"settings.cronjob\":true,\"api.settings\":true,\"menus.index\":true,\"menus.create\":true,\"menus.edit\":true,\"menus.destroy\":true,\"pages.index\":true,\"pages.create\":true,\"pages.edit\":true,\"pages.destroy\":true,\"plugins.index\":true,\"plugins.edit\":true,\"plugins.remove\":true,\"plugins.marketplace\":true,\"core.appearance\":true,\"theme.index\":true,\"theme.activate\":true,\"theme.remove\":true,\"theme.options\":true,\"theme.custom-css\":true,\"theme.custom-js\":true,\"theme.custom-html\":true,\"widgets.index\":true,\"analytics.general\":true,\"analytics.page\":true,\"analytics.browser\":true,\"analytics.referrer\":true,\"audit-log.index\":true,\"audit-log.destroy\":true,\"backups.index\":true,\"backups.create\":true,\"backups.restore\":true,\"backups.destroy\":true,\"block.index\":true,\"block.create\":true,\"block.edit\":true,\"block.destroy\":true,\"plugins.blog\":true,\"posts.index\":true,\"posts.create\":true,\"posts.edit\":true,\"posts.destroy\":true,\"categories.index\":true,\"categories.create\":true,\"categories.edit\":true,\"categories.destroy\":true,\"tags.index\":true,\"tags.create\":true,\"tags.edit\":true,\"tags.destroy\":true,\"contacts.index\":true,\"contacts.edit\":true,\"contacts.destroy\":true,\"custom-fields.index\":true,\"custom-fields.create\":true,\"custom-fields.edit\":true,\"custom-fields.destroy\":true,\"galleries.index\":true,\"galleries.create\":true,\"galleries.edit\":true,\"galleries.destroy\":true,\"languages.index\":true,\"languages.create\":true,\"languages.edit\":true,\"languages.destroy\":true,\"member.index\":true,\"member.create\":true,\"member.edit\":true,\"member.destroy\":true,\"request-log.index\":true,\"request-log.destroy\":true,\"social-login.settings\":true,\"plugins.translation\":true,\"translations.locales\":true,\"translations.theme-translations\":true,\"translations.index\":true}',NULL);
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1629,11 +1633,11 @@ DROP TABLE IF EXISTS `widgets`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `widgets` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `widget_id` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sidebar_id` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `theme` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `widget_id` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sidebar_id` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `position` tinyint unsigned NOT NULL DEFAULT '0',
-  `data` text COLLATE utf8mb4_unicode_ci,
+  `data` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -1649,6 +1653,10 @@ LOCK TABLES `widgets` WRITE;
 INSERT INTO `widgets` VALUES (1,'RecentPostsWidget','footer_sidebar','ripple',0,'{\"id\":\"RecentPostsWidget\",\"name\":\"Recent Posts\",\"number_display\":5}','2023-07-18 23:22:52','2023-07-18 23:22:52'),(2,'RecentPostsWidget','top_sidebar','ripple',0,'{\"id\":\"RecentPostsWidget\",\"name\":\"Recent Posts\",\"number_display\":5}','2023-07-18 23:22:52','2023-07-18 23:22:52'),(3,'TagsWidget','primary_sidebar','ripple',0,'{\"id\":\"TagsWidget\",\"name\":\"Tags\",\"number_display\":5}','2023-07-18 23:22:52','2023-07-18 23:22:52'),(4,'CustomMenuWidget','primary_sidebar','ripple',1,'{\"id\":\"CustomMenuWidget\",\"name\":\"Categories\",\"menu_id\":\"featured-categories\"}','2023-07-18 23:22:52','2023-07-18 23:22:52'),(5,'CustomMenuWidget','primary_sidebar','ripple',2,'{\"id\":\"CustomMenuWidget\",\"name\":\"Social\",\"menu_id\":\"social\"}','2023-07-18 23:22:52','2023-07-18 23:22:52'),(6,'CustomMenuWidget','footer_sidebar','ripple',1,'{\"id\":\"CustomMenuWidget\",\"name\":\"Favorite Websites\",\"menu_id\":\"favorite-websites\"}','2023-07-18 23:22:52','2023-07-18 23:22:52'),(7,'CustomMenuWidget','footer_sidebar','ripple',2,'{\"id\":\"CustomMenuWidget\",\"name\":\"My Links\",\"menu_id\":\"my-links\"}','2023-07-18 23:22:52','2023-07-18 23:22:52');
 /*!40000 ALTER TABLE `widgets` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'bunggoi-ldp'
+--
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -1659,4 +1667,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-07-19 13:23:01
+-- Dump completed on 2026-12-16 17:53:34
