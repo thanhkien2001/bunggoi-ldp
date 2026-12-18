@@ -41,7 +41,7 @@
                 {{ $line1 }}@if ($line2 !== '')<br>{{ $line2 }}@endif
             </h1>
 
-            <div class="s-thankyou__message font-body fs-body-lg">
+            <div class="s-thankyou__message font-body">
                 @if ($msg1 !== '')
                     <p>{{ $msg1 }}</p>
                 @endif

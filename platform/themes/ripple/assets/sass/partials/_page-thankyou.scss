@@ -9,6 +9,10 @@
     font-weight: 400;
     font-style: normal;
     font-display: swap;
+    // Normalize OS/2 winAscent vs hhea metrics so Windows, macOS & Linux align identically
+    ascent-override: 70.4%;
+    descent-override: 11.4%;
+    line-gap-override: 0%;
 }
 
 @keyframes ty-reveal {
@@ -39,8 +43,8 @@
         content: '';
         position: absolute;
         inset: 0;
-        background: url('../images/emblem-bunggoi.svg') no-repeat center calc(50% + 3vh);
-        background-size: clamp(680px, 108vw, 1880px) auto;
+        background: url('../images/emblem-bunggoi.svg') no-repeat center calc(50% + 2vh);
+        background-size: clamp(640px, 96vw, 1600px) auto;
         opacity: 0.08;
         pointer-events: none;
     }
@@ -49,7 +53,7 @@
         position: relative;
         z-index: 1;
         width: 100%;
-        max-width: min(100%, 820px);
+        max-width: min(100%, 1080px);
         margin-inline: auto;
         display: flex;
         flex-direction: column;
@@ -61,7 +65,7 @@
     &__script {
         font-family: 'FzPhotograph', Georgia, cursive;
         font-weight: 400;
-        font-size: clamp(108px, #{u(230)}, 256px);
+        font-size: clamp(104px, #{u(220)}, 240px);
         line-height: 0.3;
         display: inline-block;
         text-align: center;
@@ -71,17 +75,19 @@
         background-clip: text;
         -webkit-text-fill-color: transparent;
         color: transparent;
-        // Generous paint box prevents clipping extending T crossbar, k flourish & y descender
-        padding: 0.48em 0.36em 0.56em 0.42em;
-        margin: -0.44em -0.36em -0.34em -0.46em;
+        // Paint box covers extending T crossbar (top), k flourish (right) & y descender loop (bottom)
+        // With normalized ascent/descent overrides, visual gap below y matches design (~14-16% of title height) across all OSes
+        padding: 0.48em 0.36em 0.46em 0.42em;
+        margin: -0.26em -0.34em -0.18em -0.44em;
         user-select: none;
         animation: ty-reveal 0.85s var(--ease-out, ease-out) both;
     }
 
     &__message {
-        margin-top: clamp(22px, #{u(34)}, 44px);
-        max-width: 780px;
-        line-height: 1.48;
+        margin-top: clamp(24px, #{u(36)}, 44px);
+        max-width: 100%;
+        font-size: clamp(14.5px, #{u(20.64)}, 22px);
+        line-height: 1.52;
         color: $color-text;
         animation: ty-reveal 0.85s var(--ease-out, ease-out) 0.14s both;
 
@@ -91,7 +97,7 @@
     }
 
     &__actions {
-        margin-top: clamp(28px, #{u(40)}, 50px);
+        margin-top: clamp(28px, #{u(38)}, 46px);
         animation: ty-reveal 0.85s var(--ease-out, ease-out) 0.26s both;
     }
 
@@ -123,11 +129,11 @@
         }
 
         &__script {
-            font-size: clamp(96px, 28vw, 140px);
+            font-size: clamp(92px, 27vw, 136px);
         }
 
         &__message {
-            margin-top: 20px;
+            margin-top: 24px;
             font-size: 15px;
             line-height: 1.55;
 
