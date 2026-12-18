@@ -27,6 +27,13 @@
         <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     @endif
     <link rel="stylesheet" href="{{ $ldpCssUrl }}?v={{ file_exists(public_path('themes/ripple/css/landing-page.css')) ? filemtime(public_path('themes/ripple/css/landing-page.css')) : time() }}">
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WS9HKM8T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 </head>
 <body @if (BaseHelper::isRtlEnabled()) dir="rtl" @endif>
 
