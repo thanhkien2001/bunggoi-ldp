@@ -701,5 +701,23 @@ if (! function_exists('ldp_opt_repeater')) {
                     $textField('bg_footer_disclaimer', 'Dòng chú thích cuối trang', 'Hình ảnh phối cảnh mang tính minh họa. Thông tin chính thức theo hợp đồng ký kết giữa chủ đầu tư và khách hàng.'),
                 ]
             ),
+        ])
+
+        // ── S14: Trang Cảm Ơn (/thank-you) ───────────────────────────────────
+        ->setSection([
+            'title'      => 'LDP S14: Trang Cảm Ơn',
+            'desc'       => 'Nội dung trang cảm ơn hiển thị sau khi khách hàng gửi form đăng ký thành công (/thank-you).',
+            'priority'   => 24,
+            'id'         => 'opt-section-bg-thankyou',
+            'subsection' => true,
+            'icon'       => 'fa fa-heart',
+            'fields'     => [
+                $textField('bg_thankyou_seo_title', 'SEO Title trang Cảm ơn', 'Cảm ơn Quý khách - Búng Gội Verdura Estate'),
+                $textField('bg_thankyou_line_1', 'Chữ viết tay - Dòng 1', 'Thank'),
+                $textField('bg_thankyou_line_2', 'Chữ viết tay - Dòng 2', 'you'),
+                $textField('bg_thankyou_message_1', 'Nội dung cảm ơn - Dòng 1', 'Cảm ơn Quý khách đã đăng ký nhận tư vấn thông tin dự án Bung Goi Verdura Estate'),
+                $textField('bg_thankyou_message_2', 'Nội dung cảm ơn - Dòng 2', 'Tư vấn viên chúng tôi sẽ sớm liên hệ với bạn sớm nhất có thể.'),
+                $textField('bg_thankyou_back_text', 'Chữ nút Quay lại (để trống để ẩn nút)', 'QUAY LẠI TRANG CHỦ'),
+            ],
         ]);
 })();

@@ -15,6 +15,7 @@ use Theme\Ripple\Fields\ThemeIconField;
 register_page_template([
     'no-sidebar' => __('No sidebar'),
     'landing-page' => __('Landing Page'),
+    'thank-you' => __('Thank You Page'),
 ]);
 
 register_sidebar([

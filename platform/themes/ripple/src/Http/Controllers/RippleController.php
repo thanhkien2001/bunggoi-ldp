@@ -40,4 +40,9 @@ class RippleController extends PublicController
             ->setError()
             ->setMessage(__('No results found, please try with different keywords.'));
     }
+
+    public function getThankYou()
+    {
+        return Theme::layout('thank-you')->scope('thank-you')->render();
+    }
 }

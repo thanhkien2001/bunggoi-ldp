@@ -10,6 +10,7 @@
     ]);
     $defaultDemand = $demands[0]['label'] ?? 'Để ở';
     $contactEndpoint = Route::has('public.send.contact') ? route('public.send.contact') : '#';
+    $thankYouUrl = Route::has('public.thank-you') ? route('public.thank-you') : url('/thank-you');
     $formTs = time();
     $formSig = \App\Http\Middleware\ProtectContactForm::signTimestamp($formTs);
 @endphp
@@ -37,6 +38,7 @@
                 id="js-lead-form"
                 class="s-lead__form"
                 action="{{ $contactEndpoint }}"
+                data-thank-you-url="{{ $thankYouUrl }}"
                 method="POST"
                 novalidate
             >

@@ -139,13 +139,20 @@ export function initSectionRegister() {
         const handleSuccess = () => {
             const successMsg = 'Đăng ký thành công! Chuyên viên sẽ liên hệ với Quý khách trong thời gian sớm nhất.';
             setStatus(successMsg, 'is-success');
-            showLeadToast('Gửi thông tin thành công!', successMsg, false);
             document.dispatchEvent(new CustomEvent('ldp:lead-submitted'));
             cooldownUntil = Date.now() + 60000;
             form.reset();
             syncFieldStates();
             demandButtons.forEach((b, idx) => b.classList.toggle('is-active', idx === 0));
             if (demandInput) demandInput.value = defaultDemand;
+
+            const thankYouUrl = form.getAttribute('data-thank-you-url');
+            if (thankYouUrl) {
+                window.location.assign(thankYouUrl);
+                return;
+            }
+
+            showLeadToast('Gửi thông tin thành công!', successMsg, false);
         };
 
         try {

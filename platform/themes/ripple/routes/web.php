@@ -9,6 +9,8 @@ Route::group(['controller' => RippleController::class, 'middleware' => ['web', '
         // Ex: Route::get('hello', 'getHello');
 
         Route::get('ajax/search', 'getSearch')->name('public.ajax.search');
+        Route::get('thank-you', 'getThankYou')->name('public.thank-you');
+        Route::get('cam-on', 'getThankYou')->name('public.cam-on');
     });
 });
 

@@ -10,6 +10,7 @@
     ]);
     $popupDefaultDemand = $popupDemands[0]['label'] ?? 'Để ở';
     $popupActionUrl = Route::has('public.send.contact') ? route('public.send.contact') : '#';
+    $popupThankYouUrl = Route::has('public.thank-you') ? route('public.thank-you') : url('/thank-you');
     $popupFormTs = time();
     $popupFormSig = \App\Http\Middleware\ProtectContactForm::signTimestamp($popupFormTs);
 @endphp
@@ -40,6 +41,7 @@
                     id="js-reg-popup-form"
                     class="s-reg-popup__form"
                     action="{{ $popupActionUrl }}"
+                    data-thank-you-url="{{ $popupThankYouUrl }}"
                     method="POST"
                     novalidate
                 >

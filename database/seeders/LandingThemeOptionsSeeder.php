@@ -218,6 +218,14 @@ class LandingThemeOptionsSeeder extends BaseSeeder
             'bg_social_zalo'            => 'https://zalo.me/0867903704',
             'bg_social_in'              => '#',
             'bg_footer_disclaimer'      => 'Hình ảnh phối cảnh mang tính minh họa. Thông tin chính thức theo hợp đồng ký kết giữa chủ đầu tư và khách hàng.',
+
+            // ── S14: Trang Cảm Ơn ──────────────────────────────────────────────
+            'bg_thankyou_seo_title'     => 'Cảm ơn Quý khách - Búng Gội Verdura Estate',
+            'bg_thankyou_line_1'        => 'Thank',
+            'bg_thankyou_line_2'        => 'you',
+            'bg_thankyou_message_1'     => 'Cảm ơn Quý khách đã đăng ký nhận tư vấn thông tin dự án Bung Goi Verdura Estate',
+            'bg_thankyou_message_2'     => 'Tư vấn viên chúng tôi sẽ sớm liên hệ với bạn sớm nhất có thể.',
+            'bg_thankyou_back_text'     => 'QUAY LẠI TRANG CHỦ',
         ];
 
         $repeaters = [

@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Thank You Page (/thank-you)
+   Matched to 1440 x 900 Thank you.ai artboard
+   ========================================================================== */
+
+@font-face {
+    font-family: 'FzPhotograph';
+    src: url('../fonts/Fz-Photograph.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@keyframes ty-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.s-thankyou {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: clamp(48px, 8vh, 96px) clamp(20px, 5vw, 48px);
+
+    // Giant centered Búng Gội leaf emblem watermark behind calligraphic title
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('../images/emblem-bunggoi.svg') no-repeat center calc(50% + 3vh);
+        background-size: clamp(680px, 108vw, 1880px) auto;
+        opacity: 0.08;
+        pointer-events: none;
+    }
+
+    &__inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: min(100%, 820px);
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    // Calligraphic "Thank / you" in FzPhotograph with brand green horizontal gradient
+    &__script {
+        font-family: 'FzPhotograph', Georgia, cursive;
+        font-weight: 400;
+        font-size: clamp(108px, #{u(230)}, 256px);
+        line-height: 0.3;
+        display: inline-block;
+        text-align: center;
+        letter-spacing: 0;
+        background: linear-gradient(90deg, #048f46 0%, #1c603a 55%, #264c36 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        // Generous paint box prevents clipping extending T crossbar, k flourish & y descender
+        padding: 0.48em 0.36em 0.56em 0.42em;
+        margin: -0.44em -0.36em -0.34em -0.46em;
+        user-select: none;
+        animation: ty-reveal 0.85s var(--ease-out, ease-out) both;
+    }
+
+    &__message {
+        margin-top: clamp(22px, #{u(34)}, 44px);
+        max-width: 780px;
+        line-height: 1.48;
+        color: $color-text;
+        animation: ty-reveal 0.85s var(--ease-out, ease-out) 0.14s both;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    &__actions {
+        margin-top: clamp(28px, #{u(40)}, 50px);
+        animation: ty-reveal 0.85s var(--ease-out, ease-out) 0.26s both;
+    }
+
+    &__back {
+        min-width: clamp(210px, 16vw, 250px);
+        height: clamp(42px, 4.4vh, 48px);
+        padding: 0 28px;
+        font-size: clamp(13px, #{fs(15)}, 16px);
+        letter-spacing: 0.04em;
+
+        svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            transition: transform 0.25s $ease-smooth;
+        }
+
+        &:hover svg {
+            transform: translateX(-3px);
+        }
+    }
+
+    @media (max-width: $bp-sm) {
+        padding: 40px 20px;
+
+        &::before {
+            background-size: 165vw auto;
+            background-position: center 48%;
+        }
+
+        &__script {
+            font-size: clamp(96px, 28vw, 140px);
+        }
+
+        &__message {
+            margin-top: 20px;
+            font-size: 15px;
+            line-height: 1.55;
+
+            p + p {
+                margin-top: 4px;
+            }
+        }
+
+        &__actions {
+            margin-top: 28px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__script,
+        &__message,
+        &__actions {
+            animation: none;
+        }
+    }
+}
